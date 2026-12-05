@@ -1,0 +1,9 @@
+{
+  "name": "@sarc/eval",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recall, precision, WSS@95, cost, run-to-run consistency, agreement and error-analysis tooling.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@sarc/core": "workspace:*" }
+}

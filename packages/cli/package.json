@@ -1,0 +1,9 @@
+{
+  "name": "@sarc/cli",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Command-line entry point: fetch | screen | score.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@sarc/core": "workspace:*", "@sarc/sources": "workspace:*", "@sarc/eval": "workspace:*", "@sarc/mimics": "workspace:*" }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@sarc/mimics",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Versioned list of conditions sarcoidosis can mimic, mapped to search terms and MeSH headings.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {  }
+}

@@ -1,0 +1,4 @@
+{
+  "files": [],
+  "references": [{ "path": "packages/core" },{ "path": "packages/sources" },{ "path": "packages/eval" },{ "path": "packages/cli" },{ "path": "packages/mimics" }]
+}

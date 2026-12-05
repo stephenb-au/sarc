@@ -1,0 +1,23 @@
+{
+  "name": "sarc",
+  "private": true,
+  "type": "module",
+  "description": "An AI helper that reads sarcoidosis research summaries and sorts out which belong in a review of the evidence, tested against decisions human experts already made.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "sarc": "tsx packages/cli/src/index.ts",
+    "sst": "sst"
+  },
+  "packageManager": "pnpm@12.23.0+sha1.19103566e8bfb8722b0e441b9abd16ac7ccfa134",
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "sst": "^4.17.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
