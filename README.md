@@ -120,7 +120,7 @@ In development. Results, limitations and conclusions will be added here.
 
 ## Setup
 
-Requires Node 24+ and pnpm.
+Requires Node 26+ and pnpm (via Corepack: `npm install -g corepack && corepack enable pnpm`).
 
 ```bash
 pnpm install

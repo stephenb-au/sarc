@@ -3,8 +3,13 @@ node_modules/
 dist/
 *.tsbuildinfo
 
-# SST
-.sst/
+# OpenTofu (commit .terraform.lock.hcl; never state or backend settings)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+infra/backend.hcl
+crash.log
 
 # secrets — only .env.example is committed
 .env

@@ -34,7 +34,7 @@ Template:
 - **Decided by:** proposed by agent, approved by owner
 
 ## 2026-11-26 — Stack
-- **Decision:** TypeScript (strict), pnpm workspace, Node 24, SST (latest; 4.17.2 at scaffold),
+- **Decision:** TypeScript (strict), pnpm workspace, Node 24 (superseded: Node 26, see 2026-12-07), SST (latest; 4.17.2 at scaffold),
   AWS region ap-southeast-2.
 - **Why:** owner's preferred language and package manager; SST keeps infrastructure in TypeScript
   without HashiCorp-licensed tooling.
@@ -81,4 +81,21 @@ Template:
   reviews are part of later evaluation. README opening edited by owner; agent tidied wording.
 - **Why:** sarcoidosis is diagnosed partly by excluding alternatives, so relevant research is spread
   across literature filed under other conditions' names.
+- **Decided by:** owner
+
+## 2026-12-05 — Replace SST with OpenTofu
+- **Decision:** infrastructure moves from SST to OpenTofu (1.13.x), with state in a versioned, encrypted
+  S3 bucket using S3-native locking. Nothing had been deployed with SST.
+- **Why:** SST has been in maintenance mode since its team moved to OpenCode (one release since July
+  2026, hundreds of open issues). OpenTofu is Linux Foundation-governed, MPL-licensed and was on the
+  original shortlist.
+- **Alternatives considered:** AWS CDK (TypeScript, AWS-maintained); Pulumi (TypeScript, closest to SST).
+- **Decided by:** owner
+
+## 2026-12-07 — Node 26
+- **Decision:** move both projects to Node 26 (`.nvmrc`, `engines >=26`, `@types/node@26`). pnpm comes
+  from Corepack (installed separately, since Node 25+ no longer bundles it), pinned by `packageManager`.
+  Old global pnpm 8 removed from the owner's machine.
+- **Why:** Node 26 has been Active LTS since 28 Oct 2026 (supported to Apr 2029); a mixed pnpm 8/12
+  setup broke installs.
 - **Decided by:** owner

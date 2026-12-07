@@ -1,0 +1,7 @@
+# Copy to infra/backend.hcl (git-ignored). `pnpm infra:bootstrap` prints the exact values.
+bucket       = "sarc-tfstate-<aws-account-id>"
+key          = "sarc/dev.tfstate"
+region       = "ap-southeast-2"
+profile      = "sarc"
+encrypt      = true
+use_lockfile = true

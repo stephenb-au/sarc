@@ -42,7 +42,7 @@ in README.md up to date. Code comments and this file can stay technical.
    abstract text) also stay git-ignored. Creative Commons open-access text may be reused
    with attribution, but still keep it out of git by default.
 3. **Secrets only in environment variables:** `ANTHROPIC_API_KEY`, `NCBI_API_KEY`, and in AWS
-   via SST secrets. Never commit `.env*` (except `.env.example` with empty values).
+   in SSM Parameter Store. Never commit `.env*` (except `.env.example` with empty values).
 4. **AI-use policy for the application:** the human owner makes the design and evaluation
    decisions and writes the conclusions. Agents implement, propose options with trade-offs,
    and must not write the conclusions/findings sections of README.md or EVALUATION.md.
@@ -69,7 +69,7 @@ in README.md up to date. Code comments and this file can stay technical.
 
 ## Stack and tooling
 
-- **Language:** TypeScript (strict). Node 24 LTS.
+- **Language:** TypeScript (strict). Node 26 LTS (Active LTS since 28 Oct 2026). Corepack is not bundled with Node 25+; install it with `npm install -g corepack`.
 - **Package manager:** pnpm (workspace).
 - **Claude:** `@anthropic-ai/sdk`. Message Batches API for full runs; prompt caching for the
   criteria system prompt; structured output (JSON schema / tool) for decisions.
@@ -78,9 +78,11 @@ in README.md up to date. Code comments and this file can stay technical.
 - **Validation:** zod. **Tests:** vitest. **Local store:** SQLite via built-in `node:sqlite`
   (no native deps) for cache + run results. Scripts run with `tsx`; packages export `src/index.ts`
   directly until a build step is needed.
-- **IaC:** SST, latest (4.17.2 as of 26 Nov 2026; upgrade when scaffolding). No HashiCorp-licensed
-  tooling. Region **ap-southeast-2** (Sydney). The AWS Agent Toolkit service itself runs in
-  us-east-1 only; that doesn't constrain where resources deploy.
+- **IaC:** OpenTofu (latest; 1.13.2 as of 5 Dec 2026), AWS provider `~> 6.75` (MPL-2.0, from the
+  OpenTofu registry). State in an S3 bucket (`sarc-tfstate-<account-id>`, versioned, encrypted, created by
+  `infra/bootstrap`) with S3-native locking (`use_lockfile`). Always run through `scripts/tofu.sh`
+  (`pnpm infra:*`), which loads `.env`. Region **ap-southeast-2** (Sydney). The AWS Agent Toolkit service
+  itself runs in us-east-1 only; that doesn't constrain where resources deploy.
 - **Dev environment:** Claude Code on the owner's Mac, with the AWS Agent Toolkit (it appends a
   marked AWS section to `CLAUDE.md`; leave that section alone).
 
@@ -99,8 +101,9 @@ packages/
   eval/            metrics, agreement, error-analysis tooling
   cli/             fetch | screen | score commands
   mimics/          versioned list of sarcoidosis mimics -> search terms
-sst.config.ts      SST entry point (must be at repo root)
-infra/             SST resource modules imported by sst.config.ts (budget, dashboard, optional API)
+infra/             OpenTofu config (budget alarm; later dashboard and optional API)
+infra/bootstrap/   one-time OpenTofu config for the S3 state bucket
+scripts/tofu.sh    runs OpenTofu with .env loaded
 results/           scores, charts, error-analysis notes (no abstracts)
 data/cache/        git-ignored fetched text
 ```
@@ -222,7 +225,9 @@ Cardiac sarcoidosis: a comprehensive clinical review, Rev Cardiovasc Med 2024 (d
 ## Deployment (later phase)
 
 - Static results dashboard (S3 + CloudFront) first; visitors never trigger Claude API calls.
-- Optional API (Lambda) behind auth with rate limits; API key from an SST secret.
+- Optional API (Lambda) behind auth with rate limits; API key in SSM Parameter Store (SecureString).
+  OpenTofu creates the parameter, but the value is set outside OpenTofu (`aws ssm put-parameter`) so the
+  key never lands in state.
 - Account guardrails before any deploy: AWS Budgets alarm, root MFA, IAM Identity Center users.
 - Only public-literature data is ever deployed.
 
