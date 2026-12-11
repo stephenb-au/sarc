@@ -1,0 +1,59 @@
+{
+  "name": "jaha-2021-hard-cases",
+  "review": null,
+  "runAt": "2026-12-11T23:17:51.191Z",
+  "source": "PubMed E-utilities (efetch)",
+  "search": null,
+  "records": {
+    "requested": 3,
+    "fetched": 3,
+    "fromCache": 0,
+    "fromNetwork": 3,
+    "notReturnedByPubmed": [],
+    "withAbstract": 3,
+    "withoutAbstract": 0,
+    "withoutAbstractPmids": [],
+    "languages": {
+      "eng": 3
+    },
+    "bookRecords": 0,
+    "perRecord": [
+      {
+        "pmid": "21427276",
+        "hasAbstract": true,
+        "year": 2011,
+        "publicationTypes": [
+          "Comparative Study",
+          "Journal Article",
+          "Research Support, Non-U.S. Gov't"
+        ],
+        "meshHeadingCount": 24
+      },
+      {
+        "pmid": "29610956",
+        "hasAbstract": true,
+        "year": 2018,
+        "publicationTypes": [
+          "Journal Article"
+        ],
+        "meshHeadingCount": 15
+      },
+      {
+        "pmid": "32184028",
+        "hasAbstract": true,
+        "year": 2020,
+        "publicationTypes": [
+          "Clinical Trial",
+          "Journal Article",
+          "Research Support, Non-U.S. Gov't"
+        ],
+        "meshHeadingCount": 11
+      }
+    ]
+  },
+  "gold": null,
+  "requests": {
+    "esearch": 0,
+    "efetch": 1
+  }
+}

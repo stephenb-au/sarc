@@ -140,3 +140,21 @@ Template:
 - **Search strings:** both committed with credit; licence check added to the pre-publication checklist.
   - *Alternatives:* keep ERJ's string local with an extraction script; keep both local.
 - **Decided by:** owner (options and trade-offs proposed by agent)
+
+## 2026-12-12 — Phase 2: PubMed client, cache and fetch command (brief 001)
+- **Done:** `packages/sources` (esearch by POST with paging, efetch in batches of 200, rate limit and
+  retries, XML parser, SQLite cache in `data/cache/`) and `pnpm sarc fetch`. Record sets fetched:
+  ERJ 1,421 (21/21 included), JAHA 787 (31/34; same 3 missing), hard cases 3 (all have abstracts).
+  Counts match 2026-12-07. Committed: `gold/pools/*.pmids.txt`, `results/fetch/*.json` (facts only).
+- **Implementation choices (agent):** fast-xml-parser, with titles and abstract sections read raw so
+  inline markup keeps word order; abstracts stored as `LABEL: text` paragraphs plus a sections array;
+  only the main `<Abstract>` is read. esearch always reruns (cheap, keeps counts current); only efetch
+  is cached. Cached records carry a parser version and are refetched when it changes. Searches above
+  PubMed's 10,000-record esearch limit fail with a message rather than silently truncating.
+  - *Alternatives:* regex XML parsing (fragile); caching esearch results (would hide count changes);
+    splitting large searches by date automatically (not needed yet).
+- **Found:** 280 distinct records have no abstract (ERJ 242, JAHA 121), mostly case reports, letters
+  and non-English papers; one included study (Takaya 2014, PMID 25062558) is among them.
+- **Decisions needed (owner):** confirm no-abstract records pass through as "include"; whether to
+  read an English `<OtherAbstract>` when there is no main abstract (1 record). See brief 001 Report.
+- **Decided by:** implementation by agent; owner decisions pending

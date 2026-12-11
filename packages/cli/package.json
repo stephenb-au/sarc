@@ -4,6 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Command-line entry point: fetch | screen | score.",
-  "exports": { ".": "./src/index.ts" },
-  "dependencies": { "@sarc/core": "workspace:*", "@sarc/sources": "workspace:*", "@sarc/eval": "workspace:*", "@sarc/mimics": "workspace:*" }
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@sarc/core": "workspace:*",
+    "@sarc/eval": "workspace:*",
+    "@sarc/mimics": "workspace:*",
+    "@sarc/sources": "workspace:*",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
 }

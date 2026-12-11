@@ -1,5 +1,5 @@
 # 001 — Phase 2: fetch the record sets from PubMed
-Status: ready
+Status: done
 Phase: 2
 Written by: Claude chat, 2026-12-12
 
@@ -69,8 +69,93 @@ own small set; unit tests; committed PMID lists and fetch summaries.
 
 ## Report (Claude Code fills in)
 
-_What was built, commands run, actual counts, acceptance check results, anything unexpected,
-decisions needed._
+Claude Code, 2026-12-12.
+
+**Built**
+- `packages/sources`: `PubmedClient` (`pubmed.ts`) with `search(query, dateLimit)` (esearch by POST,
+  JSON, paged with `retstart`) and `fetchRecords(pmids)` (efetch XML, batches of 200; PMIDs PubMed
+  leaves out are retried once, then reported). `http.ts` spaces requests (10/s with `NCBI_API_KEY`,
+  3/s without, with 10% headroom) and retries 429, 5xx, network errors and NCBI's "rate limit" JSON
+  with exponential backoff (honours `Retry-After`). `pubmed-xml.ts` parses `PubmedArticle` and
+  `PubmedBookArticle` with fast-xml-parser; titles and abstract sections are read raw so inline markup
+  (`<i>`, `<sup>`) doesn't scramble word order. Record fields: pmid, kind, title, abstract (as
+  `LABEL: text` paragraphs) plus `abstractSections`, hasAbstract, journal, year, publicationTypes,
+  languages, doi, meshHeadings (descriptor, major, qualifiers), keywords. `cache.ts`: SQLite
+  (`node:sqlite`) at `data/cache/pubmed.sqlite`, keyed by PMID with fetch date and parser version;
+  `fetchWithCache` fetches only uncached records and saves each batch as it arrives.
+- `packages/cli`: `pnpm sarc fetch --review <id>|all [--refresh]` and
+  `pnpm sarc fetch --pmids ... --name <set> [--refresh]`. Reads query file and date limit from
+  `criteria/<id>.yaml` (`yaml` package), loads `.env` itself, writes `gold/pools/<name>.pmids.txt`
+  (numeric order) and `results/fetch/<name>.json`.
+- Summary JSON: run time, query file + SHA-256, date limit, count, previous count from the criteria
+  file and whether it changed, phrases not found, other esearch warnings, records with/without
+  abstract (and the PMIDs without), language counts, gold found/missing, gold studies without an
+  abstract, number of esearch/efetch requests.
+- Tests (vitest, 29): XML parsing against a synthetic fixture
+  (`packages/sources/test-fixtures/efetch-synthetic.xml`, made-up PMIDs 90000001-4), paging,
+  warnings, retries, the 10,000 limit, efetch batching and missing-PMID retry, cache reuse and
+  `--refresh`, query-file comment stripping, CSV parsing, gold coverage.
+- `pnpm typecheck` and `pnpm test` pass.
+
+**Commands run (2026-12-12)**
+```
+pnpm sarc fetch --review erj-2022
+pnpm sarc fetch --review jaha-2021
+pnpm sarc fetch --pmids 21427276,29610956,32184028 --name jaha-2021-hard-cases
+pnpm sarc fetch --review all                       # cache check
+pnpm sarc fetch --pmids 21427276,29610956,32184028 --name jaha-2021-hard-cases --refresh
+```
+
+**Results**
+
+| | ERJ 2022 | JAHA 2021 | Hard cases |
+|---|---|---|---|
+| Records | 1,421 (same as 2026-12-07) | 787 (same as 2026-12-07) | 3 |
+| Included studies in pool | 21 of 21 | 31 of 34; missing 21427276, 29610956, 32184028 | n/a |
+| With abstract | 1,179 | 666 | 3 of 3 |
+| Without abstract | 242 (17%) | 121 (15%) | 0 |
+| Not returned by efetch | 0 | 0 | 0 |
+
+Both pools together: 1,578 distinct records (630 shared), matching Phase 1.
+
+**Acceptance checks**
+- [x] ERJ: 1,421 records; 21/21 included PMIDs present.
+- [x] JAHA: 787 records; 31/34 present; missing exactly 21427276, 29610956, 32184028.
+- [x] Hard-case set: 3 records fetched; all three have an abstract (`hasAbstract: true`).
+- [x] Re-running uses the cache: `--review all` made 0 efetch calls (1 esearch each, which always
+  runs so the count is current); `--refresh` refetched all 3 hard cases (1 efetch call).
+- [x] `git ls-files` / staged files: no abstract text, no cache files, no `.env`. Outputs contain
+  PMIDs, counts and publication types only.
+- [x] Counts unchanged from 2026-12-07, so nothing to record.
+
+**Unexpected / worth knowing**
+- **One included study has no abstract in PubMed:** Takaya 2014 (PMID 25062558), in both reviews'
+  gold lists. Under the planned rule (no abstract → include) it is caught automatically; with any
+  other rule it would be a guaranteed miss in both reviews. Recorded as `gold.foundWithoutAbstract`.
+- **What the no-abstract records are:** mostly case reports (ERJ 141 of 242; JAHA 78 of 121),
+  letters/comments/editorials (56; 16), and non-English papers (50; 24). Half (140 of 280) date from the 2010s.
+  A check against raw PubMed XML found none of the 280 distinct no-abstract records has an
+  `<Abstract>` element, so these are true gaps, not parser misses. One has an English
+  `<OtherAbstract>`, which the parser does not read (only the main `<Abstract>`).
+- **Second kind of PubMed warning:** besides the 13 "phrases not found" in JAHA, esearch also reports
+  `quotedphrasesnotfound` (JAHA 8 terms, ERJ 2 long chemical names). Both are logged and recorded as
+  warnings, not errors.
+- **Paging limit:** PubMed's esearch only returns the first 10,000 PMIDs of any search, so paging
+  with `retstart` cannot go past that. The client pages up to 10,000 and fails with a clear message
+  above it (split by date range). Not needed for these searches; later mimic searches could hit it.
+
+**Owner decisions needed**
+1. **Counts unchanged** (1,421 / 787), so the 2026-12-12 decision on test pools stands as is. No
+   decision needed unless you want to re-pin a date.
+2. **Records with no abstract:** ERJ 242, JAHA 121 (280 distinct). Confirm they pass through as
+   "include" without a Claude call. Trade-off: this guarantees Takaya 2014 is caught, but caps the
+   best possible precision and work saved (roughly 17% of each pool is passed to humans
+   unscreened). Alternative: screen them on title and metadata (publication type, MeSH, language)
+   and still count "unsure" as include. A middle option: pass through, but also run them through
+   Claude as a side analysis to show what a title-only screen would have done.
+3. **English `<OtherAbstract>`:** read it when there is no main abstract (affects 1 record)? Agent's
+   suggestion: yes, as a small parser change in Phase 3.
+
 
 ## Review (Claude chat fills in)
 

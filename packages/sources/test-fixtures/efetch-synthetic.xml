@@ -1,0 +1,107 @@
+<?xml version="1.0" ?>
+<!-- SYNTHETIC test fixture written for this repo. Not real PubMed records: made-up PMIDs, titles and text. -->
+<!DOCTYPE PubmedArticleSet PUBLIC "-//NLM//DTD PubMedArticle, 1st January 2025//EN" "https://dtd.nlm.nih.gov/ncbi/pubmed/out/pubmed_250101.dtd">
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">90000001</PMID>
+      <Article PubModel="Print">
+        <Journal>
+          <JournalIssue CitedMedium="Print">
+            <PubDate><Year>2015</Year><Month>Mar</Month></PubDate>
+          </JournalIssue>
+          <Title>Journal of Synthetic Examples</Title>
+          <ISOAbbreviation>J Synth Ex</ISOAbbreviation>
+        </Journal>
+        <ArticleTitle>Synthetic record one: <i>placeholder</i> drug A &amp; drug B in condition X.</ArticleTitle>
+        <ELocationID EIdType="pii" ValidYN="Y">S0000-0000(15)00001-1</ELocationID>
+        <Abstract>
+          <AbstractText Label="BACKGROUND" NlmCategory="BACKGROUND">Placeholder background sentence with a <sup>2</sup> marker.</AbstractText>
+          <AbstractText Label="METHODS" NlmCategory="METHODS">Placeholder methods sentence; dose &lt;10 mg and &#x3b2; symbol.</AbstractText>
+          <AbstractText Label="RESULTS" NlmCategory="RESULTS">Placeholder
+            results sentence.</AbstractText>
+        </Abstract>
+        <Language>eng</Language>
+        <PublicationTypeList>
+          <PublicationType UI="D016428">Journal Article</PublicationType>
+          <PublicationType UI="D064888">Observational Study</PublicationType>
+        </PublicationTypeList>
+      </Article>
+      <MeshHeadingList>
+        <MeshHeading>
+          <DescriptorName UI="D000001" MajorTopicYN="Y">Example Condition</DescriptorName>
+          <QualifierName UI="Q000001" MajorTopicYN="N">drug therapy</QualifierName>
+          <QualifierName UI="Q000002" MajorTopicYN="N">diagnosis</QualifierName>
+        </MeshHeading>
+        <MeshHeading>
+          <DescriptorName UI="D000002" MajorTopicYN="N">Humans</DescriptorName>
+        </MeshHeading>
+      </MeshHeadingList>
+      <KeywordList Owner="NOTNLM">
+        <Keyword MajorTopicYN="N">placeholder keyword</Keyword>
+        <Keyword MajorTopicYN="N">synthetic</Keyword>
+      </KeywordList>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList>
+        <ArticleId IdType="pubmed">90000001</ArticleId>
+        <ArticleId IdType="doi">10.0000/synthetic.0001</ArticleId>
+      </ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">90000002</PMID>
+      <Article PubModel="Print">
+        <Journal>
+          <JournalIssue CitedMedium="Print">
+            <PubDate><MedlineDate>1998 Dec-1999 Jan</MedlineDate></PubDate>
+          </JournalIssue>
+          <Title>Archives of Placeholder Studies</Title>
+        </Journal>
+        <ArticleTitle></ArticleTitle>
+        <VernacularTitle>Synthetischer Datensatz zwei.</VernacularTitle>
+        <ELocationID EIdType="doi" ValidYN="Y">10.0000/synthetic.0002</ELocationID>
+        <Language>ger</Language>
+        <PublicationTypeList>
+          <PublicationType UI="D002363">Case Reports</PublicationType>
+        </PublicationTypeList>
+      </Article>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList>
+        <ArticleId IdType="pubmed">90000002</ArticleId>
+      </ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">90000003</PMID>
+      <Article PubModel="Print">
+        <Journal>
+          <JournalIssue CitedMedium="Print"><PubDate><Year>2020</Year></PubDate></JournalIssue>
+          <Title>Journal of Synthetic Examples</Title>
+        </Journal>
+        <ArticleTitle>Synthetic record three with an unstructured abstract.</ArticleTitle>
+        <Abstract>
+          <AbstractText>One placeholder paragraph without a label.</AbstractText>
+        </Abstract>
+        <Language>eng</Language>
+        <PublicationTypeList><PublicationType UI="D016454">Review</PublicationType></PublicationTypeList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedBookArticle>
+    <BookDocument>
+      <PMID Version="1">90000004</PMID>
+      <Book>
+        <PubDate><Year>2022</Year></PubDate>
+        <BookTitle>Synthetic Handbook</BookTitle>
+      </Book>
+      <ArticleTitle>Synthetic book chapter.</ArticleTitle>
+      <Language>eng</Language>
+      <Abstract><AbstractText Label="SUMMARY">Placeholder chapter summary.</AbstractText></Abstract>
+      <PublicationType UI="D016454">Review</PublicationType>
+    </BookDocument>
+  </PubmedBookArticle>
+</PubmedArticleSet>
