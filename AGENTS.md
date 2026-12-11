@@ -181,6 +181,16 @@ out of the abstract prompt, with an ablation run that adds them back.
   criteria ambiguous; study design mislabelled; mixed population (systemic vs cardiac sarcoidosis);
   not in English; model error.
 
+**Evaluation set-up (owner decisions, 2026-12-12; details in `gold/overlap.md`, `gold/search-coverage.md`):**
+- Each review is tested on its own rebuilt PubMed search (`criteria/search/`): ERJ 1,421 records /
+  21 included; JAHA 787 records / 31 findable included.
+- JAHA's 3 unfindable studies (PMIDs 21427276, 29610956, 32184028) are outside the recall
+  denominator, named in the main results, and screened separately as a "hard cases" test.
+- Human-vs-human agreement: headline is overlap of included lists within the shared scope
+  (PubMed entry by 30 Jun 2019, no TNF-alpha inhibitor studies): 15 of 33. Cohen's kappa is a
+  secondary, approximate figure with a caveat.
+
+
 ## Mimics: a core theme, not a side feature
 
 Sarcoidosis is a diagnosis of exclusion: a compatible presentation, non-necrotising granulomas on
@@ -230,6 +240,14 @@ Cardiac sarcoidosis: a comprehensive clinical review, Rev Cardiovasc Med 2024 (d
   key never lands in state.
 - Account guardrails before any deploy: AWS Budgets alarm, root MFA, IAM Identity Center users.
 - Only public-literature data is ever deployed.
+
+## Before the repo goes public
+
+- [ ] Review the full git history for anything personal or sensitive (owner).
+- [ ] Check the licence of each source paper on the journal site (JAHA 2021, ERJ 2022) and confirm
+      the committed search strings in `criteria/search/` can stay; remove them before publishing if not.
+- [ ] Confirm no abstracts, full text or raw model outputs are tracked (`git ls-files`).
+- [ ] README conclusions written by the owner.
 
 ## README must cover
 

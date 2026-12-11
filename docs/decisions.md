@@ -99,3 +99,44 @@ Template:
 - **Why:** Node 26 has been Active LTS since 28 Oct 2026 (supported to Apr 2029); a mixed pnpm 8/12
   setup broke installs.
 - **Decided by:** owner
+
+## 2026-12-07 — Phase 1: criteria and correct-answer lists (draft)
+- **Done:** `criteria/jaha-2021.yaml`, `criteria/erj-2022.yaml` (paraphrased rules, each tagged
+  abstract-stage or full-text-only; search details; PRISMA counts), `gold/jaha-2021.csv` (34 studies),
+  `gold/erj-2022.csv` (21 studies), `gold/overlap.md`. All 40 distinct PMIDs verified against PubMed;
+  every included study is in PubMed. PRISMA counts and totals reconcile with the papers.
+- **Pending:** both search strategies are only in supplement PDFs (JAHA Table S1, Ovid syntax; ERJ
+  supplement 1). Owner to download them into `data/sources/` (git-ignored).
+- **Decisions needed (owner):** shared-scope definition and agreement measure for the two-team
+  comparison (see `gold/overlap.md`); how to translate JAHA's Ovid search to PubMed.
+- **Decided by:** extraction by agent; owner to review and approve
+
+## 2026-12-07 — Phase 1: rebuilt PubMed searches
+- **Done:** `criteria/search/erj-2022.pubmed.txt` (authors' PubMed string, unchanged) and
+  `criteria/search/jaha-2021.pubmed.txt` (agent's translation of the Ovid MEDLINE strategy; mapping in
+  `scripts/translate_jaha.py`). Run on PubMed 2026-12-07: ERJ 1,421 records, 21/21 included found;
+  JAHA 787 records, 31/34 found. The 3 misses have no treatment terms anywhere in their PubMed
+  records (see `gold/search-coverage.md`). Supplement PDFs and extracted text stay in `data/sources/`.
+- **Decisions needed (owner):** evaluation pool per review; handling of the 3 unfindable JAHA studies;
+  whether the search strings stay committed (listed in `gold/search-coverage.md`).
+- **Decided by:** work by agent; owner to review
+
+## 2026-12-12 — Phase 1 decisions
+- **Shared scope for the two-team comparison:** in PubMed by 30 Jun 2019 and not a TNF-alpha
+  inhibitor study (33 studies, 15 shared, overlap 0.45).
+  - *Why:* reproducible from PubMed dates; removes studies ERJ could never have included.
+  - *Alternatives:* also apply ERJ's 1-year follow-up rule (more work; can be added later); no restriction (misleading).
+- **Agreement measure:** overlap of included lists and counts as the headline; Cohen's kappa over the
+  rebuilt pool as a secondary, approximate figure with a caveat.
+  - *Alternatives:* overlap only; kappa only.
+- **Test pool:** each review on its own rebuilt search (ERJ 1,421; JAHA 787).
+  - *Why:* closest to what each team screened; two independent test sets; ~US$7 per Sonnet run
+    fits 3-5 repeats in the US$50/month cap.
+  - *Alternative:* combined 1,578-record pool (~40% more cost, not comparable with the papers).
+- **3 unfindable JAHA studies:** outside the recall denominator, named in the main results, and
+  screened separately as a hard-case test.
+  - *Why:* recall should measure the screener, not PubMed indexing; keeps WSS@95 computable for JAHA.
+  - *Alternatives:* no side test; count as misses (caps JAHA recall at 91%).
+- **Search strings:** both committed with credit; licence check added to the pre-publication checklist.
+  - *Alternatives:* keep ERJ's string local with an extraction script; keep both local.
+- **Decided by:** owner (options and trade-offs proposed by agent)

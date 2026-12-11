@@ -1,0 +1,107 @@
+# Criteria for: Cardiac sarcoidosis: systematic review of the literature on corticosteroid and
+# immunosuppressive therapies
+# Status: DRAFT, extracted by agent from the paper on 2026-12-07. Owner to check against the paper.
+# Criteria are paraphrased in plain language; see the paper's Methods for the exact wording.
+
+id: erj-2022
+review:
+  title: "Cardiac sarcoidosis: systematic review of the literature on corticosteroid and immunosuppressive therapies"
+  journal: "Eur Respir J 2022;59(5):2100449"
+  pmid: 34531273
+  pmcid: PMC9068974
+  doi: 10.1183/13993003.00449-2021
+  licence_note: Open access. Text is not copied into this repo; criteria below are paraphrased.
+
+question: >
+  For people with cardiac sarcoidosis treated with corticosteroids and/or conventional
+  immune-suppressing drugs, how often do they relapse, have major cardiac events, or have
+  drug side effects?
+
+search:
+  databases: [PubMed, Embase, Cochrane Library]
+  date_range: { from: 1980-01-01, to: 2019-06-30 }
+  end_date: 2019-06-30        # paper says "January 1980 to June 2019"; exact day not stated
+  strategy_source: "Supplement 1 (ERJ-00449-2021.Supplement_1.pdf)"
+  strategy_summary: >
+    Paper's summary: "cardiac sarcoidosis" AND "immunosuppressive treatment" AND "corticosteroid";
+    full terms in supplement 1.
+  strategy_text: data/sources/ERJ-00449-2021.Supplement_1.pdf   # local only (git-ignored)
+  pubmed_query: criteria/search/erj-2022.pubmed.txt   # the authors' PubMed string, whitespace normalised
+  pubmed_date_limit: '("1980/01/01"[dp] : "2019/06/30"[dp])'
+  coverage_2026_12_07: { records: 1421, included_found: 21, included_total: 21, missing_pmids: [] }   # see gold/search-coverage.md
+  notes: The supplement gives one string for "PubMed and Embase"; we run it unchanged on PubMed.
+
+flow:   # PRISMA counts, read from the paper's flow diagram
+  records_identified: { pubmed: 1235, embase: 365, cochrane_trials: 100, cochrane_reviews: 29, cochrane_protocols: 4 }
+  after_duplicates_removed: 1698
+  screened_title_abstract: 1698
+  excluded_title_abstract: 1586
+  excluded_title_abstract_reasons:
+    not_specific_to_cardiac_sarcoidosis: 670
+    no_corticosteroid_or_immunosuppressive_therapy: 141
+    outcome_not_available: 14
+    fewer_than_5_patients: 320
+    non_original_or_review: 195
+    not_english: 246
+  full_text_assessed: 112
+  excluded_full_text: 91
+  excluded_full_text_reasons:
+    full_text_not_available: 57
+    insufficient_data: 10
+    poor_sign_quality: 1
+    outcome_not_available: 1
+    follow_up_under_1_year: 9
+    fewer_than_5_patients: 1
+    no_accepted_diagnostic_criteria: 8
+    no_corticosteroid_or_immunosuppressive_use: 4
+  included: 21
+
+screening_process:
+  reviewers: 2 independent (title, abstract, then full text if needed); a third for disagreements
+  agreement_statistic: none reported
+
+criteria:
+  include:
+    - id: I1
+      stage: abstract
+      rule: Written in English.
+    - id: I2
+      stage: abstract
+      rule: Patients have cardiac sarcoidosis.
+      detail: >
+        Diagnosed by endomyocardial biopsy, Heart Rhythm Society criteria, Japanese Ministry of
+        Health and Welfare criteria or WASOG criteria. Which criteria were used is usually only
+        in the full text, so at abstract stage accept any study of cardiac sarcoidosis.
+    - id: I3
+      stage: abstract
+      rule: Patients received corticosteroids and/or conventional immunosuppressive drugs, with data on how they were used.
+      detail: Methotrexate, azathioprine, mycophenolate mofetil, cyclophosphamide or other conventional agents.
+    - id: I4
+      stage: abstract
+      rule: Reports outcomes after treatment.
+      detail: Relapse, major adverse cardiac events (cardiac death, ventricular fibrillation, sustained VT, heart-failure admission) or adverse drug events.
+    - id: I5
+      stage: full_text
+      rule: Follow-up of at least 1 year.
+    - id: I6
+      stage: full_text
+      rule: Enough data to build a 2x2 table of treatment against outcome.
+  exclude:
+    - id: E1
+      stage: abstract
+      rule: Patients treated with TNF-alpha inhibitors (e.g. infliximab, adalimumab).
+      detail: Judge at abstract stage only when the abstract makes clear the study is about TNF-alpha inhibitor treatment; otherwise leave for full text.
+    - id: E2
+      stage: abstract
+      rule: Reviews, conference papers, letters, single case reports, or case series of fewer than 5 patients.
+    - id: E3
+      stage: abstract
+      rule: Duplicate publication of the same patients.
+      detail: Usually only detectable across records; treat as full_text in practice.
+  quality:
+    tool: SIGN cohort-study checklist
+    used_to_exclude: true
+    threshold: good or fair only (full-text judgement)
+
+study_designs_included: [retrospective cohort, prospective cohort]
+randomised_trials_found: 0

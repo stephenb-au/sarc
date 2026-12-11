@@ -1,0 +1,107 @@
+# Criteria for: Corticosteroid and Immunosuppressant Therapy for Cardiac Sarcoidosis: A Systematic Review
+# Status: DRAFT, extracted by agent from the paper on 2026-12-07. Owner to check against the paper.
+# Criteria are paraphrased in plain language; see the paper's Methods for the exact wording.
+
+id: jaha-2021
+review:
+  title: "Corticosteroid and Immunosuppressant Therapy for Cardiac Sarcoidosis: A Systematic Review"
+  journal: "J Am Heart Assoc 2021;10(17):e021183"
+  pmid: 34472360
+  pmcid: PMC8649244
+  doi: 10.1161/JAHA.121.021183
+  licence_note: Open access. Text is not copied into this repo; criteria below are paraphrased.
+
+question: >
+  Do corticosteroids and/or other immune-suppressing drugs help people with cardiac
+  sarcoidosis? Outcomes: heart-block recovery (atrioventricular conduction), left ventricular
+  pumping function, ventricular arrhythmias, and death.
+
+search:
+  databases:
+    - "Ovid MEDLINE ALL (1946 onwards)"
+    - "Ovid Embase Classic + Embase (1947 onwards)"
+    - "Ovid Cochrane Central Register of Controlled Trials"
+  grey_literature: [clinicaltrials.gov, NICE, CADTH, OpenGrey]
+  first_run: 2018-09-12
+  update_run: 2020-10-13      # same databases and strategy; treat as the search end date
+  end_date: 2020-10-13
+  strategy_source: "Supplement Table S1 (JAH3-10-e021183-s001.pdf), Ovid syntax"
+  strategy_text: data/sources/JAH3-10-e021183-s001.pdf   # local only (git-ignored)
+  pubmed_translation: criteria/search/jaha-2021.pubmed.txt   # our translation; mapping in scripts/translate_jaha.py
+  pubmed_date_limit: '("1800/01/01"[edat] : "2020/10/13"[edat])'
+  coverage_2026_12_07: { records: 787, included_found: 31, included_total: 34, missing_pmids: [21427276, 29610956, 32184028] }   # see gold/search-coverage.md
+  notes: >
+    Built by a medical librarian and peer reviewed (PRESS checklist). Not a PubMed search,
+    so our rebuilt PubMed search is an approximation; report how many included studies it finds.
+
+flow:   # PRISMA counts, read from the paper's flow diagram
+  records_identified: 3527
+  duplicates_removed: 791
+  screened_title_abstract: 2736
+  excluded_title_abstract: 2629
+  excluded_title_abstract_reasons:
+    not_specific_to_cardiac_sarcoidosis: 1176
+    no_immunosuppressant_use: 177
+    non_original_or_review: 311
+    not_english: 88
+    fewer_than_5_patients: 616
+    irrelevant_outcomes: 261
+  full_text_assessed: 107
+  excluded_full_text: 73
+  excluded_full_text_reasons:
+    not_specific_to_cardiac_sarcoidosis: 7
+    unpublished_abstract: 41
+    fewer_than_5_patients: 4
+    follow_up_under_3_months: 3
+    irrelevant_outcomes: 18
+  included: 34
+  included_patients: 1297
+
+screening_process:
+  reviewers: 2 independent (title/abstract and full text); a third settled disagreements
+  agreement_statistic: none reported
+
+# Rules the screener applies. `stage` says whether the rule can usually be judged from a title
+# and abstract (abstract) or only from the full paper (full_text). Only abstract-stage rules go
+# into the screening prompt; full_text rules are used in the ablation run.
+criteria:
+  include:
+    - id: I1
+      stage: abstract
+      rule: Written in English (or an English translation exists).
+    - id: I2
+      stage: abstract
+      rule: Patients have cardiac sarcoidosis.
+      detail: >
+        The paper requires diagnosis by the Heart Rhythm Society 2014 consensus criteria or the
+        Japanese Ministry of Health and Welfare criteria. Which criteria a study used is usually
+        only stated in the full text, so at abstract stage accept any study of cardiac sarcoidosis.
+    - id: I3
+      stage: abstract
+      rule: Patients received corticosteroids and/or other immunosuppressive drugs to treat cardiac sarcoidosis.
+      detail: Includes TNF-alpha inhibitors (e.g. infliximab); this review did not exclude them.
+    - id: I4
+      stage: abstract
+      rule: Reports original patient outcomes (not a review, editorial or commentary).
+    - id: I5
+      stage: abstract
+      rule: Reports at least one relevant outcome after treatment.
+      detail: Atrioventricular conduction, left ventricular function, ventricular arrhythmia, or mortality.
+  exclude:
+    - id: E1
+      stage: abstract
+      rule: Fewer than 5 patients (single case reports and very small series).
+    - id: E2
+      stage: full_text
+      rule: Follow-up shorter than 3 months.
+    - id: E3
+      stage: full_text
+      rule: Unpublished conference abstracts.
+      detail: 41 were excluded at full text for this reason. A conference abstract is often recognisable from its record, so the screener may flag but should not exclude on this alone.
+  quality:
+    tool: SIGN 50
+    used_to_exclude: false
+    note: Three included studies were rated low quality (Okamoto 1999, Kudoh 2010, Segawa 2016).
+
+study_designs_included: [retrospective cohort, prospective cohort]
+randomised_trials_found: 0
