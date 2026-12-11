@@ -57,6 +57,13 @@ in README.md up to date. Code comments and this file can stay technical.
 - Don't run two sessions that edit the same files at once; use a git worktree for parallel work.
 - Never open or read anyone's health records from a session in this repo.
 
+## Coordination with Claude chat
+
+Planning, research and review happen in a Claude chat; building happens in Claude Code. They
+coordinate through `docs/handoff/` (see its README). When the owner says "Do docs/handoff/NNN-...md":
+read the brief, do only what it asks, fill in its **Report** section, append to `docs/decisions.md`,
+set its status, and commit. Don't edit a brief's other sections.
+
 ## Phases
 
 0. Setup: install, git, private GitHub repo, AWS Agent Toolkit, budget alarm.
