@@ -156,6 +156,12 @@ Both pools together: 1,578 distinct records (630 shared), matching Phase 1.
 3. **English `<OtherAbstract>`:** read it when there is no main abstract (affects 1 record)? Agent's
    suggestion: yes, as a small parser change in Phase 3.
 
+**Owner answers (2026-12-12, after the report):**
+- Decision 2: pass no-abstract records through as "include" with no Claude call, **and** screen
+  them on title and metadata as a separate side analysis.
+- Decision 3: yes, fall back to an English `<OtherAbstract>` when there is no main abstract
+  (parser change in Phase 3).
+
 
 ## Review (Claude chat fills in)
 

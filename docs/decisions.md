@@ -158,3 +158,14 @@ Template:
 - **Decisions needed (owner):** confirm no-abstract records pass through as "include"; whether to
   read an English `<OtherAbstract>` when there is no main abstract (1 record). See brief 001 Report.
 - **Decided by:** implementation by agent; owner decisions pending
+
+## 2026-12-12 — Records with no abstract; English OtherAbstract
+- **Decision:** records with no abstract (ERJ 242, JAHA 121; 280 distinct) pass through as "include"
+  with no Claude call, and are also screened on title and metadata (publication type, MeSH,
+  language) as a separate side analysis. When a record has no main abstract but has an English
+  `<OtherAbstract>`, the parser uses it (Phase 3 change; affects 1 record today).
+  - *Why:* protects recall (Takaya 2014, PMID 25062558, an included study in both reviews, has no
+    abstract); the side analysis shows what a title-only screen would have done at small cost.
+  - *Alternatives:* pass through only (no evidence on title-only screening); screen them on title
+    and metadata in the main run (risks missing Takaya 2014 in both reviews); main abstract only.
+- **Decided by:** owner (options and recommendation proposed by agent)
