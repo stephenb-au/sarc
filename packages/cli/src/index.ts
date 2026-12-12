@@ -1,15 +1,24 @@
 // @sarc/cli — Command-line entry point: fetch | screen | score.
-//   pnpm sarc fetch --review erj-2022 | jaha-2021 | all [--refresh]
+//   pnpm sarc fetch --review erj-2022 | jaha-2021 | all [--refresh] [--update-pool]
 //   pnpm sarc fetch --pmids 21427276,29610956,32184028 --name jaha-2021-hard-cases [--refresh]
+//   pnpm sarc fetch --pool erj-2022            (cache a pinned pool's records by PMID; no search)
+//   pnpm sarc screen --review erj-2022 --model claude-haiku-5-5 [--sample 40 --seed 7] [--exclude-gold]
+//        [--pmids-file f] [--title-only] [--estimate] [--effort e] [--thinking off|adaptive]
+//   pnpm sarc screen --resume <run-id>
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { fetchPmidSet, fetchReview } from "./fetch.ts";
+import { fetchPmidSet, fetchReview, refreshPool } from "./fetch.ts";
+import { DEFAULT_PROMPT, resume, screen } from "./screen.ts";
 import { findRepoRoot, listReviewsWithSearch } from "./review.ts";
 
 const USAGE = `Usage:
-  sarc fetch --review <id>|all [--refresh]
-  sarc fetch --pmids <pmid,pmid,...> --name <set-name> [--refresh]`;
+  sarc fetch --review <id>|all [--refresh] [--update-pool]
+  sarc fetch --pmids <pmid,pmid,...> --name <set-name> [--refresh]
+  sarc fetch --pool <pool-name> [--refresh]
+  sarc screen --review <id> --model <model> [--sample N --seed S] [--exclude-gold] [--pmids-file f]
+              [--title-only] [--estimate] [--prompt file] [--effort e] [--thinking off|adaptive]
+  sarc screen --resume <run-id>`;
 
 const log = (msg: string) => console.error(msg);
 
@@ -46,11 +55,24 @@ async function main(argv: string[]): Promise<number> {
       pmids: { type: "string" },
       name: { type: "string" },
       refresh: { type: "boolean", default: false },
+      "update-pool": { type: "boolean", default: false },
+      pool: { type: "string" },
+      model: { type: "string" },
+      sample: { type: "string" },
+      seed: { type: "string" },
+      "exclude-gold": { type: "boolean", default: false },
+      "pmids-file": { type: "string" },
+      "title-only": { type: "boolean", default: false },
+      estimate: { type: "boolean", default: false },
+      prompt: { type: "string" },
+      effort: { type: "string" },
+      thinking: { type: "string" },
+      resume: { type: "string" },
       help: { type: "boolean", short: "h", default: false },
     },
   });
   const [command] = positionals;
-  if (values.help || command !== "fetch") {
+  if (values.help || (command !== "fetch" && command !== "screen")) {
     console.error(USAGE);
     return values.help ? 0 : 2;
   }
@@ -58,7 +80,38 @@ async function main(argv: string[]): Promise<number> {
   const root = findRepoRoot();
   const envFile = join(root, ".env");
   if (existsSync(envFile)) process.loadEnvFile(envFile);
-  const opts = { root, refresh: values.refresh, log };
+  const opts = { root, refresh: values.refresh, updatePool: values["update-pool"], log };
+
+  if (command === "screen") {
+    if (values.resume) return resume({ root, log }, values.resume);
+    if (!values.review || !values.model) throw new Error("screen needs --review and --model (or --resume <run-id>).");
+    const int = (v: string | undefined, name: string) => {
+      if (v === undefined) return undefined;
+      if (!/^\d+$/.test(v)) throw new Error(`--${name} must be a whole number`);
+      return Number(v);
+    };
+    return screen(
+      { root, log },
+      {
+        review: values.review,
+        model: values.model,
+        sample: int(values.sample, "sample"),
+        seed: int(values.seed, "seed"),
+        excludeGold: values["exclude-gold"],
+        pmidsFile: values["pmids-file"],
+        titleOnly: values["title-only"],
+        estimate: values.estimate,
+        prompt: values.prompt ?? DEFAULT_PROMPT,
+        effort: values.effort,
+        thinking: values.thinking,
+      },
+    );
+  }
+
+  if (values.pool) {
+    console.log(JSON.stringify(await refreshPool(values.pool, opts), null, 2));
+    return 0;
+  }
 
   if (values.review && values.pmids) throw new Error("Use either --review or --pmids, not both.");
   if (values.review) {

@@ -8,6 +8,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@sarc/core": "workspace:*",
     "@sarc/eval": "workspace:*",
     "@sarc/mimics": "workspace:*",

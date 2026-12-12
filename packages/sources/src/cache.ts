@@ -27,11 +27,12 @@ export class RecordCache {
       )`);
   }
 
+  /** The cached record, or undefined if absent or written by a different parser version (a miss). */
   get(pmid: string): CachedRecord | undefined {
     const row = this.db
       .prepare("SELECT record_json, fetched_at, parser_version FROM pubmed_records WHERE pmid = ?")
       .get(pmid) as { record_json: string; fetched_at: string; parser_version: number } | undefined;
-    if (!row) return undefined;
+    if (!row || row.parser_version !== PARSER_VERSION) return undefined;
     return {
       record: PubmedRecord.parse(JSON.parse(row.record_json)),
       fetchedAt: row.fetched_at,
@@ -78,7 +79,7 @@ export interface CachedFetchResult {
 
 /**
  * Get records from the cache, fetching only those not cached (or all of them with `refresh`).
- * Records cached by an older parser version are refetched.
+ * Records cached by another parser version count as misses and are refetched.
  */
 export async function fetchWithCache(
   client: RecordFetcher,
@@ -91,7 +92,7 @@ export async function fetchWithCache(
   if (!opts.refresh) {
     for (const p of wanted) {
       const c = cache.get(p);
-      if (c && c.parserVersion === PARSER_VERSION) have.set(p, c.record);
+      if (c) have.set(p, c.record);
     }
   }
   const fromCache = have.size;

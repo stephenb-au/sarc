@@ -1,15 +1,16 @@
 // Parse PubMed efetch XML (PubmedArticleSet) into PubmedRecord objects.
 import { XMLParser } from "fast-xml-parser";
-import type { AbstractSection, MeshHeading, PubmedRecord } from "./types.ts";
+import type { AbstractSection, AbstractSource, MeshHeading, PubmedRecord } from "./types.ts";
 
 /** Bump when parsing changes, so cached records can be told apart. */
-export const PARSER_VERSION = 1;
+export const PARSER_VERSION = 2;
 
 const ARRAY_TAGS = new Set([
   "PubmedArticle",
   "PubmedBookArticle",
   "AbstractText",
   "Abstract",
+  "OtherAbstract",
   "PublicationType",
   "MeshHeading",
   "QualifierName",
@@ -23,8 +24,19 @@ const ARRAY_TAGS = new Set([
 // Elements that can hold inline markup (<i>, <sup>, <b>, ...). Taken as raw text so the words stay in order.
 const RAW_TAGS = ["ArticleTitle", "VernacularTitle", "BookTitle", "AbstractText", "Keyword"];
 
+// One-pass decoder for the five XML entities and numeric character references. The parser's own
+// default leaves numeric references (e.g. "&#x3b2;") undecoded; PubMed XML uses them.
+const entityDecoder = {
+  decode: (text: string) => decodeEntities(text),
+  setExternalEntities: () => {},
+  addInputEntities: () => {},
+  reset: () => {},
+  setXmlVersion: () => {},
+};
+
 const parser = new XMLParser({
   ignoreAttributes: false,
+  entityDecoder,
   attributeNamePrefix: "@_",
   parseTagValue: false,
   parseAttributeValue: false,
@@ -50,13 +62,23 @@ export function cleanMarkup(raw: string): string {
   return decodeEntities(raw.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
 }
 
-/** Text content of a parsed node: a string, or an object with #text (when it has attributes). */
-function text(node: unknown): string {
+/** The string inside a parsed node: a string, or an object with #text (when it has attributes). */
+function inner(node: unknown): string {
   if (node == null) return "";
-  if (typeof node === "string") return cleanMarkup(node);
+  if (typeof node === "string") return node;
   if (typeof node === "number") return String(node);
-  if (typeof node === "object" && "#text" in (node as Node)) return text((node as Node)["#text"]);
+  if (typeof node === "object" && "#text" in (node as Node)) return inner((node as Node)["#text"]);
   return "";
+}
+
+/** Text of an ordinary node: the XML parser has already decoded entities, so only tidy whitespace. */
+function text(node: unknown): string {
+  return inner(node).replace(/\s+/g, " ").trim();
+}
+
+/** Text of a raw (stop-node) element: strip inline tags and decode entities. */
+function rawText(node: unknown): string {
+  return cleanMarkup(inner(node));
 }
 
 function attr(node: unknown, name: string): string | undefined {
@@ -76,15 +98,31 @@ function arr(node: unknown): unknown[] {
   return Array.isArray(node) ? node : [node];
 }
 
-function parseAbstract(abstractNodes: unknown): AbstractSection[] {
-  // Use the first <Abstract> (others under OtherAbstract are not read).
-  const first = obj(arr(abstractNodes)[0]);
-  return arr(first["AbstractText"])
+function sectionsOf(abstractNode: unknown): AbstractSection[] {
+  return arr(obj(abstractNode)["AbstractText"])
     .map((n) => {
       const label = attr(n, "Label") ?? null;
-      return { label: label && label.trim() !== "" ? label.trim() : null, text: text(n) };
+      return { label: label && label.trim() !== "" ? label.trim() : null, text: rawText(n) };
     })
     .filter((s) => s.text !== "");
+}
+
+/**
+ * The main <Abstract>; if it is missing or empty, the first English <OtherAbstract>
+ * (owner decision 2026-12-12).
+ */
+function parseAbstract(
+  abstractNodes: unknown,
+  otherAbstractNodes: unknown,
+): { sections: AbstractSection[]; source: AbstractSource } {
+  const main = sectionsOf(arr(abstractNodes)[0]);
+  if (main.length) return { sections: main, source: "main" };
+  for (const other of arr(otherAbstractNodes)) {
+    if ((attr(other, "Language") ?? "").toLowerCase() !== "eng") continue;
+    const sections = sectionsOf(other);
+    if (sections.length) return { sections, source: "other_english" };
+  }
+  return { sections: [], source: null };
 }
 
 export function formatAbstract(sections: AbstractSection[]): string | null {
@@ -112,7 +150,7 @@ function parseMesh(list: unknown): MeshHeading[] {
 }
 
 function parseKeywords(lists: unknown): string[] {
-  return arr(lists).flatMap((l) => arr(obj(l)["Keyword"]).map(text)).filter(Boolean);
+  return arr(lists).flatMap((l) => arr(obj(l)["Keyword"]).map(rawText)).filter(Boolean);
 }
 
 function findDoi(articleIds: unknown, elocationIds: unknown): string | null {
@@ -122,9 +160,18 @@ function findDoi(articleIds: unknown, elocationIds: unknown): string | null {
   return fromEloc ? text(fromEloc) || null : null;
 }
 
-function finish(r: Omit<PubmedRecord, "abstract" | "hasAbstract">): PubmedRecord {
-  const abstract = formatAbstract(r.abstractSections);
-  return { ...r, abstract, hasAbstract: abstract !== null };
+function finish(
+  r: Omit<PubmedRecord, "abstract" | "hasAbstract" | "abstractSections" | "abstractSource">,
+  parsed: { sections: AbstractSection[]; source: AbstractSource },
+): PubmedRecord {
+  const abstract = formatAbstract(parsed.sections);
+  return {
+    ...r,
+    abstract,
+    abstractSections: parsed.sections,
+    abstractSource: abstract === null ? null : parsed.source,
+    hasAbstract: abstract !== null,
+  };
 }
 
 function parseArticle(node: unknown): PubmedRecord {
@@ -136,12 +183,11 @@ function parseArticle(node: unknown): PubmedRecord {
   const articleDate = obj(arr(article["ArticleDate"])[0]);
   const pubmedData = obj(obj(node)["PubmedData"]);
 
-  const title = text(article["ArticleTitle"]) || text(article["VernacularTitle"]);
+  const title = rawText(article["ArticleTitle"]) || rawText(article["VernacularTitle"]);
   return finish({
     pmid: text(citation["PMID"]),
     kind: "article",
     title,
-    abstractSections: parseAbstract(article["Abstract"]),
     journal: text(journal["Title"]) || text(journal["ISOAbbreviation"]) || null,
     year: parseYear(pubDate["Year"], pubDate["MedlineDate"], articleDate["Year"]),
     publicationTypes: arr(obj(article["PublicationTypeList"])["PublicationType"]).map(text).filter(Boolean),
@@ -149,7 +195,7 @@ function parseArticle(node: unknown): PubmedRecord {
     doi: findDoi(pubmedData["ArticleIdList"], article["ELocationID"]),
     meshHeadings: parseMesh(citation["MeshHeadingList"]),
     keywords: parseKeywords(citation["KeywordList"]),
-  });
+  }, parseAbstract(article["Abstract"], citation["OtherAbstract"]));
 }
 
 function parseBook(node: unknown): PubmedRecord {
@@ -159,8 +205,7 @@ function parseBook(node: unknown): PubmedRecord {
   return finish({
     pmid: text(doc["PMID"]),
     kind: "book",
-    title: text(doc["ArticleTitle"]) || text(book["BookTitle"]),
-    abstractSections: parseAbstract(doc["Abstract"]),
+    title: rawText(doc["ArticleTitle"]) || rawText(book["BookTitle"]),
     journal: null,
     year: parseYear(pubDate["Year"], pubDate["MedlineDate"]),
     publicationTypes: arr(doc["PublicationType"]).map(text).filter(Boolean),
@@ -168,7 +213,7 @@ function parseBook(node: unknown): PubmedRecord {
     doi: findDoi(obj(obj(node)["PubmedBookData"])["ArticleIdList"], doc["ELocationID"]),
     meshHeadings: [],
     keywords: parseKeywords(doc["KeywordList"]),
-  });
+  }, parseAbstract(doc["Abstract"], doc["OtherAbstract"]));
 }
 
 /** Parse an efetch response (db=pubmed, retmode=xml). Throws if it is not a PubmedArticleSet. */

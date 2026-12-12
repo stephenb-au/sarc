@@ -1,7 +1,7 @@
 // `sarc fetch`: run a review's PubMed search (or take a PMID list), cache the records, and write
 // committed facts only: the pool's PMIDs and a summary with counts. No abstract text leaves the cache.
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   fetchWithCache,
@@ -16,8 +16,30 @@ import { byNumber, goldCoverage, loadGoldPmids, loadReviewSearch, type ReviewSea
 export interface FetchOptions {
   root: string;
   refresh: boolean;
+  /** Allow `fetch --review` to overwrite a pinned pool file whose PMIDs have changed. */
+  updatePool?: boolean;
   log: (msg: string) => void;
 }
+
+export function poolPath(root: string, name: string): string {
+  return join(root, "gold", "pools", `${name}.pmids.txt`);
+}
+
+/** PMIDs in a pinned pool file (gold/pools/<name>.pmids.txt). */
+export function readPool(root: string, name: string): string[] {
+  const file = poolPath(root, name);
+  if (!existsSync(file)) throw new Error(`No pinned pool ${file}`);
+  return readPmidList(readFileSync(file, "utf8"));
+}
+
+export function readPmidList(text: string): string[] {
+  const pmids = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  const bad = pmids.filter((p) => !/^\d+$/.test(p));
+  if (bad.length) throw new Error(`Not PMIDs: ${bad.slice(0, 5).join(", ")}`);
+  return pmids;
+}
+
+const formatPool = (pmids: string[]) => [...pmids].sort(byNumber).join("\n") + "\n";
 
 function makeClient(log: (m: string) => void): PubmedClient {
   const apiKey = process.env["NCBI_API_KEY"] || undefined;
@@ -41,13 +63,29 @@ function recordStats(records: PubmedRecord[]) {
   };
 }
 
-function writeOutputs(root: string, name: string, pmids: string[], summary: object): void {
-  const poolDir = join(root, "gold", "pools");
+/**
+ * Write the pool file and the fetch summary. A pinned pool whose PMIDs changed is only overwritten
+ * with `updatePool`; otherwise it is left alone and the change is reported (an owner decision).
+ * Returns whether the pool file was left unchanged because of a difference.
+ */
+function writeOutputs(
+  root: string,
+  name: string,
+  pmids: string[],
+  summary: Record<string, unknown>,
+  updatePool = false,
+): boolean {
   const resultDir = join(root, "results", "fetch");
-  mkdirSync(poolDir, { recursive: true });
+  mkdirSync(join(root, "gold", "pools"), { recursive: true });
   mkdirSync(resultDir, { recursive: true });
-  writeFileSync(join(poolDir, `${name}.pmids.txt`), [...pmids].sort(byNumber).join("\n") + "\n");
-  writeFileSync(join(resultDir, `${name}.json`), JSON.stringify(summary, null, 2) + "\n");
+  const file = poolPath(root, name);
+  const next = formatPool(pmids);
+  const pinned = existsSync(file) ? readFileSync(file, "utf8") : null;
+  const blocked = pinned !== null && pinned !== next && !updatePool;
+  if (!blocked) writeFileSync(file, next);
+  const out = { ...summary, poolFile: `gold/pools/${name}.pmids.txt`, poolDiffersFromPinned: pinned !== null && pinned !== next, poolUpdated: !blocked };
+  writeFileSync(join(resultDir, `${name}.json`), JSON.stringify(out, null, 2) + "\n");
+  return blocked;
 }
 
 export async function fetchReview(reviewId: string, opts: FetchOptions) {
@@ -100,7 +138,12 @@ export async function fetchReview(reviewId: string, opts: FetchOptions) {
       },
       requests: { ...client.requests },
     };
-    writeOutputs(root, reviewId, search.pmids, summary);
+    if (writeOutputs(root, reviewId, search.pmids, summary, opts.updatePool)) {
+      log(
+        `WARNING: ${reviewId}: PubMed now returns a different set than the pinned pool ` +
+          `gold/pools/${reviewId}.pmids.txt. The pool was NOT changed (owner decision; rerun with --update-pool to replace it).`,
+      );
+    }
     return summary;
   } finally {
     cache.close();
@@ -139,8 +182,38 @@ export async function fetchPmidSet(name: string, pmids: string[], opts: FetchOpt
       gold: null,
       requests: { ...client.requests },
     };
-    writeOutputs(root, name, fetched.records.map((r) => r.pmid), summary);
+    if (writeOutputs(root, name, fetched.records.map((r) => r.pmid), summary, opts.updatePool)) {
+      log(`WARNING: ${name}: fetched set differs from the pinned pool; pool NOT changed (use --update-pool).`);
+    }
     return summary;
+  } finally {
+    cache.close();
+  }
+}
+
+/**
+ * Make sure every record of a pinned pool is in the cache (current parser version), fetching
+ * misses by PMID. Never searches and never changes the pool file.
+ */
+export async function refreshPool(name: string, opts: FetchOptions) {
+  const { root, log } = opts;
+  const pmids = readPool(root, name);
+  const client = makeClient(log);
+  const cache = new RecordCache(join(root, "data", "cache", "pubmed.sqlite"));
+  try {
+    const fetched = await fetchWithCache(client, cache, pmids, { refresh: opts.refresh });
+    const stats = recordStats(fetched.records);
+    return {
+      name,
+      pmids: pmids.length,
+      fromCache: fetched.fromCache,
+      fromNetwork: fetched.fromNetwork,
+      notReturnedByPubmed: fetched.missing,
+      withAbstract: stats.withAbstract,
+      withoutAbstract: stats.withoutAbstract,
+      fromOtherAbstract: fetched.records.filter((r) => r.abstractSource === "other_english").map((r) => r.pmid),
+      efetchCalls: client.requests.efetch,
+    };
   } finally {
     cache.close();
   }

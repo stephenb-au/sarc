@@ -57,7 +57,7 @@
           <JournalIssue CitedMedium="Print">
             <PubDate><MedlineDate>1998 Dec-1999 Jan</MedlineDate></PubDate>
           </JournalIssue>
-          <Title>Archives of Placeholder Studies</Title>
+          <Title>Archives of Placeholder &amp;lt;Studies&amp;gt; &#x3b2;</Title>
         </Journal>
         <ArticleTitle></ArticleTitle>
         <VernacularTitle>Synthetischer Datensatz zwei.</VernacularTitle>
@@ -67,6 +67,9 @@
           <PublicationType UI="D002363">Case Reports</PublicationType>
         </PublicationTypeList>
       </Article>
+      <OtherAbstract Type="Publisher" Language="ger">
+        <AbstractText>Platzhalter ohne englische Fassung.</AbstractText>
+      </OtherAbstract>
     </MedlineCitation>
     <PubmedData>
       <ArticleIdList>
@@ -89,6 +92,26 @@
         <Language>eng</Language>
         <PublicationTypeList><PublicationType UI="D016454">Review</PublicationType></PublicationTypeList>
       </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation Status="MEDLINE" Owner="NLM">
+      <PMID Version="1">90000005</PMID>
+      <Article PubModel="Print">
+        <Journal>
+          <JournalIssue CitedMedium="Print"><PubDate><Year>2010</Year></PubDate></JournalIssue>
+          <Title>Revue Synthetique</Title>
+        </Journal>
+        <ArticleTitle>[Synthetic record five, translated title].</ArticleTitle>
+        <Language>fre</Language>
+        <PublicationTypeList><PublicationType UI="D016428">Journal Article</PublicationType></PublicationTypeList>
+      </Article>
+      <OtherAbstract Type="Publisher" Language="fre">
+        <AbstractText>Texte fictif en francais.</AbstractText>
+      </OtherAbstract>
+      <OtherAbstract Type="Publisher" Language="eng">
+        <AbstractText Label="AIM">Placeholder English <i>other</i> abstract.</AbstractText>
+      </OtherAbstract>
     </MedlineCitation>
   </PubmedArticle>
   <PubmedBookArticle>

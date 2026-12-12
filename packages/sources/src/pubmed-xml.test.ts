@@ -10,7 +10,7 @@ describe("parsePubmedXml", () => {
   const byPmid = new Map(records.map((r) => [r.pmid, r]));
 
   it("parses every article and book record", () => {
-    expect(records.map((r) => r.pmid).sort()).toEqual(["90000001", "90000002", "90000003", "90000004"]);
+    expect(records.map((r) => r.pmid).sort()).toEqual(["90000001", "90000002", "90000003", "90000004", "90000005"]);
   });
 
   it("keeps structured abstract labels, strips inline markup and decodes entities", () => {
@@ -56,6 +56,22 @@ describe("parsePubmedXml", () => {
     expect(r.doi).toBe("10.0000/synthetic.0002");
     expect(r.languages).toEqual(["ger"]);
     expect(r.meshHeadings).toEqual([]);
+    expect(r.abstractSource).toBeNull();
+  });
+
+  it("does not double-decode or strip text in ordinary fields", () => {
+    // XML "&amp;lt;Studies&amp;gt;" is the literal text "&lt;Studies&gt;"; it must stay that way.
+    expect(byPmid.get("90000002")!.journal).toBe("Archives of Placeholder &lt;Studies&gt; \u03b2");
+  });
+
+  it("falls back to an English OtherAbstract only when there is no main abstract", () => {
+    const r = byPmid.get("90000005")!;
+    expect(r.hasAbstract).toBe(true);
+    expect(r.abstractSource).toBe("other_english");
+    expect(r.abstract).toBe("AIM: Placeholder English other abstract.");
+    expect(byPmid.get("90000001")!.abstractSource).toBe("main");
+    // A non-English OtherAbstract is not used.
+    expect(byPmid.get("90000002")!.hasAbstract).toBe(false);
   });
 
   it("handles an unlabelled abstract and a missing PubmedData block", () => {

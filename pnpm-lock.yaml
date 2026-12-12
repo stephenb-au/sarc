@@ -200,6 +200,9 @@ importers:
 
   packages/cli:
     dependencies:
+      '@anthropic-ai/sdk':
+        specifier: ^1.14.0
+        version: 1.14.0(zod@4.6.7)
       '@sarc/core':
         specifier: workspace:*
         version: link:../core
@@ -224,9 +227,16 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^1.14.0
         version: 1.14.0(zod@4.6.7)
+      '@sarc/sources':
+        specifier: workspace:*
+        version: link:../sources
       zod:
         specifier: ^4.6.7
         version: 4.6.7
+    devDependencies:
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
   packages/eval:
     dependencies:

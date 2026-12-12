@@ -9,6 +9,7 @@ function rec(pmid: string): PubmedRecord {
     title: `Synthetic ${pmid}`,
     abstract: null,
     abstractSections: [],
+    abstractSource: null,
     hasAbstract: false,
     journal: null,
     year: 2000,

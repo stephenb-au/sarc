@@ -169,3 +169,23 @@ Template:
   - *Alternatives:* pass through only (no evidence on title-only screening); screen them on title
     and metadata in the main run (risks missing Takaya 2014 in both reviews); main abstract only.
 - **Decided by:** owner (options and recommendation proposed by agent)
+
+## 2026-12-12 — Phase 3: screener, cost guard and pilot (brief 002)
+- **Done:** parser follow-ups (English `<OtherAbstract>` fallback, no double-decoding, one-pass
+  entity decoder, `PARSER_VERSION` 2); pinned pools protected from silent rewrites (`--update-pool`)
+  and refreshable by PMID (`fetch --pool`); `packages/core` (prompt builder, output schema, Message
+  Batches runner with resume and one retry, recall-first decisions, pricing, estimate, budget guard);
+  `sarc screen`. Pilot on 43 records (40 non-gold ERJ + 3 hard cases), Haiku and Sonnet: 0 schema
+  failures, cache hits on 37 of 38 requests, US$0.003 and US$0.053.
+- **Implementation choices (agent; owner to confirm via brief 002 decisions):** prompt template
+  `screen-v1.md` includes the review question and abstract-stage rules only; user message omits
+  PMID, DOI, authors and keywords; `reason` first in the output schema; 1-hour cache TTL for batches;
+  thinking off for Haiku (`disabled`) and Sonnet (`between_tools`), adaptive at low effort for Opus;
+  the budget guard uses the no-cache estimate (a ceiling) and UTC months.
+  - *Alternatives:* tool-use schema instead of `output_config.format`; 5-minute cache; thinking on
+    for all models (more cost, unmeasured benefit).
+- **Projected cost, both reviews, one run:** Haiku ~US$0.14, Sonnet ~US$2.53, Opus ~US$18-23 (Opus
+  output assumed, not measured).
+- **Decisions needed (owner):** approve the prompt; how to change it without overfitting; score
+  scale; full-run plan and spend; thinking/effort settings. See brief 002 Report.
+- **Decided by:** implementation by agent; owner decisions pending

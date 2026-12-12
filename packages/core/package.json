@@ -9,6 +9,10 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
+    "@sarc/sources": "workspace:*",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }

@@ -7,6 +7,10 @@ export const AbstractSection = z.object({
 });
 export type AbstractSection = z.infer<typeof AbstractSection>;
 
+/** Where the abstract text came from: the main <Abstract>, or an English <OtherAbstract> fallback. */
+export const AbstractSource = z.enum(["main", "other_english"]).nullable();
+export type AbstractSource = z.infer<typeof AbstractSource>;
+
 export const MeshHeading = z.object({
   descriptor: z.string(),
   major: z.boolean(),
@@ -22,6 +26,7 @@ export const PubmedRecord = z.object({
   /** Abstract with section labels kept ("LABEL: text" paragraphs), or null if none. */
   abstract: z.string().nullable(),
   abstractSections: z.array(AbstractSection),
+  abstractSource: AbstractSource,
   hasAbstract: z.boolean(),
   journal: z.string().nullable(),
   year: z.number().int().nullable(),
