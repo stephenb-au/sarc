@@ -165,4 +165,25 @@ Both pools together: 1,578 distinct records (630 shared), matching Phase 1.
 
 ## Review (Claude chat fills in)
 
-_Pending._
+Claude chat, 2026-12-12. **Accepted.**
+
+Checked: git history (commits 39c880c, ee8d1ce); `pubmed.ts`, `http.ts`, `pubmed-xml.ts`, `cache.ts`,
+`cli/src/fetch.ts`; committed outputs; `git ls-files`. Tests were not rerun here (the chat's shell
+can't run the Mac's toolchain); relying on the Report for `pnpm test` / `typecheck`.
+
+- Acceptance checks hold: counts 1,421 / 787 match Phase 1; gold coverage matches
+  `gold/search-coverage.md`; committed JSON holds only counts, PMIDs and publication types (no string
+  over 120 characters); no cache, `.env` or abstract text tracked; the test fixture is synthetic.
+- Good choices: API key sent in the POST body (never in URLs or error messages); count-change and
+  10,000-record guards fail loudly; cache stamped with a parser version; batches saved as they arrive.
+
+**Follow-ups (carried into brief 002):**
+1. **Screen from the pinned pool, not a fresh search.** `fetch` always reruns esearch, so if PubMed
+   changes, the pool files change. Screening runs must read `gold/pools/<review>.pmids.txt` so every
+   run uses the same records; a changed count becomes an owner decision, not a silent drift.
+2. **Parser:** non-raw fields (journal, MeSH, publication types) pass through `cleanMarkup` after the
+   XML parser has already decoded entities, so a literal `<...>` in those fields would be stripped and
+   `&amp;lt;` double-decoded. Low impact; fix alongside the `<OtherAbstract>` change and bump
+   `PARSER_VERSION` so cached records refresh.
+3. Minor: `results/fetch/*.json` include `runAt`, so a rerun with identical results still changes git.
+   Acceptable; no action needed.
