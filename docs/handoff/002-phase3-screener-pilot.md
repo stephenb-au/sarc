@@ -239,4 +239,29 @@ A 40-record Opus pilot (about US$0.40) would replace the guess with a measuremen
 
 ## Review (Claude chat fills in)
 
-_Pending._
+Claude chat, 2026-12-13. **Accepted.**
+
+Checked: commits c392360 and c1df71c; `prompts/screen-v1.md`; `prompt.ts`, `criteria.ts`, `budget.ts`;
+committed manifests; `git ls-files`. Tests not rerun here (relying on the Report).
+
+- **Prompt:** recall-first instructions, a "don't rely on knowledge of a particular paper" line
+  (a guard against training-data recall), the record treated as material not instructions, and
+  rule notes (`detail`) rendered with each rule. Only abstract-stage rules appear; PMID, DOI and
+  authors are left out of the record. Good.
+- **Cost check:** recomputed the Sonnet pilot from the token counts (Batch prices, cached prefix at
+  5%, 1-hour cache write, 113 output tokens per request): about US$0.053, matching the manifest's
+  US$0.0534. Haiku likewise. The projections are credible.
+- **Hygiene:** manifests hold numbers, hashes, settings and batch ids only (longest string 64
+  characters); nothing from `results/raw/` is tracked.
+
+**Notes (no change now; the prompt is frozen):**
+1. ERJ rule **E3** (duplicate publication) is tagged `abstract`, so it is in the frozen prompt, but it
+   can't be judged from a single record. The "exclude only when the record clearly shows" instruction
+   makes harm unlikely. In error analysis, check whether any exclusion cites E3; if a `screen-v2` is
+   ever made, retag E3 as `full_text`.
+2. The pilot screened the 3 hard cases with **ERJ's** criteria. They are JAHA studies, so the hard-case
+   test proper must use **JAHA's** criteria (carried into brief 004).
+3. The budget guard counts this repo's manifests only. When another project starts using the API with the
+   same key, the Anthropic Console limit is the only shared cap; consider a shared spend record then.
+4. Not verified here: the per-model request settings (thinking and effort options). The successful
+   pilot runs are the evidence they work.
