@@ -269,4 +269,34 @@ spend limit is set.
 
 ## Review (Claude chat fills in)
 
-_Pending._
+Claude chat, 2026-12-14. **Accepted.**
+
+Checked: commits 6f353f0 to 0197d94; the Report; vote metrics JSON (`excludingPassThrough` blocks);
+the Phase 1 flow counts in `criteria/*.yaml`. Tests and hand-count script not rerun here.
+
+- **Process was sound:** estimates committed before spending (05df8fc); actual spend US$14.07 against
+  US$14.06 expected; the guard now counts runs in flight; 0 schema failures in 19,319 requests;
+  frozen paths unchanged since 9c90512; an independent Python recount matches on all six sets.
+- **The "30 hard-case runs" in the acceptance list was the chat's error** (the run table says 5 per
+  model = 10). Running the 10 was correct.
+
+**Facts the owner may want for the write-up (numbers only; interpretation is the owner's):**
+1. **Recall is 100% in every run, but the samples are small.** The 95% intervals' lower ends are
+   84.5% (ERJ, 21 studies) and 89.0% (JAHA, 31). Both reviews predate the models' training cutoff;
+   the prompt guards against recall of specific papers, but contamination can't be ruled out
+   without the post-cutoff test set still listed in AGENTS.md.
+2. **How much Claude keeps, compared with the human first screen.** Among records with an abstract,
+   the majority votes screened in: ERJ Haiku 180 of 1,179 (15.3%), ERJ Sonnet 130 (11.0%), JAHA
+   Haiku 136 of 667 (20.4%), JAHA Sonnet 110 (16.5%). The review teams kept, at title and abstract:
+   ERJ 112 of 1,698 (6.6%), JAHA 107 of 2,736 (3.9%), over larger multi-database sets, so not a
+   like-for-like comparison.
+3. **The no-abstract rule is the largest single source of reading.** ERJ: 242 pass-through records,
+   more than Sonnet's 130 abstract-based includes. The title-only side test shows the trade-off:
+   Sonnet would have read 7 of the 242 but dropped Takaya 2014 (gold) on ERJ; Haiku read 31 and kept it.
+4. **Claude-vs-team kappa (0.07-0.18) is not comparable with the human-vs-human 0.62.** The teams' lists
+   are full-text decisions, Claude's are first-screen decisions; the human figure compares two
+   full-text lists. Presenting them side by side would mislead; see owner decision in brief 005.
+5. **Hard cases with JAHA's rules:** both models kept 2 of 3 in every run and excluded 32184028 in every
+   run (citing I3 and I5): the abstract never mentions treatment, so excluding it follows the rules.
+6. One Sonnet ERJ run missed the cache on about 265 requests (US$2.41 against about US$1.58): budget
+   on the ceiling, not the expectation.
