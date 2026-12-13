@@ -300,3 +300,15 @@ Template:
   - Open for the owner (brief 005 Report): a thinking-off control for the thinking test (Sonnet did
     no thinking with thinking on); keep or drop Claude-vs-team; error categorisation files.
 - **Decided by:** owner (runs and scope); agent (implementation details above)
+
+## 2026-12-14 — Owner answers to brief 005
+- **Decision:**
+  - Thinking-on test: add a control in a later brief (five fresh thinking-off runs per model on the
+    same 80 records, about US$0.35), because the records were chosen for disagreement and Sonnet did
+    no thinking with thinking on.
+  - Claude-vs-team agreement stays in the write-up in its own section, with the caveat that it
+    compares first-screen with full-text decisions.
+  - Error categorisation: owner categorises all 9 export files (3 FN rows, 247 FP rows).
+  - *Alternatives:* report the thinking test as is, or drop it; drop Claude-vs-team; a smaller FP set,
+    or agent-drafted categories for owner review.
+- **Decided by:** owner (options and recommendations proposed by agent)

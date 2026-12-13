@@ -212,6 +212,12 @@ in them is a new `run.sample` field (needed to tell full-pool single runs from s
    and 12 FP, 0 FN) and the single-run files exist too. The local copies with titles and reasons are
    in git-ignored `results/raw/error-analysis/`.
 
+**Owner answers (2026-12-14)**
+1. Thinking test: add a control in a later brief: five fresh thinking-off runs per model on the same
+   80 records (about US$0.35). No runs in this brief.
+2. Claude-vs-team agreement: keep it in its own section with the caveat (as `SUMMARY.md` has it now).
+3. Error categorisation: the owner categorises all 9 files listed above (3 FN rows, 247 FP rows).
+
 ## Review (Claude chat fills in)
 
 _Pending._
