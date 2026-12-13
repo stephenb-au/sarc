@@ -264,6 +264,9 @@ ALL MATCH
 
 The Opus run and the thinking-on test are not run here; they wait for the next brief.
 
+Owner confirmed (2026-12-14): `results/raw/` is backed up privately, and the Anthropic Console monthly
+spend limit is set.
+
 ## Review (Claude chat fills in)
 
 _Pending._
