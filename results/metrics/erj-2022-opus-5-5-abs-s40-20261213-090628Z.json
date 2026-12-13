@@ -1,0 +1,183 @@
+{
+  "kind": "run",
+  "id": "erj-2022-opus-5-5-abs-s40-20261213-090628Z",
+  "run": {
+    "runId": "erj-2022-opus-5-5-abs-s40-20261213-090628Z",
+    "review": "erj-2022",
+    "pool": "erj-2022",
+    "model": "claude-opus-5-5",
+    "mode": "abstract",
+    "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+    "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+    "selectedSha256": "01377bb051bc728058bb2a2d89be489572a14e27cdd2a59117b2687d36417b93"
+  },
+  "cost": {
+    "actualUsd": 0.077102,
+    "records": 40,
+    "sent": 29,
+    "usdPer1000Records": 1.92755,
+    "usdPer1000Sent": 2.658689655172414
+  },
+  "metrics": {
+    "records": {
+      "inRun": 40,
+      "evaluated": 40,
+      "outsidePool": 0,
+      "passThrough": 11,
+      "failed": 0
+    },
+    "goldInPool": 21,
+    "all": {
+      "records": 40,
+      "gold": 0,
+      "screenedIn": 14,
+      "screenedOut": 26,
+      "confusion": {
+        "tp": 0,
+        "fp": 14,
+        "fn": 0,
+        "tn": 26
+      },
+      "recall": {
+        "k": 0,
+        "n": 0,
+        "value": null,
+        "ci95": null
+      },
+      "precisionLowerBound": {
+        "k": 0,
+        "n": 14,
+        "value": 0,
+        "ci95": [
+          0,
+          0.2153108027376358
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 26,
+        "n": 40,
+        "value": 0.65,
+        "ci95": [
+          0.49505880837257693,
+          0.7786547112682372
+        ]
+      },
+      "wss95": null,
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E2": 20,
+        "I1": 6,
+        "I2": 8,
+        "I3": 13,
+        "I4": 9
+      }
+    },
+    "excludingPassThrough": {
+      "passThroughRemoved": 11,
+      "goldAmongPassThrough": 0,
+      "records": 29,
+      "gold": 0,
+      "screenedIn": 3,
+      "screenedOut": 26,
+      "confusion": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "tn": 26
+      },
+      "recall": {
+        "k": 0,
+        "n": 0,
+        "value": null,
+        "ci95": null
+      },
+      "precisionLowerBound": {
+        "k": 0,
+        "n": 3,
+        "value": 0,
+        "ci95": [
+          0,
+          0.5614970317550454
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 26,
+        "n": 29,
+        "value": 0.896551724137931,
+        "ci95": [
+          0.736149189092262,
+          0.9641851086493229
+        ]
+      },
+      "wss95": null,
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E2": 20,
+        "I1": 6,
+        "I2": 8,
+        "I3": 13,
+        "I4": 9
+      }
+    },
+    "agreementWithTeam": {
+      "allRecords": {
+        "records": 40,
+        "overlap": {
+          "either": 14,
+          "both": 0,
+          "onlyA": 14,
+          "onlyB": 0,
+          "jaccard": 0
+        },
+        "kappa": {
+          "table": {
+            "both": 0,
+            "onlyA": 14,
+            "onlyB": 0,
+            "neither": 26
+          },
+          "records": 40,
+          "po": 0.65,
+          "pe": 0.65,
+          "kappa": 0
+        }
+      },
+      "sharedScope": {
+        "records": 40,
+        "overlap": {
+          "either": 14,
+          "both": 0,
+          "onlyA": 14,
+          "onlyB": 0,
+          "jaccard": 0
+        },
+        "kappa": {
+          "table": {
+            "both": 0,
+            "onlyA": 14,
+            "onlyB": 0,
+            "neither": 26
+          },
+          "records": 40,
+          "po": 0.65,
+          "pe": 0.65,
+          "kappa": 0
+        }
+      }
+    },
+    "hardCases": null,
+    "perRecord": null,
+    "errorAnalysis": {
+      "file": "results/error-analysis/erj-2022-opus-5-5-abs-s40-20261213-090628Z.csv",
+      "falseNegatives": 0,
+      "falsePositives": 14,
+      "falsePositivesExported": 14,
+      "seed": 20261213
+    },
+    "notes": [
+      "recall undefined: no included studies among the evaluated records",
+      "sample: 0 of 21 included studies in the pool are among these records"
+    ]
+  }
+}

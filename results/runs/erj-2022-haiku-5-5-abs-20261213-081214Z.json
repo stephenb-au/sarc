@@ -1,0 +1,113 @@
+{
+  "runId": "erj-2022-haiku-5-5-abs-20261213-081214Z",
+  "createdAt": "2026-12-13T08:12:14.809Z",
+  "finishedAt": "2026-12-13T08:16:54.065Z",
+  "wallTimeSeconds": 279,
+  "review": "erj-2022",
+  "mode": "abstract",
+  "model": "claude-haiku-5-5",
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "thinking": "off",
+    "effort": "medium",
+    "maxTokens": 1024,
+    "cacheTtl": "1h",
+    "thinkingParam": {
+      "type": "disabled"
+    },
+    "api": "message-batches",
+    "structuredOutput": "output_config.format json_schema"
+  },
+  "selection": {
+    "poolFile": "gold/pools/erj-2022.pmids.txt",
+    "poolSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c",
+    "poolSize": 1421,
+    "excludeGold": false,
+    "goldExcluded": 0,
+    "sample": null,
+    "seed": null,
+    "extraPmidsFile": null,
+    "extraPmidsSha256": null,
+    "extraPmids": 0,
+    "selected": 1421,
+    "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+  },
+  "prompt": {
+    "templateFile": "packages/core/prompts/screen-v1.md",
+    "templateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+    "stages": [
+      "abstract"
+    ],
+    "ruleIds": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "E1",
+      "E2",
+      "E3"
+    ]
+  },
+  "criteria": {
+    "file": "criteria/erj-2022.yaml",
+    "sha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f"
+  },
+  "outputSchemaSha256": "0e5ff29c28f58d1b5e3cf3c35f8c15f8160a723fb1c2ef633e9deaf593d7bdd2",
+  "parserVersion": 3,
+  "batches": [
+    {
+      "round": 1,
+      "batchId": "msgbatch_019h1zpX62MLYh1smEuHy8zn",
+      "requests": 1179,
+      "submittedAt": "2026-12-13T08:12:18.541Z",
+      "endedAt": "2026-12-13T08:16:53.937Z",
+      "requestCounts": {
+        "processing": 0,
+        "succeeded": 1179,
+        "errored": 0,
+        "canceled": 0,
+        "expired": 0
+      }
+    }
+  ],
+  "records": {
+    "selected": 1421,
+    "sent": 1179,
+    "passedThrough": 242,
+    "validFirstTry": 1179,
+    "retried": 0,
+    "failedAfterRetry": 0,
+    "sentAttempts": 1179
+  },
+  "failures": [],
+  "decisions": {
+    "include": 51,
+    "exclude": 995,
+    "unsure": 133,
+    "passThroughInclude": 242,
+    "failedAsUnsure": 0,
+    "screenedIn": 426,
+    "screenedOut": 995
+  },
+  "tokens": {
+    "input": 825024,
+    "cacheWrite5m": 0,
+    "cacheWrite1h": 0,
+    "cacheRead": 1885221,
+    "output": 138383
+  },
+  "cost": {
+    "actualUsd": 0.085273,
+    "pricesChecked": "2026-12-12",
+    "batchDiscount": 0.5,
+    "estimate": {
+      "noCacheUsd": 0.17609590539473685,
+      "fullCacheUsd": 0.09104214539473686,
+      "meanInputTokens": 2371.55,
+      "prefixTokens": 1606,
+      "outputTokensPerRecord": 123.13157894736842,
+      "outputSource": "measured from earlier runs"
+    }
+  }
+}

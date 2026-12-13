@@ -239,3 +239,29 @@ Template:
   - *Alternatives:* best and worst both as headline, or random tie order; majority vote or both as
     the repeated-run headline; an edited category list.
 - **Decided by:** owner (options and recommendations proposed by agent)
+
+## 2026-12-13 — Phase 5: full runs and scores (brief 004)
+- **Done:** 35 runs through the Message Batches API with the frozen `screen-v1` prompt:
+  - Haiku x5 and Sonnet x5 on ERJ (1,421 records) and JAHA (787);
+  - JAHA's rules on the 3 hard cases, x5 per model;
+  - title-only runs on the no-abstract records (ERJ 242, JAHA 120) per model;
+  - a 40-record Opus pilot (seed 20261213).
+
+  0 schema failures in 19,319 requests. Spend US$14.07 (estimate US$14.06, committed before the
+  runs); month total US$14.13. Scored with `sarc score`. The repeated-runs figures match an
+  independent hand count (`scripts/check_consistency.py`) for all six review x model sets. Prompt,
+  criteria and pools unchanged.
+- **Implementation choices (agent):**
+  - `sarc screen --pool` for the hard-case test.
+  - The budget guard counts runs still in flight, and runs start one at a time, so batches could run
+    side by side in waves without the guard being bypassed.
+  - Scoring uses each run's own pool.
+  - Cost per 1,000 divides by records that got a decision.
+  - `SUMMARY.md` leads with the mean over runs.
+  - *Alternative:* fully sequential runs (several hours longer, mostly because of the 45-minute
+    Sonnet ERJ batches).
+- **Decisions needed (owner):** Opus (measured about US$4.75 per run on both reviews); which 40
+  records for the thinking-on side test; confirm the three brief 003 agent choices; error
+  categorisation. See brief 004 Report.
+- **Decided by:** runs as approved by the owner (2026-12-13 plan); implementation by agent; owner
+  decisions pending

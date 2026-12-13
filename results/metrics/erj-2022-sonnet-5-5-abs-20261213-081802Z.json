@@ -1,0 +1,240 @@
+{
+  "kind": "run",
+  "id": "erj-2022-sonnet-5-5-abs-20261213-081802Z",
+  "run": {
+    "runId": "erj-2022-sonnet-5-5-abs-20261213-081802Z",
+    "review": "erj-2022",
+    "pool": "erj-2022",
+    "model": "claude-sonnet-5-5",
+    "mode": "abstract",
+    "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+    "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+    "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+  },
+  "cost": {
+    "actualUsd": 1.57833,
+    "records": 1421,
+    "sent": 1179,
+    "usdPer1000Records": 1.1107178043631245,
+    "usdPer1000Sent": 1.338702290076336
+  },
+  "metrics": {
+    "records": {
+      "inRun": 1421,
+      "evaluated": 1421,
+      "outsidePool": 0,
+      "passThrough": 242,
+      "failed": 0
+    },
+    "goldInPool": 21,
+    "all": {
+      "records": 1421,
+      "gold": 21,
+      "screenedIn": 375,
+      "screenedOut": 1046,
+      "confusion": {
+        "tp": 21,
+        "fp": 354,
+        "fn": 0,
+        "tn": 1046
+      },
+      "recall": {
+        "k": 21,
+        "n": 21,
+        "value": 1,
+        "ci95": [
+          0.8453609810751531,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 21,
+        "n": 375,
+        "value": 0.056,
+        "ci95": [
+          0.03691591370862175,
+          0.08408842135912731
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 1046,
+        "n": 1421,
+        "value": 0.7361013370865588,
+        "ci95": [
+          0.7125708740943257,
+          0.7583587130861105
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 21,
+        "goldNeeded": 20,
+        "unscoredReadFirst": 242,
+        "cut": {
+          "score": 72,
+          "recordsWithThisScore": 7,
+          "goldWithThisScore": 2
+        },
+        "best": {
+          "read": 273,
+          "recall": 0.9523809523809523,
+          "wss": 0.7578817733990147
+        },
+        "worst": {
+          "read": 278,
+          "recall": 0.9523809523809523,
+          "wss": 0.7543631245601689
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 9,
+        "E2": 764,
+        "E3": 1,
+        "I1": 188,
+        "I2": 576,
+        "I3": 552,
+        "I4": 588
+      }
+    },
+    "excludingPassThrough": {
+      "passThroughRemoved": 242,
+      "goldAmongPassThrough": 1,
+      "records": 1179,
+      "gold": 20,
+      "screenedIn": 133,
+      "screenedOut": 1046,
+      "confusion": {
+        "tp": 20,
+        "fp": 113,
+        "fn": 0,
+        "tn": 1046
+      },
+      "recall": {
+        "k": 20,
+        "n": 20,
+        "value": 1,
+        "ci95": [
+          0.8388748419471806,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 20,
+        "n": 133,
+        "value": 0.15037593984962405,
+        "ci95": [
+          0.09950350985423632,
+          0.2208778950103551
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 1046,
+        "n": 1179,
+        "value": 0.8871925360474979,
+        "ci95": [
+          0.8678626409770939,
+          0.9040074969789017
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 20,
+        "goldNeeded": 19,
+        "unscoredReadFirst": 0,
+        "cut": {
+          "score": 72,
+          "recordsWithThisScore": 7,
+          "goldWithThisScore": 2
+        },
+        "best": {
+          "read": 31,
+          "recall": 0.95,
+          "wss": 0.9237065309584394
+        },
+        "worst": {
+          "read": 36,
+          "recall": 0.95,
+          "wss": 0.9194656488549617
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 9,
+        "E2": 764,
+        "E3": 1,
+        "I1": 188,
+        "I2": 576,
+        "I3": 552,
+        "I4": 588
+      }
+    },
+    "agreementWithTeam": {
+      "allRecords": {
+        "records": 1421,
+        "overlap": {
+          "either": 375,
+          "both": 21,
+          "onlyA": 354,
+          "onlyB": 0,
+          "jaccard": 0.056
+        },
+        "kappa": {
+          "table": {
+            "both": 21,
+            "onlyA": 354,
+            "onlyB": 0,
+            "neither": 1046
+          },
+          "records": 1421,
+          "po": 0.7508796622097115,
+          "pe": 0.7291229724436062,
+          "kappa": 0.08031943484604177
+        }
+      },
+      "sharedScope": {
+        "records": 1407,
+        "overlap": {
+          "either": 373,
+          "both": 21,
+          "onlyA": 352,
+          "onlyB": 0,
+          "jaccard": 0.05630026809651475
+        },
+        "kappa": {
+          "table": {
+            "both": 21,
+            "onlyA": 352,
+            "onlyB": 0,
+            "neither": 1034
+          },
+          "records": 1407,
+          "po": 0.749822316986496,
+          "pe": 0.7278850947819537,
+          "kappa": 0.08061749571183527
+        }
+      }
+    },
+    "hardCases": {
+      "criteriaReview": "erj-2022",
+      "records": [
+        {
+          "pmid": "29610956",
+          "decision": "include",
+          "source": "model",
+          "score": 62
+        }
+      ]
+    },
+    "perRecord": null,
+    "errorAnalysis": {
+      "file": "results/error-analysis/erj-2022-sonnet-5-5-abs-20261213-081802Z.csv",
+      "falseNegatives": 0,
+      "falsePositives": 354,
+      "falsePositivesExported": 40,
+      "seed": 20261213
+    },
+    "notes": []
+  }
+}

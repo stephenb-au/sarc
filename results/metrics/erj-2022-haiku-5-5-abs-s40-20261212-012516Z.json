@@ -4,6 +4,7 @@
   "run": {
     "runId": "erj-2022-haiku-5-5-abs-s40-20261212-012516Z",
     "review": "erj-2022",
+    "pool": "erj-2022",
     "model": "claude-haiku-5-5",
     "mode": "abstract",
     "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",

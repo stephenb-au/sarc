@@ -1,0 +1,1687 @@
+{
+  "kind": "run",
+  "id": "erj-2022-sonnet-5-5-title-20261213-090558Z",
+  "run": {
+    "runId": "erj-2022-sonnet-5-5-title-20261213-090558Z",
+    "review": "erj-2022",
+    "pool": "erj-2022",
+    "model": "claude-sonnet-5-5",
+    "mode": "title_only",
+    "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+    "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+    "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+  },
+  "cost": {
+    "actualUsd": 0.201743,
+    "records": 242,
+    "sent": 242,
+    "usdPer1000Records": 0.8336487603305786,
+    "usdPer1000Sent": 0.8336487603305786
+  },
+  "metrics": {
+    "records": {
+      "inRun": 242,
+      "evaluated": 242,
+      "outsidePool": 0,
+      "passThrough": 0,
+      "failed": 0
+    },
+    "goldInPool": 21,
+    "all": {
+      "records": 242,
+      "gold": 1,
+      "screenedIn": 7,
+      "screenedOut": 235,
+      "confusion": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 1,
+        "tn": 234
+      },
+      "recall": {
+        "k": 0,
+        "n": 1,
+        "value": 0,
+        "ci95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 0,
+        "n": 7,
+        "value": 0,
+        "ci95": [
+          0,
+          0.35433043506668743
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 235,
+        "n": 242,
+        "value": 0.9710743801652892,
+        "ci95": [
+          0.9415077774414385,
+          0.985919195591182
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 1,
+        "goldNeeded": 1,
+        "unscoredReadFirst": 0,
+        "cut": {
+          "score": 15,
+          "recordsWithThisScore": 3,
+          "goldWithThisScore": 1
+        },
+        "best": {
+          "read": 7,
+          "recall": 1,
+          "wss": 0.9210743801652892
+        },
+        "worst": {
+          "read": 9,
+          "recall": 1,
+          "wss": 0.9128099173553719
+        }
+      },
+      "missedGold": [
+        "25062558"
+      ],
+      "exclusionRuleIds": {
+        "E1": 4,
+        "E2": 226,
+        "I1": 50,
+        "I2": 48,
+        "I3": 57,
+        "I4": 53
+      }
+    },
+    "excludingPassThrough": {
+      "passThroughRemoved": 0,
+      "goldAmongPassThrough": 0,
+      "records": 242,
+      "gold": 1,
+      "screenedIn": 7,
+      "screenedOut": 235,
+      "confusion": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 1,
+        "tn": 234
+      },
+      "recall": {
+        "k": 0,
+        "n": 1,
+        "value": 0,
+        "ci95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 0,
+        "n": 7,
+        "value": 0,
+        "ci95": [
+          0,
+          0.35433043506668743
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 235,
+        "n": 242,
+        "value": 0.9710743801652892,
+        "ci95": [
+          0.9415077774414385,
+          0.985919195591182
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 1,
+        "goldNeeded": 1,
+        "unscoredReadFirst": 0,
+        "cut": {
+          "score": 15,
+          "recordsWithThisScore": 3,
+          "goldWithThisScore": 1
+        },
+        "best": {
+          "read": 7,
+          "recall": 1,
+          "wss": 0.9210743801652892
+        },
+        "worst": {
+          "read": 9,
+          "recall": 1,
+          "wss": 0.9128099173553719
+        }
+      },
+      "missedGold": [
+        "25062558"
+      ],
+      "exclusionRuleIds": {
+        "E1": 4,
+        "E2": 226,
+        "I1": 50,
+        "I2": 48,
+        "I3": 57,
+        "I4": 53
+      }
+    },
+    "agreementWithTeam": {
+      "allRecords": {
+        "records": 242,
+        "overlap": {
+          "either": 8,
+          "both": 0,
+          "onlyA": 7,
+          "onlyB": 1,
+          "jaccard": 0
+        },
+        "kappa": {
+          "table": {
+            "both": 0,
+            "onlyA": 7,
+            "onlyB": 1,
+            "neither": 234
+          },
+          "records": 242,
+          "po": 0.9669421487603306,
+          "pe": 0.9671812034697084,
+          "kappa": -0.007284079084287824
+        }
+      },
+      "sharedScope": {
+        "records": 241,
+        "overlap": {
+          "either": 8,
+          "both": 0,
+          "onlyA": 7,
+          "onlyB": 1,
+          "jaccard": 0
+        },
+        "kappa": {
+          "table": {
+            "both": 0,
+            "onlyA": 7,
+            "onlyB": 1,
+            "neither": 233
+          },
+          "records": 241,
+          "po": 0.966804979253112,
+          "pe": 0.9670460219348841,
+          "kappa": -0.007314524555905221
+        }
+      }
+    },
+    "hardCases": null,
+    "perRecord": [
+      {
+        "pmid": "1344060",
+        "decision": "unsure",
+        "source": "model",
+        "score": 30
+      },
+      {
+        "pmid": "1445972",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "1759902",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "1783316",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "1979389",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "1990769",
+        "decision": "exclude",
+        "source": "model",
+        "score": 6
+      },
+      {
+        "pmid": "2041298",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "2150584",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "2258679",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "2307107",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "2696404",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "3216146",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "3400575",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "3542169",
+        "decision": "exclude",
+        "source": "model",
+        "score": 12
+      },
+      {
+        "pmid": "3900937",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "3906901",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "4068938",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "4070819",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "6211334",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "6359528",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "6384718",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "6432826",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "6436904",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "6659836",
+        "decision": "unsure",
+        "source": "model",
+        "score": 45
+      },
+      {
+        "pmid": "6688135",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "6803716",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "6881041",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "6999312",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "7027376",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "7049996",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "7051563",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "7128356",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "7176236",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "7277906",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "7300613",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "7460456",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "7653931",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "7669964",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "7808987",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "7924539",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "7990359",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "8009037",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "8091580",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "8417889",
+        "decision": "exclude",
+        "source": "model",
+        "score": 8
+      },
+      {
+        "pmid": "9110911",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "9260711",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "9381070",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "9659541",
+        "decision": "exclude",
+        "source": "model",
+        "score": 8
+      },
+      {
+        "pmid": "9914958",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "10791274",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "10802022",
+        "decision": "exclude",
+        "source": "model",
+        "score": 6
+      },
+      {
+        "pmid": "11343676",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "11385390",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "11690587",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "11817132",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "11877369",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "11914265",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "12062749",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "12352118",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "12352128",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "12652246",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "14563710",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "14688728",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "15143310",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "15514608",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "15534072",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "15553305",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "15781746",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "15875540",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "15956140",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "16097596",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "16121671",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "16415205",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "16436458",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "16498473",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "16626104",
+        "decision": "exclude",
+        "source": "model",
+        "score": 8
+      },
+      {
+        "pmid": "16717157",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "16813052",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "17199004",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "17386862",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "17386865",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "17427153",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "17459532",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "17536038",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "17562963",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "17569323",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "17588690",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "17854263",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "18032765",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "18065753",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "18228021",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "18371601",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "18634533",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "18671332",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "18786979",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "18852359",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "18853062",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "19187910",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "19208587",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "19380011",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "19717499",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "19736585",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "19797455",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "19854726",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "19857642",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "19932371",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "19959273",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "20123854",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "20156617",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "20397288",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "20445184",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "20499812",
+        "decision": "exclude",
+        "source": "model",
+        "score": 1
+      },
+      {
+        "pmid": "20508527",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "20679582",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "20890051",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "21051390",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "21081735",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "21156719",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "21205717",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "21357613",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "21547484",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "22116891",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "22337329",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "22411943",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "22466988",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "22752991",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "22926898",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "23177543",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "23233756",
+        "decision": "unsure",
+        "source": "model",
+        "score": 40
+      },
+      {
+        "pmid": "23355135",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "23361861",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "23500259",
+        "decision": "exclude",
+        "source": "model",
+        "score": 6
+      },
+      {
+        "pmid": "23705573",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "23791597",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "23975480",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "24016616",
+        "decision": "exclude",
+        "source": "model",
+        "score": 8
+      },
+      {
+        "pmid": "24168907",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "24169440",
+        "decision": "exclude",
+        "source": "model",
+        "score": 15
+      },
+      {
+        "pmid": "24292764",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "24297398",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "24460777",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "24493414",
+        "decision": "exclude",
+        "source": "model",
+        "score": 6
+      },
+      {
+        "pmid": "24654908",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "24696224",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "24724370",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "24819193",
+        "decision": "exclude",
+        "source": "model",
+        "score": 8
+      },
+      {
+        "pmid": "24877488",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "25062558",
+        "decision": "exclude",
+        "source": "model",
+        "score": 15
+      },
+      {
+        "pmid": "25142475",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "25150491",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "25223127",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "25411254",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "25447668",
+        "decision": "exclude",
+        "source": "model",
+        "score": 6
+      },
+      {
+        "pmid": "25447669",
+        "decision": "unsure",
+        "source": "model",
+        "score": 30
+      },
+      {
+        "pmid": "25456577",
+        "decision": "exclude",
+        "source": "model",
+        "score": 15
+      },
+      {
+        "pmid": "25534464",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "25538093",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "25586122",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "25719182",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "25762035",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "25763448",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "25828139",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "25865230",
+        "decision": "unsure",
+        "source": "model",
+        "score": 22
+      },
+      {
+        "pmid": "25997485",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "26063083",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "26090647",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "26232764",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "26293102",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "26293103",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "26298348",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "26313860",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "26354787",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "26370399",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "26438771",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "26452631",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "26547739",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "26571765",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "26571786",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "26578651",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "26590889",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "26671936",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "26809438",
+        "decision": "unsure",
+        "source": "model",
+        "score": 22
+      },
+      {
+        "pmid": "26973088",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "27037900",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "27225198",
+        "decision": "exclude",
+        "source": "model",
+        "score": 12
+      },
+      {
+        "pmid": "27372018",
+        "decision": "exclude",
+        "source": "model",
+        "score": 8
+      },
+      {
+        "pmid": "27428321",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "27468063",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "27544609",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "27546780",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "27828751",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "27828754",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "27828755",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "27906883",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "27920335",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "27925330",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "28104078",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "28104079",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "28204445",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "28216254",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "28462614",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "28491641",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "28750460",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "28750462",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "28750467",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "28765228",
+        "decision": "exclude",
+        "source": "model",
+        "score": 5
+      },
+      {
+        "pmid": "28770463",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "28913789",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "28934844",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "29084731",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29084733",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29097294",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29097296",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29097319",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29097320",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29126258",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "29182753",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "29399570",
+        "decision": "exclude",
+        "source": "model",
+        "score": 8
+      },
+      {
+        "pmid": "29511148",
+        "decision": "exclude",
+        "source": "model",
+        "score": 6
+      },
+      {
+        "pmid": "29519901",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29759612",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "29860431",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "30015582",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "30064896",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "30236387",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "30403780",
+        "decision": "exclude",
+        "source": "model",
+        "score": 6
+      },
+      {
+        "pmid": "30412709",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "30412710",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "30412777",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "30412778",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "30413656",
+        "decision": "unsure",
+        "source": "model",
+        "score": 12
+      },
+      {
+        "pmid": "30466859",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "30586771",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "30586772",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "30655326",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "30820406",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "30846271",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "30979419",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "31000114",
+        "decision": "exclude",
+        "source": "model",
+        "score": 2
+      },
+      {
+        "pmid": "31073636",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      },
+      {
+        "pmid": "31175626",
+        "decision": "exclude",
+        "source": "model",
+        "score": 4
+      },
+      {
+        "pmid": "31341784",
+        "decision": "exclude",
+        "source": "model",
+        "score": 3
+      }
+    ],
+    "errorAnalysis": {
+      "file": "results/error-analysis/erj-2022-sonnet-5-5-title-20261213-090558Z.csv",
+      "falseNegatives": 1,
+      "falsePositives": 7,
+      "falsePositivesExported": 7,
+      "seed": 20261213
+    },
+    "notes": [
+      "sample: 1 of 21 included studies in the pool are among these records"
+    ]
+  }
+}

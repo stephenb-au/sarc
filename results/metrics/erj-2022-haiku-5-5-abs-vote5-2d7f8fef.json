@@ -1,0 +1,543 @@
+{
+  "kind": "vote",
+  "id": "erj-2022-haiku-5-5-abs-vote5-2d7f8fef",
+  "review": "erj-2022",
+  "model": "claude-haiku-5-5",
+  "mode": "abstract",
+  "pool": "erj-2022",
+  "runs": [
+    {
+      "runId": "erj-2022-haiku-5-5-abs-20261213-081214Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-haiku-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+    },
+    {
+      "runId": "erj-2022-haiku-5-5-abs-20261213-081224Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-haiku-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+    },
+    {
+      "runId": "erj-2022-haiku-5-5-abs-20261213-081234Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-haiku-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+    },
+    {
+      "runId": "erj-2022-haiku-5-5-abs-20261213-081245Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-haiku-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+    },
+    {
+      "runId": "erj-2022-haiku-5-5-abs-20261213-081255Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-haiku-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+    }
+  ],
+  "consistency": {
+    "runs": 5,
+    "records": 1421,
+    "sameDecisionAllRuns": 0.8874032371569317,
+    "sameScreeningAllRuns": 0.8986629134412386,
+    "fleissKappa": {
+      "po": 0.950879662209711,
+      "pe": 0.5753954679010579,
+      "kappa": 0.8843150883306095
+    },
+    "flips": {
+      "count": 144,
+      "pmids": [
+        "1343640",
+        "1669942",
+        "2162435",
+        "2298084",
+        "2389839",
+        "2629269",
+        "2700080",
+        "2727421",
+        "2850392",
+        "3044050",
+        "3222736",
+        "3222737",
+        "3843135",
+        "3843143",
+        "4013969",
+        "4060772",
+        "6234711",
+        "6502935",
+        "6721321",
+        "7308337",
+        "7670335",
+        "7984897",
+        "8046842",
+        "8047724",
+        "8143052",
+        "8544384",
+        "8672517",
+        "8893389",
+        "8950063",
+        "10426842",
+        "10481465",
+        "10560126",
+        "10958238",
+        "12114363",
+        "12405492",
+        "12868351",
+        "14655479",
+        "15110953",
+        "15291090",
+        "15486407",
+        "15881279",
+        "15940922",
+        "16088647",
+        "16088654",
+        "16495592",
+        "16685014",
+        "16696528",
+        "16813054",
+        "16823242",
+        "17466647",
+        "17541919",
+        "17613402",
+        "17823671",
+        "17916869",
+        "18020492",
+        "18339784",
+        "18652410",
+        "19548047",
+        "19670108",
+        "20665393",
+        "21252695",
+        "21389911",
+        "21423476",
+        "21679351",
+        "21737493",
+        "21796891",
+        "22158850",
+        "22291785",
+        "22890069",
+        "22926904",
+        "23002195",
+        "23070261",
+        "23233762",
+        "23271666",
+        "23715906",
+        "23720077",
+        "23928368",
+        "24212542",
+        "24293048",
+        "24393258",
+        "24853830",
+        "25034021",
+        "25078636",
+        "25194292",
+        "25429793",
+        "25431267",
+        "25577749",
+        "25643434",
+        "25696121",
+        "25707386",
+        "25940124",
+        "25986102",
+        "26142797",
+        "26266635",
+        "26311504",
+        "26359191",
+        "26437815",
+        "26554778",
+        "26643814",
+        "26666961",
+        "26668777",
+        "26874704",
+        "26885492",
+        "27151523",
+        "27175719",
+        "27303240",
+        "27469375",
+        "27516457",
+        "27598883",
+        "27613395",
+        "27621357",
+        "27817119",
+        "27862596",
+        "27865201",
+        "28330653",
+        "28339577",
+        "28343598",
+        "28652030",
+        "28675086",
+        "28823747",
+        "28875971",
+        "28912185",
+        "28940781",
+        "29052526",
+        "29066387",
+        "29231290",
+        "29335272",
+        "29358190",
+        "29406038",
+        "29482029",
+        "29566033",
+        "29858005",
+        "29931541",
+        "30099918",
+        "30234899",
+        "30236386",
+        "30327697",
+        "30558069",
+        "30852511",
+        "30858405",
+        "30983295",
+        "31124970",
+        "31171594",
+        "31235064"
+      ]
+    },
+    "scoreSpread": {
+      "records": 1179,
+      "median": 4,
+      "p90": 18
+    },
+    "perRun": [
+      {
+        "runId": "erj-2022-haiku-5-5-abs-20261213-081214Z",
+        "recall": 1,
+        "precisionLowerBound": 0.04929577464788732,
+        "workSavedAtDecisions": 0.7002111189303307,
+        "wss95Worst": 0.7515482054890922,
+        "wss95Best": 0.7571780436312455
+      },
+      {
+        "runId": "erj-2022-haiku-5-5-abs-20261213-081224Z",
+        "recall": 1,
+        "precisionLowerBound": 0.0481651376146789,
+        "workSavedAtDecisions": 0.6931738212526389,
+        "wss95Worst": 0.7501407459535538,
+        "wss95Best": 0.7564743138634764
+      },
+      {
+        "runId": "erj-2022-haiku-5-5-abs-20261213-081234Z",
+        "recall": 1,
+        "precisionLowerBound": 0.04849884526558892,
+        "workSavedAtDecisions": 0.6952850105559465,
+        "wss95Worst": 0.7515482054890922,
+        "wss95Best": 0.7564743138634764
+      },
+      {
+        "runId": "erj-2022-haiku-5-5-abs-20261213-081245Z",
+        "recall": 1,
+        "precisionLowerBound": 0.04783599088838269,
+        "workSavedAtDecisions": 0.6910626319493315,
+        "wss95Worst": 0.7438071780436312,
+        "wss95Best": 0.7487332864180154
+      },
+      {
+        "runId": "erj-2022-haiku-5-5-abs-20261213-081255Z",
+        "recall": 1,
+        "precisionLowerBound": 0.04783599088838269,
+        "workSavedAtDecisions": 0.6910626319493315,
+        "wss95Worst": 0.7480295566502463,
+        "wss95Best": 0.7550668543279381
+      }
+    ],
+    "recall": {
+      "mean": 1,
+      "min": 1,
+      "max": 1
+    },
+    "precisionLowerBound": {
+      "mean": 0.04832634786098411,
+      "min": 0.04783599088838269,
+      "max": 0.04929577464788732
+    },
+    "workSavedAtDecisions": {
+      "mean": 0.694159042927516,
+      "min": 0.6910626319493315,
+      "max": 0.7002111189303307
+    },
+    "wss95Worst": {
+      "mean": 0.7490147783251231,
+      "min": 0.7438071780436312,
+      "max": 0.7515482054890922
+    },
+    "wss95Best": {
+      "mean": 0.7547853624208304,
+      "min": 0.7487332864180154,
+      "max": 0.7571780436312455
+    }
+  },
+  "agreementMeanOfRuns": {
+    "allRecords": {
+      "overlap": {
+        "mean": 0.04832634786098411,
+        "min": 0.04783599088838269,
+        "max": 0.04929577464788732
+      },
+      "kappa": {
+        "mean": 0.06585932549953616,
+        "min": 0.06492848169616335,
+        "max": 0.06769858819527061
+      }
+    },
+    "sharedScope": {
+      "overlap": {
+        "mean": 0.048662343973638854,
+        "min": 0.0481651376146789,
+        "max": 0.04964539007092199
+      },
+      "kappa": {
+        "mean": 0.06622752017682416,
+        "min": 0.06528389417420268,
+        "max": 0.06809217355200325
+      }
+    }
+  },
+  "cost": {
+    "totalUsd": 0.42677699999999996,
+    "meanUsdPer1000Records": 0.06006713581984517
+  },
+  "vote": {
+    "records": {
+      "inRun": 1421,
+      "evaluated": 1421,
+      "outsidePool": 0,
+      "passThrough": 242,
+      "failed": 0
+    },
+    "goldInPool": 21,
+    "all": {
+      "records": 1421,
+      "gold": 21,
+      "screenedIn": 422,
+      "screenedOut": 999,
+      "confusion": {
+        "tp": 21,
+        "fp": 401,
+        "fn": 0,
+        "tn": 999
+      },
+      "recall": {
+        "k": 21,
+        "n": 21,
+        "value": 1,
+        "ci95": [
+          0.8453609810751531,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 21,
+        "n": 422,
+        "value": 0.04976303317535545,
+        "ci95": [
+          0.0327755045395559,
+          0.07487361667951323
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 999,
+        "n": 1421,
+        "value": 0.7030260380014075,
+        "ci95": [
+          0.6787471634348892,
+          0.726210171592103
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 21,
+        "goldNeeded": 20,
+        "unscoredReadFirst": 242,
+        "cut": {
+          "score": 81.4,
+          "recordsWithThisScore": 1,
+          "goldWithThisScore": 1
+        },
+        "best": {
+          "read": 276,
+          "recall": 0.9523809523809523,
+          "wss": 0.7557705840957072
+        },
+        "worst": {
+          "read": 276,
+          "recall": 0.9523809523809523,
+          "wss": 0.7557705840957072
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 14,
+        "E2": 744,
+        "I1": 103,
+        "I2": 538,
+        "I3": 676,
+        "I4": 558
+      }
+    },
+    "excludingPassThrough": {
+      "passThroughRemoved": 242,
+      "goldAmongPassThrough": 1,
+      "records": 1179,
+      "gold": 20,
+      "screenedIn": 180,
+      "screenedOut": 999,
+      "confusion": {
+        "tp": 20,
+        "fp": 160,
+        "fn": 0,
+        "tn": 999
+      },
+      "recall": {
+        "k": 20,
+        "n": 20,
+        "value": 1,
+        "ci95": [
+          0.8388748419471806,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 20,
+        "n": 180,
+        "value": 0.1111111111111111,
+        "ci95": [
+          0.07308754224863465,
+          0.16538673391261993
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 999,
+        "n": 1179,
+        "value": 0.8473282442748091,
+        "ci95": [
+          0.8256722412285118,
+          0.8667282439696922
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 20,
+        "goldNeeded": 19,
+        "unscoredReadFirst": 0,
+        "cut": {
+          "score": 81.4,
+          "recordsWithThisScore": 1,
+          "goldWithThisScore": 1
+        },
+        "best": {
+          "read": 34,
+          "recall": 0.95,
+          "wss": 0.9211620016963528
+        },
+        "worst": {
+          "read": 34,
+          "recall": 0.95,
+          "wss": 0.9211620016963528
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 14,
+        "E2": 744,
+        "I1": 103,
+        "I2": 538,
+        "I3": 676,
+        "I4": 558
+      }
+    },
+    "agreementWithTeam": {
+      "allRecords": {
+        "records": 1421,
+        "overlap": {
+          "either": 422,
+          "both": 21,
+          "onlyA": 401,
+          "onlyB": 0,
+          "jaccard": 0.04976303317535545
+        },
+        "kappa": {
+          "table": {
+            "both": 21,
+            "onlyA": 401,
+            "onlyB": 0,
+            "neither": 999
+          },
+          "records": 1421,
+          "po": 0.7178043631245602,
+          "pe": 0.6970252684053068,
+          "kappa": 0.06858358982573776
+        }
+      },
+      "sharedScope": {
+        "records": 1407,
+        "overlap": {
+          "either": 419,
+          "both": 21,
+          "onlyA": 398,
+          "onlyB": 0,
+          "jaccard": 0.050119331742243436
+        },
+        "kappa": {
+          "table": {
+            "both": 21,
+            "onlyA": 398,
+            "onlyB": 0,
+            "neither": 988
+          },
+          "records": 1407,
+          "po": 0.7171286425017769,
+          "pe": 0.6961673508788679,
+          "kappa": 0.0689895956986245
+        }
+      }
+    },
+    "hardCases": {
+      "criteriaReview": "erj-2022",
+      "records": [
+        {
+          "pmid": "29610956",
+          "decision": "unsure",
+          "source": "model",
+          "score": 44
+        }
+      ]
+    },
+    "perRecord": null,
+    "errorAnalysis": {
+      "file": "results/error-analysis/erj-2022-haiku-5-5-abs-vote5-2d7f8fef.csv",
+      "falseNegatives": 0,
+      "falsePositives": 401,
+      "falsePositivesExported": 40,
+      "seed": 20261213
+    },
+    "notes": []
+  }
+}

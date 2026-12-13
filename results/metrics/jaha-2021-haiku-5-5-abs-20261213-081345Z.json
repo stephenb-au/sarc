@@ -1,0 +1,228 @@
+{
+  "kind": "run",
+  "id": "jaha-2021-haiku-5-5-abs-20261213-081345Z",
+  "run": {
+    "runId": "jaha-2021-haiku-5-5-abs-20261213-081345Z",
+    "review": "jaha-2021",
+    "pool": "jaha-2021",
+    "model": "claude-haiku-5-5",
+    "mode": "abstract",
+    "criteriaSha256": "0bf105ee3baa53bae9c9a6e267cbaef29b8923c185a6baea8b9a9ada77e8c226",
+    "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "58c9dd47700fbb8b718dc5e52d5f2a51338982de5396cb98282a4e7ea9b350f1",
+    "selectedSha256": "786a51387788a7e6cae680276307104877adcba162062eb2980a8135e8eb17a3"
+  },
+  "cost": {
+    "actualUsd": 0.046167,
+    "records": 787,
+    "sent": 667,
+    "usdPer1000Records": 0.058662007623888186,
+    "usdPer1000Sent": 0.06921589205397301
+  },
+  "metrics": {
+    "records": {
+      "inRun": 787,
+      "evaluated": 787,
+      "outsidePool": 0,
+      "passThrough": 120,
+      "failed": 0
+    },
+    "goldInPool": 31,
+    "all": {
+      "records": 787,
+      "gold": 31,
+      "screenedIn": 260,
+      "screenedOut": 527,
+      "confusion": {
+        "tp": 31,
+        "fp": 229,
+        "fn": 0,
+        "tn": 527
+      },
+      "recall": {
+        "k": 31,
+        "n": 31,
+        "value": 1,
+        "ci95": [
+          0.889744604539564,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 31,
+        "n": 260,
+        "value": 0.11923076923076924,
+        "ci95": [
+          0.08528135873827589,
+          0.16426796954011189
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 527,
+        "n": 787,
+        "value": 0.6696315120711563,
+        "ci95": [
+          0.6360163031520837,
+          0.7015987738295296
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 31,
+        "goldNeeded": 30,
+        "unscoredReadFirst": 120,
+        "cut": {
+          "score": 55,
+          "recordsWithThisScore": 5,
+          "goldWithThisScore": 2
+        },
+        "best": {
+          "read": 187,
+          "recall": 0.967741935483871,
+          "wss": 0.7123888182973316
+        },
+        "worst": {
+          "read": 190,
+          "recall": 0.967741935483871,
+          "wss": 0.7085768742058449
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 285,
+        "I1": 14,
+        "I2": 182,
+        "I3": 90,
+        "I4": 183,
+        "I5": 70
+      }
+    },
+    "excludingPassThrough": {
+      "passThroughRemoved": 120,
+      "goldAmongPassThrough": 1,
+      "records": 667,
+      "gold": 30,
+      "screenedIn": 140,
+      "screenedOut": 527,
+      "confusion": {
+        "tp": 30,
+        "fp": 110,
+        "fn": 0,
+        "tn": 527
+      },
+      "recall": {
+        "k": 30,
+        "n": 30,
+        "value": 1,
+        "ci95": [
+          0.8864866068260312,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 30,
+        "n": 140,
+        "value": 0.21428571428571427,
+        "ci95": [
+          0.15442773057821818,
+          0.28940438391858925
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 527,
+        "n": 667,
+        "value": 0.7901049475262368,
+        "ci95": [
+          0.7575825860379581,
+          0.8193048363350219
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 30,
+        "goldNeeded": 29,
+        "unscoredReadFirst": 0,
+        "cut": {
+          "score": 55,
+          "recordsWithThisScore": 5,
+          "goldWithThisScore": 2
+        },
+        "best": {
+          "read": 67,
+          "recall": 0.9666666666666667,
+          "wss": 0.8495502248875562
+        },
+        "worst": {
+          "read": 70,
+          "recall": 0.9666666666666667,
+          "wss": 0.8450524737631184
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 285,
+        "I1": 14,
+        "I2": 182,
+        "I3": 90,
+        "I4": 183,
+        "I5": 70
+      }
+    },
+    "agreementWithTeam": {
+      "allRecords": {
+        "records": 787,
+        "overlap": {
+          "either": 260,
+          "both": 31,
+          "onlyA": 229,
+          "onlyB": 0,
+          "jaccard": 0.11923076923076924
+        },
+        "kappa": {
+          "table": {
+            "both": 31,
+            "onlyA": 229,
+            "onlyB": 0,
+            "neither": 527
+          },
+          "records": 787,
+          "po": 0.7090216010165185,
+          "pe": 0.6562679113743181,
+          "kappa": 0.15347327580942904
+        }
+      },
+      "sharedScope": {
+        "records": 719,
+        "overlap": {
+          "either": 234,
+          "both": 25,
+          "onlyA": 209,
+          "onlyB": 0,
+          "jaccard": 0.10683760683760683
+        },
+        "kappa": {
+          "table": {
+            "both": 25,
+            "onlyA": 209,
+            "onlyB": 0,
+            "neither": 485
+          },
+          "records": 719,
+          "po": 0.7093184979137691,
+          "pe": 0.662409736904718,
+          "kappa": 0.13895175938712268
+        }
+      }
+    },
+    "hardCases": null,
+    "perRecord": null,
+    "errorAnalysis": {
+      "file": "results/error-analysis/jaha-2021-haiku-5-5-abs-20261213-081345Z.csv",
+      "falseNegatives": 0,
+      "falsePositives": 229,
+      "falsePositivesExported": 40,
+      "seed": 20261213
+    },
+    "notes": []
+  }
+}
