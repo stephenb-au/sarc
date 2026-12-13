@@ -43,6 +43,11 @@
       </KeywordList>
     </MedlineCitation>
     <PubmedData>
+      <History>
+        <PubMedPubDate PubStatus="received"><Year>2019</Year><Month>1</Month><Day>2</Day></PubMedPubDate>
+        <PubMedPubDate PubStatus="entrez"><Year>2019</Year><Month>6</Month><Day>30</Day><Hour>6</Hour><Minute>0</Minute></PubMedPubDate>
+        <PubMedPubDate PubStatus="pubmed"><Year>2019</Year><Month>7</Month><Day>1</Day></PubMedPubDate>
+      </History>
       <ArticleIdList>
         <ArticleId IdType="pubmed">90000001</ArticleId>
         <ArticleId IdType="doi">10.0000/synthetic.0001</ArticleId>
@@ -126,5 +131,10 @@
       <Abstract><AbstractText Label="SUMMARY">Placeholder chapter summary.</AbstractText></Abstract>
       <PublicationType UI="D016454">Review</PublicationType>
     </BookDocument>
+    <PubmedBookData>
+      <History>
+        <PubMedPubDate PubStatus="entrez"><Year>2022</Year><Month>11</Month><Day>5</Day></PubMedPubDate>
+      </History>
+    </PubmedBookData>
   </PubmedBookArticle>
 </PubmedArticleSet>

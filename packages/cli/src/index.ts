@@ -5,12 +5,14 @@
 //   pnpm sarc screen --review erj-2022 --model claude-haiku-5-5 [--sample 40 --seed 7] [--exclude-gold]
 //        [--pmids-file f] [--title-only] [--estimate] [--effort e] [--thinking off|adaptive]
 //   pnpm sarc screen --resume <run-id>
+//   pnpm sarc score --run <run-id> | --runs <id,id,...> | --humans
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { fetchPmidSet, fetchReview, refreshPool } from "./fetch.ts";
 import { DEFAULT_PROMPT, resume, screen } from "./screen.ts";
 import { findRepoRoot, listReviewsWithSearch } from "./review.ts";
+import { scoreHumans, scoreRun, scoreRuns } from "./score.ts";
 
 const USAGE = `Usage:
   sarc fetch --review <id>|all [--refresh] [--update-pool]
@@ -18,7 +20,8 @@ const USAGE = `Usage:
   sarc fetch --pool <pool-name> [--refresh]
   sarc screen --review <id> --model <model> [--sample N --seed S] [--exclude-gold] [--pmids-file f]
               [--title-only] [--estimate] [--prompt file] [--effort e] [--thinking off|adaptive]
-  sarc screen --resume <run-id>`;
+  sarc screen --resume <run-id>
+  sarc score --run <run-id> | --runs <id,id,...> | --humans`;
 
 const log = (msg: string) => console.error(msg);
 
@@ -68,11 +71,14 @@ async function main(argv: string[]): Promise<number> {
       effort: { type: "string" },
       thinking: { type: "string" },
       resume: { type: "string" },
+      run: { type: "string" },
+      runs: { type: "string" },
+      humans: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
     },
   });
   const [command] = positionals;
-  if (values.help || (command !== "fetch" && command !== "screen")) {
+  if (values.help || !["fetch", "screen", "score"].includes(command ?? "")) {
     console.error(USAGE);
     return values.help ? 0 : 2;
   }
@@ -81,6 +87,16 @@ async function main(argv: string[]): Promise<number> {
   const envFile = join(root, ".env");
   if (existsSync(envFile)) process.loadEnvFile(envFile);
   const opts = { root, refresh: values.refresh, updatePool: values["update-pool"], log };
+
+  if (command === "score") {
+    const ctx = { root, log };
+    const chosen = [values.run, values.runs, values.humans || undefined].filter((v) => v !== undefined);
+    if (chosen.length !== 1) throw new Error("score needs exactly one of --run <run-id>, --runs <id,id,...> or --humans.");
+    if (values.run) scoreRun(ctx, values.run);
+    else if (values.runs) scoreRuns(ctx, values.runs.split(",").map((s) => s.trim()).filter(Boolean));
+    else scoreHumans(ctx);
+    return 0;
+  }
 
   if (command === "screen") {
     if (values.resume) return resume({ root, log }, values.resume);

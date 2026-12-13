@@ -1,0 +1,40 @@
+{
+  "kind": "humans",
+  "id": "humans",
+  "expected": {
+    "either": 33,
+    "both": 15
+  },
+  "scope": {
+    "enteredPubmedOnOrBefore": "2019-06-30",
+    "excludes": "TNF-alpha inhibitor studies"
+  },
+  "teams": {
+    "a": "jaha-2021",
+    "b": "erj-2022"
+  },
+  "goldStudies": 40,
+  "outOfScope": {
+    "enteredAfterCutoff": 7,
+    "tnfFlagged": 2
+  },
+  "overlap": {
+    "either": 33,
+    "both": 15,
+    "onlyA": 12,
+    "onlyB": 6,
+    "jaccard": 0.45454545454545453
+  },
+  "approximateKappa": {
+    "table": {
+      "both": 15,
+      "onlyA": 12,
+      "onlyB": 6,
+      "neither": 1469
+    },
+    "records": 1502,
+    "po": 0.9880159786950732,
+    "pe": 0.9685452685367579,
+    "kappa": 0.6190073560497149
+  }
+}

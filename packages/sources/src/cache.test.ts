@@ -16,6 +16,7 @@ function rec(pmid: string): PubmedRecord {
     publicationTypes: [],
     languages: ["eng"],
     doi: null,
+    entrezDate: null,
     meshHeadings: [],
     keywords: [],
   };

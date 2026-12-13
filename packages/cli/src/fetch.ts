@@ -212,6 +212,7 @@ export async function refreshPool(name: string, opts: FetchOptions) {
       withAbstract: stats.withAbstract,
       withoutAbstract: stats.withoutAbstract,
       fromOtherAbstract: fetched.records.filter((r) => r.abstractSource === "other_english").map((r) => r.pmid),
+      withoutEntrezDate: fetched.records.filter((r) => r.entrezDate === null).map((r) => r.pmid),
       efetchCalls: client.requests.efetch,
     };
   } finally {

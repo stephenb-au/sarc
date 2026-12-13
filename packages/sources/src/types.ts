@@ -34,6 +34,8 @@ export const PubmedRecord = z.object({
   /** ISO 639-2 codes as PubMed gives them, e.g. "eng". */
   languages: z.array(z.string()),
   doi: z.string().nullable(),
+  /** Date the record entered PubMed (History, PubStatus "entrez"), YYYY-MM-DD; null if not given. */
+  entrezDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
   meshHeadings: z.array(MeshHeading),
   keywords: z.array(z.string()),
 });

@@ -3,7 +3,7 @@ import { XMLParser } from "fast-xml-parser";
 import type { AbstractSection, AbstractSource, MeshHeading, PubmedRecord } from "./types.ts";
 
 /** Bump when parsing changes, so cached records can be told apart. */
-export const PARSER_VERSION = 2;
+export const PARSER_VERSION = 3;
 
 const ARRAY_TAGS = new Set([
   "PubmedArticle",
@@ -19,6 +19,7 @@ const ARRAY_TAGS = new Set([
   "ArticleId",
   "ELocationID",
   "Language",
+  "PubMedPubDate",
 ]);
 
 // Elements that can hold inline markup (<i>, <sup>, <b>, ...). Taken as raw text so the words stay in order.
@@ -160,6 +161,16 @@ function findDoi(articleIds: unknown, elocationIds: unknown): string | null {
   return fromEloc ? text(fromEloc) || null : null;
 }
 
+/** Date the record entered PubMed (History/PubMedPubDate[@PubStatus="entrez"]) as YYYY-MM-DD, or null. */
+function parseEntrezDate(history: unknown): string | null {
+  const node = arr(obj(history)["PubMedPubDate"]).find((n) => attr(n, "PubStatus") === "entrez");
+  if (!node) return null;
+  const d = obj(node);
+  const [y, m, day] = [text(d["Year"]), text(d["Month"]), text(d["Day"])];
+  if (!/^\d{4}$/.test(y) || !/^\d{1,2}$/.test(m) || !/^\d{1,2}$/.test(day)) return null;
+  return `${y}-${m.padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
+
 function finish(
   r: Omit<PubmedRecord, "abstract" | "hasAbstract" | "abstractSections" | "abstractSource">,
   parsed: { sections: AbstractSection[]; source: AbstractSource },
@@ -193,6 +204,7 @@ function parseArticle(node: unknown): PubmedRecord {
     publicationTypes: arr(obj(article["PublicationTypeList"])["PublicationType"]).map(text).filter(Boolean),
     languages: arr(article["Language"]).map(text).filter(Boolean),
     doi: findDoi(pubmedData["ArticleIdList"], article["ELocationID"]),
+    entrezDate: parseEntrezDate(pubmedData["History"]),
     meshHeadings: parseMesh(citation["MeshHeadingList"]),
     keywords: parseKeywords(citation["KeywordList"]),
   }, parseAbstract(article["Abstract"], citation["OtherAbstract"]));
@@ -211,6 +223,7 @@ function parseBook(node: unknown): PubmedRecord {
     publicationTypes: arr(doc["PublicationType"]).map(text).filter(Boolean),
     languages: arr(doc["Language"]).map(text).filter(Boolean),
     doi: findDoi(obj(obj(node)["PubmedBookData"])["ArticleIdList"], doc["ELocationID"]),
+    entrezDate: parseEntrezDate(obj(obj(node)["PubmedBookData"])["History"]),
     meshHeadings: [],
     keywords: parseKeywords(doc["KeywordList"]),
   }, parseAbstract(doc["Abstract"], doc["OtherAbstract"]));

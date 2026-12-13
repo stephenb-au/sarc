@@ -1,0 +1,295 @@
+// `sarc score`: turn screening runs into metrics. Reads committed run manifests, local raw decisions
+// (results/raw/<run-id>/decisions.jsonl) and the local PubMed cache. No Claude API calls.
+// Writes results/metrics/<id>.json (numbers and ids only), results/error-analysis/<id>.csv
+// (no titles or reasons), a local copy with titles and reasons under results/raw/error-analysis/,
+// and regenerates results/metrics/SUMMARY.md.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { sha256, type DecisionRecord } from "@sarc/core";
+import {
+  buildSetMetrics,
+  consistency,
+  errorCsv,
+  errorCsvLocal,
+  humanAgreement,
+  inSharedScope,
+  majorityVote,
+  renderSummary,
+  type ErrorRow,
+  type HumanMetricsFile,
+  type MetricsFile,
+  type RunInfo,
+  type RunMetricsFile,
+  type ScoredRecord,
+  type SetMetrics,
+  type VoteMetricsFile,
+} from "@sarc/eval";
+import { RecordCache, type PubmedRecord } from "@sarc/sources";
+import { readPool } from "./fetch.ts";
+import { loadGoldStudies } from "./review.ts";
+
+/** Shared-scope figures from gold/overlap.md that --humans must reproduce. */
+export const EXPECTED_SHARED_SCOPE = { either: 33, both: 15 } as const;
+const HARD_CASES_POOL = "jaha-2021-hard-cases";
+const TEAM_REVIEWS = ["jaha-2021", "erj-2022"] as const;
+
+interface Ctx {
+  root: string;
+  log: (msg: string) => void;
+}
+
+/** The fields of a run manifest (results/runs/<id>.json) that scoring uses. */
+interface Manifest {
+  runId: string;
+  review: string;
+  mode: string;
+  model: string;
+  settings: { thinking: string; effort: string };
+  selection: { selectedSha256: string };
+  prompt: { templateSha256: string; systemPromptSha256: string };
+  criteria: { sha256: string };
+  records: { selected: number; sent: number };
+  cost: { actualUsd: number };
+}
+
+function loadManifest(root: string, runId: string): Manifest {
+  const file = join(root, "results", "runs", `${runId}.json`);
+  if (!existsSync(file)) throw new Error(`No run manifest ${file}`);
+  return JSON.parse(readFileSync(file, "utf8")) as Manifest;
+}
+
+function loadDecisions(root: string, runId: string): DecisionRecord[] {
+  const file = join(root, "results", "raw", runId, "decisions.jsonl");
+  if (!existsSync(file)) throw new Error(`No raw decisions ${file} (results/raw is local to the machine that ran the batch).`);
+  return readFileSync(file, "utf8")
+    .split("\n")
+    .filter((l) => l.trim())
+    .map((l) => JSON.parse(l) as DecisionRecord);
+}
+
+const toScored = (d: DecisionRecord): ScoredRecord => ({ pmid: d.pmid, source: d.source, decision: d.decision, score: d.inclusion_score, criteria: d.criteria });
+
+const runInfo = (m: Manifest): RunInfo => ({
+  runId: m.runId,
+  review: m.review,
+  model: m.model,
+  mode: m.mode,
+  criteriaSha256: m.criteria.sha256,
+  promptTemplateSha256: m.prompt.templateSha256,
+  systemPromptSha256: m.prompt.systemPromptSha256,
+  selectedSha256: m.selection.selectedSha256,
+});
+
+function cachedRecords(root: string, pmids: Iterable<string>, hint: string): Map<string, PubmedRecord> {
+  const cache = new RecordCache(join(root, "data", "cache", "pubmed.sqlite"));
+  try {
+    const out = new Map<string, PubmedRecord>();
+    const missing: string[] = [];
+    for (const p of new Set(pmids)) {
+      const c = cache.get(p);
+      if (c) out.set(p, c.record);
+      else missing.push(p);
+    }
+    if (missing.length) throw new Error(`${missing.length} record(s) not in the cache at the current parser version (e.g. ${missing.slice(0, 3).join(", ")}). Run: pnpm sarc fetch --pool ${hint}`);
+    return out;
+  } finally {
+    cache.close();
+  }
+}
+
+function tnfPmids(root: string): Set<string> {
+  return new Set(TEAM_REVIEWS.flatMap((r) => loadGoldStudies(root, r)).filter((s) => s.tnf).map((s) => s.pmid));
+}
+
+const poolExists = (root: string, name: string) => existsSync(join(root, "gold", "pools", `${name}.pmids.txt`));
+
+function writeJson(path: string, value: unknown) {
+  writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
+}
+
+/** Shared by --run and --runs: metrics for one set of decisions on one review. */
+function setMetrics(ctx: Ctx, id: string, review: string, mode: string, records: ScoredRecord[], reasons: Map<string, string>) {
+  const { root } = ctx;
+  const pool = new Set(readPool(root, review));
+  const gold = new Set(loadGoldStudies(root, review).map((s) => s.pmid));
+  const hardCases = new Set(poolExists(root, HARD_CASES_POOL) ? readPool(root, HARD_CASES_POOL) : []);
+  const meta = cachedRecords(root, records.map((r) => r.pmid), review);
+  const tnf = tnfPmids(root);
+  const errorFile = `results/error-analysis/${id}.csv`;
+  const { metrics, errorRows } = buildSetMetrics({
+    id,
+    records,
+    pool,
+    gold,
+    hardCases,
+    review,
+    mode,
+    scoped: (p) => inSharedScope(meta.get(p)!.entrezDate, tnf.has(p)),
+    meta: (p) => {
+      const r = meta.get(p)!;
+      return { year: r.year, publicationTypes: r.publicationTypes, title: r.title };
+    },
+    errorFile,
+  });
+  writeErrorFiles(root, id, errorRows, (p) => ({ reason: reasons.get(p) ?? "", title: meta.get(p)!.title }));
+  return metrics;
+}
+
+function writeErrorFiles(root: string, id: string, rows: ErrorRow[], extra: (pmid: string) => { reason: string; title: string }) {
+  mkdirSync(join(root, "results", "error-analysis"), { recursive: true });
+  mkdirSync(join(root, "results", "raw", "error-analysis"), { recursive: true });
+  writeFileSync(join(root, "results", "error-analysis", `${id}.csv`), errorCsv(id, rows));
+  writeFileSync(join(root, "results", "raw", "error-analysis", `${id}.csv`), errorCsvLocal(id, rows, extra));
+}
+
+function printSet(id: string, s: SetMetrics) {
+  const e = s.all;
+  const pct = (x: number | null) => (x === null ? "undefined" : `${(x * 100).toFixed(1)}%`);
+  const lines = [
+    `== ${id}`,
+    `records ${e.records} (outside pool ${s.records.outsidePool}; pass-through ${s.records.passThrough}; failed ${s.records.failed}); gold ${e.gold} of ${s.goldInPool} in pool`,
+    `TP ${e.confusion.tp}  FP ${e.confusion.fp}  FN ${e.confusion.fn}  TN ${e.confusion.tn}`,
+    `recall ${pct(e.recall.value)}${e.recall.ci95 ? ` (95% CI ${pct(e.recall.ci95[0])}-${pct(e.recall.ci95[1])})` : ""}; missed: ${e.missedGold.join(", ") || "none"}`,
+    `precision (lower bound) ${pct(e.precisionLowerBound.value)}; work saved at decisions ${pct(e.workSavedAtDecisions.value)}`,
+    `WSS@95 ${e.wss95 ? `worst ${pct(e.wss95.worst.wss)}, best ${pct(e.wss95.best.wss)} (${e.wss95.cut.recordsWithThisScore} record(s) share the score at the cut)` : "undefined (no gold)"}`,
+    `exclusion rule ids: ${Object.entries(e.exclusionRuleIds).map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`,
+    `error analysis: ${s.errorAnalysis.falseNegatives} FN, ${s.errorAnalysis.falsePositivesExported} of ${s.errorAnalysis.falsePositives} FP -> ${s.errorAnalysis.file}`,
+    ...s.notes.map((n) => `NOTE: ${n}`),
+  ];
+  console.log(lines.join("\n"));
+}
+
+export function scoreRun(ctx: Ctx, runId: string): RunMetricsFile {
+  const m = loadManifest(ctx.root, runId);
+  const decisions = loadDecisions(ctx.root, runId);
+  const metrics = setMetrics(ctx, runId, m.review, m.mode, decisions.map(toScored), new Map(decisions.map((d) => [d.pmid, d.reason])));
+  const file: RunMetricsFile = {
+    kind: "run",
+    id: runId,
+    run: runInfo(m),
+    cost: {
+      actualUsd: m.cost.actualUsd,
+      records: m.records.selected,
+      sent: m.records.sent,
+      usdPer1000Records: m.records.selected ? (m.cost.actualUsd / m.records.selected) * 1000 : null,
+      usdPer1000Sent: m.records.sent ? (m.cost.actualUsd / m.records.sent) * 1000 : null,
+    },
+    metrics,
+  };
+  save(ctx.root, file);
+  printSet(runId, metrics);
+  return file;
+}
+
+export function scoreRuns(ctx: Ctx, runIds: string[]): VoteMetricsFile {
+  if (runIds.length < 2) throw new Error("--runs needs at least two run ids, comma-separated.");
+  const manifests = runIds.map((id) => loadManifest(ctx.root, id));
+  const first = manifests[0]!;
+  const key = (m: Manifest) => ({
+    review: m.review,
+    model: m.model,
+    mode: m.mode,
+    thinking: m.settings.thinking,
+    effort: m.settings.effort,
+    promptTemplate: m.prompt.templateSha256,
+    systemPrompt: m.prompt.systemPromptSha256,
+    criteria: m.criteria.sha256,
+    records: m.selection.selectedSha256,
+  });
+  for (const m of manifests.slice(1)) {
+    const a = key(first);
+    const b = key(m);
+    const diff = (Object.keys(a) as (keyof typeof a)[]).filter((k) => a[k] !== b[k]);
+    if (diff.length) throw new Error(`Refusing: ${m.runId} differs from ${first.runId} in ${diff.join(", ")}. Consistency needs the same review, model, settings, prompt, criteria and records.`);
+  }
+  const pool = new Set(readPool(ctx.root, first.review));
+  const gold = new Set(loadGoldStudies(ctx.root, first.review).map((s) => s.pmid).filter((p) => pool.has(p)));
+  const runs = runIds.map((id) => ({ runId: id, records: loadDecisions(ctx.root, id).map(toScored) }));
+  const inPool = runs.map((r) => ({ runId: r.runId, records: r.records.filter((x) => pool.has(x.pmid)) }));
+  const c = consistency(inPool, gold);
+  const vote = majorityVote(runs);
+  const sorted = [...runIds].sort();
+  const id = `${first.review}-${first.model.replace(/^claude-/, "")}-${first.mode === "abstract" ? "abs" : "title"}-vote${runIds.length}-${sha256(sorted.join(",")).slice(0, 8)}`;
+  // Reasons for the local export: from the first run that agrees with the vote.
+  const reasons = new Map<string, string>();
+  const decs = runIds.map((rid) => new Map(loadDecisions(ctx.root, rid).map((d) => [d.pmid, d])));
+  for (const v of vote) {
+    const agree = decs.map((m) => m.get(v.pmid)!).find((d) => (d.decision !== "exclude") === (v.decision !== "exclude"));
+    reasons.set(v.pmid, agree?.reason ?? "");
+  }
+  const metrics = setMetrics(ctx, id, first.review, first.mode, vote, reasons);
+  const totalUsd = manifests.reduce((s, m) => s + m.cost.actualUsd, 0);
+  const per1000 = manifests.map((m) => (m.records.selected ? (m.cost.actualUsd / m.records.selected) * 1000 : null)).filter((x): x is number => x !== null);
+  const file: VoteMetricsFile = {
+    kind: "vote",
+    id,
+    review: first.review,
+    model: first.model,
+    mode: first.mode,
+    runs: manifests.map(runInfo),
+    consistency: c,
+    cost: { totalUsd, meanUsdPer1000Records: per1000.length ? per1000.reduce((a, b) => a + b, 0) / per1000.length : null },
+    vote: metrics,
+  };
+  save(ctx.root, file);
+  const pct = (x: number | null) => (x === null ? "n/a" : `${(x * 100).toFixed(1)}%`);
+  console.log(
+    [
+      `== consistency over ${c.runs} runs, ${c.records} records`,
+      `same decision in every run ${pct(c.sameDecisionAllRuns)}; same side ${pct(c.sameScreeningAllRuns)}; Fleiss' kappa ${c.fleissKappa.kappa?.toFixed(3) ?? "n/a"}`,
+      `records that flip: ${c.flips.count}; score spread median ${c.scoreSpread.median ?? "n/a"}, 90th pct ${c.scoreSpread.p90 ?? "n/a"}`,
+      `recall mean ${pct(c.recall.mean)} (min ${pct(c.recall.min)}, max ${pct(c.recall.max)})`,
+    ].join("\n"),
+  );
+  printSet(`${id} (majority vote)`, metrics);
+  return file;
+}
+
+export function scoreHumans(ctx: Ctx): HumanMetricsFile {
+  const { root } = ctx;
+  const [a, b] = TEAM_REVIEWS;
+  const pools = [a, b, HARD_CASES_POOL].filter((p) => poolExists(root, p));
+  const universe = pools.flatMap((p) => readPool(root, p));
+  const studies = { a: loadGoldStudies(root, a), b: loadGoldStudies(root, b) };
+  const all = [...universe, ...studies.a.map((s) => s.pmid), ...studies.b.map((s) => s.pmid)];
+  const recs = cachedRecords(root, all, pools.join(", --pool "));
+  const result = humanAgreement({
+    a: { id: a, studies: studies.a },
+    b: { id: b, studies: studies.b },
+    entrez: new Map([...recs].map(([p, r]) => [p, r.entrezDate])),
+    universe,
+  });
+  const o = result.overlap;
+  if (o.either !== EXPECTED_SHARED_SCOPE.either || o.both !== EXPECTED_SHARED_SCOPE.both) {
+    throw new Error(
+      `Shared-scope check FAILED: ${o.either} studies in scope and ${o.both} included by both; gold/overlap.md says ${EXPECTED_SHARED_SCOPE.either} and ${EXPECTED_SHARED_SCOPE.both}. Nothing written.`,
+    );
+  }
+  const file: HumanMetricsFile = { kind: "humans", id: "humans", expected: { ...EXPECTED_SHARED_SCOPE }, ...result };
+  save(root, file);
+  const k = result.approximateKappa;
+  console.log(
+    [
+      `== human vs human (shared scope: in PubMed by ${result.scope.enteredPubmedOnOrBefore}, no TNF-alpha inhibitor studies)`,
+      `studies either team included: ${o.either}; both: ${o.both}; ${a} only ${o.onlyA}; ${b} only ${o.onlyB}; overlap ${o.jaccard!.toFixed(2)} (matches gold/overlap.md)`,
+      `approximate Cohen's kappa ${k.kappa?.toFixed(3) ?? "n/a"} over ${k.records} records (both ${k.table.both}, ${a} only ${k.table.onlyA}, ${b} only ${k.table.onlyB}, neither ${k.table.neither})`,
+      `CAVEAT (gold/overlap.md): approximate. Records one team never saw count as its exclusions, and many easy shared exclusions inflate kappa.`,
+    ].join("\n"),
+  );
+  return file;
+}
+
+function save(root: string, file: MetricsFile) {
+  const dir = join(root, "results", "metrics");
+  mkdirSync(dir, { recursive: true });
+  writeJson(join(dir, `${file.id}.json`), file);
+  writeSummary(root);
+}
+
+export function writeSummary(root: string) {
+  const dir = join(root, "results", "metrics");
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as MetricsFile);
+  writeFileSync(join(dir, "SUMMARY.md"), renderSummary(files));
+}

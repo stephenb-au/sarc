@@ -56,6 +56,7 @@ const synthetic: PubmedRecord = {
   publicationTypes: ["Journal Article"],
   languages: ["eng", "fre"],
   doi: "10.0000/synthetic.0001",
+  entrezDate: null,
   meshHeadings: [{ descriptor: "Example Condition", major: true, qualifiers: ["drug therapy"] }],
   keywords: ["k"],
 };

@@ -204,3 +204,25 @@ Template:
   - *Alternatives:* edit the prompt first; thinking on for all models; three repeats plus Opus on all
     records; a coarser 1-5 score.
 - **Decided by:** owner (options and recommendations proposed by agent)
+
+## 2026-12-13 — Phase 4: metrics and `sarc score` (brief 003)
+- **Done:** PubMed entry date (`entrezDate`, `PARSER_VERSION` 3; not sent to Claude); `packages/eval`
+  (Wilson intervals, recall, precision lower bound, work saved, WSS@95 with worst/best ties,
+  consistency with Fleiss' kappa, majority vote, shared-scope agreement, error-analysis exports,
+  generated `SUMMARY.md`); `sarc score --run | --runs | --humans`. `--humans` reproduces 33 / 15 /
+  0.45 (approximate kappa 0.619 over 1,502 records). Pilots score with recall undefined (no gold in
+  the sample). No Claude API calls.
+- **Implementation choices (agent; owner to confirm via brief 003 decisions):**
+  - Metrics use only a run's records in the review's pinned pool.
+  - WSS@95: unscored records (pass-through, failed) are read first; the target is ceil(0.95 x gold);
+    ties are reported worst and best.
+  - "Excluding pass-through" removes those records.
+  - Majority vote: a tie counts as include; the ranking score is the mean of the runs' scores.
+  - The human kappa set is both pools plus the hard cases and gold PMIDs, in the shared scope.
+  - Claude-vs-team uses Claude's screened-in records as its list.
+  - The false-positive export is a sample of 40, seed 20261213.
+  - *Alternatives:* random tie order (averaged), or treating pass-through as exclusions for the
+    "without" figures; median score for the vote ranking.
+- **Decisions needed (owner):** WSS@95 conventions; headline for repeated runs (mean, vote or both);
+  error categories. See brief 003 Report.
+- **Decided by:** implementation by agent; owner decisions pending

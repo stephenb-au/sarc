@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
+import { isTnfFlagged, parseCsv } from "@sarc/eval";
 import { z } from "zod";
 
 /** Walk up from `start` to the folder holding pnpm-workspace.yaml. */
@@ -67,40 +68,7 @@ export function listReviewsWithSearch(root: string): string[] {
     .sort();
 }
 
-/** Minimal RFC 4180 CSV parser (quoted fields, doubled quotes, commas and newlines in quotes). */
-export function parseCsv(text: string): Record<string, string>[] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = "";
-  let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i]!;
-    if (inQuotes) {
-      if (c === '"' && text[i + 1] === '"') {
-        field += '"';
-        i++;
-      } else if (c === '"') inQuotes = false;
-      else field += c;
-    } else if (c === '"') inQuotes = true;
-    else if (c === ",") {
-      row.push(field);
-      field = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else field += c;
-  }
-  if (field !== "" || row.length) {
-    row.push(field);
-    rows.push(row);
-  }
-  const [header, ...body] = rows.filter((r) => r.some((f) => f.trim() !== ""));
-  if (!header) return [];
-  return body.map((r) => Object.fromEntries(header.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
-}
+export { parseCsv };
 
 /** Included-study PMIDs from gold/<id>.csv. */
 export function loadGoldPmids(root: string, id: string): string[] {
@@ -108,6 +76,13 @@ export function loadGoldPmids(root: string, id: string): string[] {
   return parseCsv(readFileSync(file, "utf8"))
     .map((r) => r["pmid"] ?? "")
     .filter((p) => /^\d+$/.test(p));
+}
+
+/** Included studies from gold/<id>.csv with the TNF-alpha inhibitor flag from the notes column. */
+export function loadGoldStudies(root: string, id: string): { pmid: string; tnf: boolean }[] {
+  return parseCsv(readFileSync(join(root, "gold", `${id}.csv`), "utf8"))
+    .filter((r) => /^\d+$/.test(r["pmid"] ?? ""))
+    .map((r) => ({ pmid: r["pmid"]!, tnf: isTnfFlagged(r["notes"] ?? "") }));
 }
 
 export interface GoldCoverage {

@@ -59,6 +59,13 @@ describe("parsePubmedXml", () => {
     expect(r.abstractSource).toBeNull();
   });
 
+  it("reads the PubMed entry date (entrez) from History, for articles and books", () => {
+    expect(byPmid.get("90000001")!.entrezDate).toBe("2019-06-30");
+    expect(byPmid.get("90000004")!.entrezDate).toBe("2022-11-05");
+    // No History block: null, not a guess from another date.
+    expect(byPmid.get("90000002")!.entrezDate).toBeNull();
+  });
+
   it("does not double-decode or strip text in ordinary fields", () => {
     // XML "&amp;lt;Studies&amp;gt;" is the literal text "&lt;Studies&gt;"; it must stay that way.
     expect(byPmid.get("90000002")!.journal).toBe("Archives of Placeholder &lt;Studies&gt; \u03b2");
