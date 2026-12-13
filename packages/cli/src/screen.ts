@@ -19,6 +19,7 @@ import {
   isModelId,
   PRICES_CHECKED,
   BATCH_DISCOUNT,
+  readInFlight,
   readSpend,
   renderRecord,
   renderSystemPrompt,
@@ -57,6 +58,8 @@ export interface ScreenArgs {
   prompt: string;
   effort?: string | undefined;
   thinking?: string | undefined;
+  /** Pinned pool to select from (gold/pools/<pool>.pmids.txt); defaults to the review's own pool. */
+  pool?: string | undefined;
 }
 
 /** Everything needed to rebuild identical requests when resuming. Saved in the raw run folder. */
@@ -138,10 +141,10 @@ function measuredOutputTokens(root: string, model: ModelId, mode: ScreenMode, th
   return n ? out / n : null;
 }
 
-function makeRunId(review: string, model: string, mode: ScreenMode, sample: number | undefined, d: Date): string {
+function makeRunId(review: string, pool: string, model: string, mode: ScreenMode, sample: number | undefined, d: Date): string {
   const stamp = d.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z").replace("T", "-");
   const m = model.replace(/^claude-/, "");
-  return [review, m, mode === "abstract" ? "abs" : "title", sample !== undefined ? `s${sample}` : null, stamp].filter(Boolean).join("-");
+  return [review, pool !== review ? `on-${pool}` : null, m, mode === "abstract" ? "abs" : "title", sample !== undefined ? `s${sample}` : null, stamp].filter(Boolean).join("-");
 }
 
 function prepare(ctx: Ctx, args: ScreenArgs, criteria: Criteria) {
@@ -159,8 +162,9 @@ export async function screen(ctx: Ctx, args: ScreenArgs): Promise<number> {
   const mode: ScreenMode = args.titleOnly ? "title_only" : "abstract";
 
   // Selection: always the pinned pool, never a fresh search.
-  const poolFile = `gold/pools/${args.review}.pmids.txt`;
-  let candidates = readPool(root, args.review);
+  const poolName = args.pool ?? args.review;
+  const poolFile = `gold/pools/${poolName}.pmids.txt`;
+  let candidates = readPool(root, poolName);
   const poolSize = candidates.length;
   let goldExcluded = 0;
   if (args.excludeGold) {
@@ -211,13 +215,19 @@ export async function screen(ctx: Ctx, args: ScreenArgs): Promise<number> {
   if (args.estimate) return 0;
 
   const budget = Number(process.env["SARC_MONTHLY_BUDGET_USD"] ?? "50");
-  const spent = spentThisMonth(readSpend(join(root, "results", "runs")));
+  const runsDir = join(root, "results", "runs");
+  const finished = spentThisMonth(readSpend(runsDir));
+  const month = new Date().toISOString().slice(0, 7);
+  const inFlight = readInFlight(join(root, "results", "raw"), runsDir).filter((e) => e.createdAt.slice(0, 7) === month);
+  const inFlightUsd = inFlight.reduce((a, e) => a + e.costUsd, 0);
+  if (inFlight.length) console.log(`in flight: ${inFlight.length} run(s) counted at their no-cache estimate, US$${inFlightUsd.toFixed(4)}`);
+  const spent = finished + inFlightUsd;
   const check = checkBudget(budget, spent, est.noCacheUsd);
   console.log(check.message);
   if (!check.ok) return 3;
 
   const now = new Date();
-  const runId = makeRunId(args.review, settings.model, mode, args.sample, now);
+  const runId = makeRunId(args.review, poolName, settings.model, mode, args.sample, now);
   const dir = join(root, "results", "raw", runId);
   mkdirSync(dir, { recursive: true });
   const config: RunConfig = {

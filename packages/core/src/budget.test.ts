@@ -2,7 +2,8 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkBudget, readSpend, spentThisMonth } from "./budget.ts";
+import { mkdirSync } from "node:fs";
+import { checkBudget, readInFlight, readSpend, spentThisMonth } from "./budget.ts";
 import { estimateRunCost } from "./estimate.ts";
 import { costUsd } from "./pricing.ts";
 import { sha256Pmids, stableStringify } from "./hash.ts";
@@ -24,6 +25,21 @@ describe("budget guard", () => {
     writeFileSync(join(dir, "d.json"), JSON.stringify({ runId: "d", createdAt: "2026-12-02T00:00:00Z" }));
     expect(spentThisMonth(readSpend(dir), new Date("2026-12-12T00:00:00Z"))).toBeCloseTo(1.75);
     expect(readSpend(join(dir, "missing"))).toEqual([]);
+  });
+
+  it("counts started-but-unfinished runs at their no-cache estimate", () => {
+    const root = mkdtempSync(join(tmpdir(), "sarc-inflight-"));
+    const runs = join(root, "runs");
+    const raw = join(root, "raw");
+    mkdirSync(runs);
+    for (const [id, est] of [["done", 1], ["running", 2.5]] as const) {
+      mkdirSync(join(raw, id), { recursive: true });
+      writeFileSync(join(raw, id, "config.json"), JSON.stringify({ runId: id, createdAt: "2026-12-13T00:00:00Z", estimate: { noCacheUsd: est } }));
+    }
+    mkdirSync(join(raw, "error-analysis"));
+    writeFileSync(join(runs, "done.json"), JSON.stringify({ runId: "done", createdAt: "2026-12-13T00:00:00Z", cost: { actualUsd: 0.4 } }));
+    expect(readInFlight(raw, runs)).toEqual([{ runId: "running", createdAt: "2026-12-13T00:00:00Z", costUsd: 2.5 }]);
+    expect(readInFlight(join(root, "nope"), runs)).toEqual([]);
   });
 });
 

@@ -19,7 +19,7 @@ const USAGE = `Usage:
   sarc fetch --pmids <pmid,pmid,...> --name <set-name> [--refresh]
   sarc fetch --pool <pool-name> [--refresh]
   sarc screen --review <id> --model <model> [--sample N --seed S] [--exclude-gold] [--pmids-file f]
-              [--title-only] [--estimate] [--prompt file] [--effort e] [--thinking off|adaptive]
+              [--title-only] [--estimate] [--prompt file] [--effort e] [--thinking off|adaptive] [--pool name]
   sarc screen --resume <run-id>
   sarc score --run <run-id> | --runs <id,id,...> | --humans`;
 
@@ -120,6 +120,7 @@ async function main(argv: string[]): Promise<number> {
         prompt: values.prompt ?? DEFAULT_PROMPT,
         effort: values.effort,
         thinking: values.thinking,
+        pool: values.pool,
       },
     );
   }

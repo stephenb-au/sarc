@@ -32,8 +32,8 @@ function writeRun(id: string, model: string, decide: (i: number) => [DecisionRec
   writeFileSync(join(root, "results", "raw", id, "decisions.jsonl"), decisions.map((d) => JSON.stringify(d)).join("\n") + "\n");
   const manifest = {
     runId: id, review: "erj-2022", mode: "abstract", model, settings: { thinking: "off", effort: "medium" },
-    selection: { selectedSha256: "same" }, prompt: { templateSha256: "t", systemPromptSha256: "s" }, criteria: { sha256: "c" },
-    records: { selected: 20, sent: 19 }, cost: { actualUsd: 0.01 },
+    selection: { selectedSha256: "same", poolFile: "gold/pools/erj-2022.pmids.txt" }, prompt: { templateSha256: "t", systemPromptSha256: "s" }, criteria: { sha256: "c" },
+    records: { selected: 20, sent: 19, passedThrough: 1 }, cost: { actualUsd: 0.01 },
   };
   writeFileSync(join(root, "results", "runs", `${id}.json`), JSON.stringify(manifest));
 }
@@ -80,6 +80,11 @@ describe("sarc score", () => {
     // Vote: P1 in by 1 of 3 runs -> excluded, so the vote misses it.
     expect(f.vote.all.missedGold).toEqual([P(1)]);
     expect(f.id).toMatch(/^erj-2022-haiku-5-5-abs-vote3-[0-9a-f]{8}$/);
+    // Claude vs team per run: run a and c include P0 P2 P3 P19 (team P0 P1) -> 1/5; run b adds P1 -> 2/5.
+    expect(f.agreementMeanOfRuns.allRecords.overlap).toEqual({ mean: expect.closeTo((0.2 + 0.4 + 0.2) / 3, 10), min: 0.2, max: 0.4 });
+    const summary = readFileSync(join(root, "results", "metrics", "SUMMARY.md"), "utf8");
+    expect(summary).toContain("## Headline: mean over repeated runs");
+    expect(summary).toContain("| erj-2022 | haiku-5-5 | abstract | 3 | 20 | 2 | 66.7% (50.0%-100.0%)");
   });
 
   it("--runs refuses runs from different models", () => {

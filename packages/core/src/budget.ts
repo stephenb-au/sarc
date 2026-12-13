@@ -27,6 +27,22 @@ export function readSpend(dir: string): SpendEntry[] {
     });
 }
 
+/**
+ * Runs started but not finished: a raw run folder (results/raw/<id>/config.json) with no manifest
+ * in `runsDir`. Each counts at its no-cache estimate, so runs started one after another cannot
+ * together pass the guard while earlier ones are still in flight.
+ */
+export function readInFlight(rawDir: string, runsDir: string): SpendEntry[] {
+  if (!existsSync(rawDir)) return [];
+  return readdirSync(rawDir).flatMap((id) => {
+    const cfg = join(rawDir, id, "config.json");
+    if (!existsSync(cfg) || existsSync(join(runsDir, `${id}.json`))) return [];
+    const c = JSON.parse(readFileSync(cfg, "utf8")) as { runId?: string; createdAt?: string; estimate?: { noCacheUsd?: unknown } };
+    const est = c.estimate?.noCacheUsd;
+    return typeof est === "number" && c.createdAt ? [{ runId: c.runId ?? id, createdAt: c.createdAt, costUsd: est }] : [];
+  });
+}
+
 export function spentThisMonth(entries: readonly SpendEntry[], now = new Date()): number {
   const key = monthKey(now);
   return entries.filter((e) => e.createdAt.slice(0, 7) === key).reduce((s, e) => s + e.costUsd, 0);

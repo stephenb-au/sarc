@@ -15,6 +15,8 @@ import {
   inSharedScope,
   majorityVote,
   renderSummary,
+  spread,
+  teamAgreement,
   type ErrorRow,
   type HumanMetricsFile,
   type MetricsFile,
@@ -45,10 +47,10 @@ interface Manifest {
   mode: string;
   model: string;
   settings: { thinking: string; effort: string };
-  selection: { selectedSha256: string };
+  selection: { selectedSha256: string; poolFile: string };
   prompt: { templateSha256: string; systemPromptSha256: string };
   criteria: { sha256: string };
-  records: { selected: number; sent: number };
+  records: { selected: number; sent: number; passedThrough: number };
   cost: { actualUsd: number };
 }
 
@@ -69,9 +71,16 @@ function loadDecisions(root: string, runId: string): DecisionRecord[] {
 
 const toScored = (d: DecisionRecord): ScoredRecord => ({ pmid: d.pmid, source: d.source, decision: d.decision, score: d.inclusion_score, criteria: d.criteria });
 
+/** Pinned pool a run selected from: "gold/pools/<name>.pmids.txt" -> "<name>". */
+const poolOf = (m: Manifest) => /gold\/pools\/(.+)\.pmids\.txt$/.exec(m.selection.poolFile)?.[1] ?? m.review;
+
+/** Records that got a decision (sent to Claude, or passed through unscreened). */
+const decided = (m: Manifest) => m.records.sent + m.records.passedThrough;
+
 const runInfo = (m: Manifest): RunInfo => ({
   runId: m.runId,
   review: m.review,
+  pool: poolOf(m),
   model: m.model,
   mode: m.mode,
   criteriaSha256: m.criteria.sha256,
@@ -108,13 +117,19 @@ function writeJson(path: string, value: unknown) {
 }
 
 /** Shared by --run and --runs: metrics for one set of decisions on one review. */
-function setMetrics(ctx: Ctx, id: string, review: string, mode: string, records: ScoredRecord[], reasons: Map<string, string>) {
+/** Scoping helper shared by --run and --runs: shared-scope test from the cache's entry dates. */
+function scopeFor(root: string, pmids: Iterable<string>, hint: string) {
+  const meta = cachedRecords(root, pmids, hint);
+  const tnf = tnfPmids(root);
+  return { meta, scoped: (p: string) => inSharedScope(meta.get(p)!.entrezDate, tnf.has(p)) };
+}
+
+function setMetrics(ctx: Ctx, id: string, review: string, poolName: string, mode: string, records: ScoredRecord[], reasons: Map<string, string>) {
   const { root } = ctx;
-  const pool = new Set(readPool(root, review));
+  const pool = new Set(readPool(root, poolName));
   const gold = new Set(loadGoldStudies(root, review).map((s) => s.pmid));
   const hardCases = new Set(poolExists(root, HARD_CASES_POOL) ? readPool(root, HARD_CASES_POOL) : []);
-  const meta = cachedRecords(root, records.map((r) => r.pmid), review);
-  const tnf = tnfPmids(root);
+  const { meta, scoped } = scopeFor(root, records.map((r) => r.pmid), poolName);
   const errorFile = `results/error-analysis/${id}.csv`;
   const { metrics, errorRows } = buildSetMetrics({
     id,
@@ -124,7 +139,7 @@ function setMetrics(ctx: Ctx, id: string, review: string, mode: string, records:
     hardCases,
     review,
     mode,
-    scoped: (p) => inSharedScope(meta.get(p)!.entrezDate, tnf.has(p)),
+    scoped,
     meta: (p) => {
       const r = meta.get(p)!;
       return { year: r.year, publicationTypes: r.publicationTypes, title: r.title };
@@ -162,16 +177,16 @@ function printSet(id: string, s: SetMetrics) {
 export function scoreRun(ctx: Ctx, runId: string): RunMetricsFile {
   const m = loadManifest(ctx.root, runId);
   const decisions = loadDecisions(ctx.root, runId);
-  const metrics = setMetrics(ctx, runId, m.review, m.mode, decisions.map(toScored), new Map(decisions.map((d) => [d.pmid, d.reason])));
+  const metrics = setMetrics(ctx, runId, m.review, poolOf(m), m.mode, decisions.map(toScored), new Map(decisions.map((d) => [d.pmid, d.reason])));
   const file: RunMetricsFile = {
     kind: "run",
     id: runId,
     run: runInfo(m),
     cost: {
       actualUsd: m.cost.actualUsd,
-      records: m.records.selected,
+      records: decided(m),
       sent: m.records.sent,
-      usdPer1000Records: m.records.selected ? (m.cost.actualUsd / m.records.selected) * 1000 : null,
+      usdPer1000Records: decided(m) ? (m.cost.actualUsd / decided(m)) * 1000 : null,
       usdPer1000Sent: m.records.sent ? (m.cost.actualUsd / m.records.sent) * 1000 : null,
     },
     metrics,
@@ -195,6 +210,7 @@ export function scoreRuns(ctx: Ctx, runIds: string[]): VoteMetricsFile {
     systemPrompt: m.prompt.systemPromptSha256,
     criteria: m.criteria.sha256,
     records: m.selection.selectedSha256,
+    pool: poolOf(m),
   });
   for (const m of manifests.slice(1)) {
     const a = key(first);
@@ -202,14 +218,22 @@ export function scoreRuns(ctx: Ctx, runIds: string[]): VoteMetricsFile {
     const diff = (Object.keys(a) as (keyof typeof a)[]).filter((k) => a[k] !== b[k]);
     if (diff.length) throw new Error(`Refusing: ${m.runId} differs from ${first.runId} in ${diff.join(", ")}. Consistency needs the same review, model, settings, prompt, criteria and records.`);
   }
-  const pool = new Set(readPool(ctx.root, first.review));
+  const poolName = poolOf(first);
+  const pool = new Set(readPool(ctx.root, poolName));
   const gold = new Set(loadGoldStudies(ctx.root, first.review).map((s) => s.pmid).filter((p) => pool.has(p)));
   const runs = runIds.map((id) => ({ runId: id, records: loadDecisions(ctx.root, id).map(toScored) }));
   const inPool = runs.map((r) => ({ runId: r.runId, records: r.records.filter((x) => pool.has(x.pmid)) }));
   const c = consistency(inPool, gold);
+  // Claude vs team for each run, averaged (the repeated-run headline is the mean over runs).
+  const { scoped } = scopeFor(ctx.root, inPool[0]!.records.map((r) => r.pmid), poolName);
+  const perRunAgreement = inPool.map((r) => teamAgreement(r.records, gold, scoped));
+  const meanOf = (scope: "allRecords" | "sharedScope") => ({
+    overlap: spread(perRunAgreement.map((a) => a[scope].overlap.jaccard)),
+    kappa: spread(perRunAgreement.map((a) => a[scope].kappa.kappa)),
+  });
   const vote = majorityVote(runs);
   const sorted = [...runIds].sort();
-  const id = `${first.review}-${first.model.replace(/^claude-/, "")}-${first.mode === "abstract" ? "abs" : "title"}-vote${runIds.length}-${sha256(sorted.join(",")).slice(0, 8)}`;
+  const id = `${first.review}${poolName !== first.review ? `-on-${poolName}` : ""}-${first.model.replace(/^claude-/, "")}-${first.mode === "abstract" ? "abs" : "title"}-vote${runIds.length}-${sha256(sorted.join(",")).slice(0, 8)}`;
   // Reasons for the local export: from the first run that agrees with the vote.
   const reasons = new Map<string, string>();
   const decs = runIds.map((rid) => new Map(loadDecisions(ctx.root, rid).map((d) => [d.pmid, d])));
@@ -217,17 +241,19 @@ export function scoreRuns(ctx: Ctx, runIds: string[]): VoteMetricsFile {
     const agree = decs.map((m) => m.get(v.pmid)!).find((d) => (d.decision !== "exclude") === (v.decision !== "exclude"));
     reasons.set(v.pmid, agree?.reason ?? "");
   }
-  const metrics = setMetrics(ctx, id, first.review, first.mode, vote, reasons);
+  const metrics = setMetrics(ctx, id, first.review, poolName, first.mode, vote, reasons);
   const totalUsd = manifests.reduce((s, m) => s + m.cost.actualUsd, 0);
-  const per1000 = manifests.map((m) => (m.records.selected ? (m.cost.actualUsd / m.records.selected) * 1000 : null)).filter((x): x is number => x !== null);
+  const per1000 = manifests.map((m) => (decided(m) ? (m.cost.actualUsd / decided(m)) * 1000 : null)).filter((x): x is number => x !== null);
   const file: VoteMetricsFile = {
     kind: "vote",
     id,
     review: first.review,
     model: first.model,
     mode: first.mode,
+    pool: poolName,
     runs: manifests.map(runInfo),
     consistency: c,
+    agreementMeanOfRuns: { allRecords: meanOf("allRecords"), sharedScope: meanOf("sharedScope") },
     cost: { totalUsd, meanUsdPer1000Records: per1000.length ? per1000.reduce((a, b) => a + b, 0) / per1000.length : null },
     vote: metrics,
   };
