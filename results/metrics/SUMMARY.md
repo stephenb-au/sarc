@@ -50,6 +50,42 @@ Majority vote without the no-abstract (pass-through) records:
 | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-vote5-32aafb58` | 5 | 3 | 66.7% | 100.0% | 1.000 | 0 | 10.0 / 15.6 |
 | `jaha-2021-sonnet-5-5-abs-vote5-54a3f13a` | 5 | 787 | 98.1% | 98.5% | 0.983 | 12 | 1.0 / 5.0 |
 
+## Single full-review runs (not repeated)
+
+| Id | Review | Model | Records | Gold | Recall (95% CI) | Missed gold | Precision, lower bound (95% CI) | Work saved at decisions | WSS@95 worst / best | US$ per 1,000 records |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `erj-2022-opus-5-5-abs-20261213-212852Z` | erj-2022 | opus-5-5 | 1421 | 21 | 100.0% (84.5%-100.0%); 21/21 | none | 5.7% (3.7%-8.5%); 21/371 | 73.9% (1050/1421) | 75.2% / 75.6% | 2.115 |
+| `jaha-2021-opus-5-5-abs-20261213-212902Z` | jaha-2021 | opus-5-5 | 787 | 31 | 100.0% (89.0%-100.0%); 31/31 | none | 14.7% (10.5%-20.1%); 31/211 | 73.2% (576/787) | 73.0% / 73.1% | 2.086 |
+
+## Thinking-on side test
+
+Records whose in/out decision differed across the five thinking-off runs (plus a random top-up where a
+model had fewer than 40), screened five more times with thinking on. Thinking off: the five main runs,
+restricted to the same records. These records were chosen because thinking-off runs disagreed on them,
+so thinking-off consistency on them is low by construction.
+
+| Model | Set | Records | Thinking | Same decision in every run | Same side in every run | Records that flip | Fleiss' kappa | Majority vote screened in | Output tokens per record | US$ per record |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| haiku-5-5 | erj-2022 | 28 | off | 0.0% | 0.0% | 28 | -0.080 | 5 | 125 | 0.00008 |
+| haiku-5-5 | erj-2022 | 28 | on | 78.6% | 78.6% | 6 | 0.729 | 7 | 268 | 0.00012 |
+| haiku-5-5 | jaha-2021 | 12 | off | 0.0% | 0.0% | 12 | -0.010 | 5 | 132 | 0.00007 |
+| haiku-5-5 | jaha-2021 | 12 | on | 58.3% | 58.3% | 5 | 0.550 | 5 | 381 | 0.00014 |
+| haiku-5-5 | both reviews | 40 | off | 0.0% | 0.0% | 40 | -0.051 | 10 | 127 | 0.00008 |
+| haiku-5-5 | both reviews | 40 | on | 72.5% | 72.5% | 11 | 0.672 | 12 | 302 | 0.00012 |
+| sonnet-5-5 | erj-2022 | 27 | off | 7.4% | 7.4% | 25 | 0.006 | 8 | 128 | 0.00170 |
+| sonnet-5-5 | erj-2022 | 27 | on | 74.1% | 74.1% | 7 | 0.672 | 7 | 124 | 0.00154 |
+| sonnet-5-5 | jaha-2021 | 13 | off | 7.7% | 7.7% | 12 | 0.090 | 5 | 132 | 0.00148 |
+| sonnet-5-5 | jaha-2021 | 13 | on | 69.2% | 69.2% | 4 | 0.453 | 1 | 127 | 0.00150 |
+| sonnet-5-5 | both reviews | 40 | off | 7.5% | 7.5% | 37 | 0.033 | 13 | 129 | 0.00163 |
+| sonnet-5-5 | both reviews | 40 | on | 72.5% | 72.5% | 11 | 0.619 | 8 | 125 | 0.00153 |
+
+| Model | Records whose majority vote changed side | Out with thinking off, in with it on | In with thinking off, out with it on | Gold records: runs that included them, off / on |
+| --- | --- | --- | --- | --- |
+| haiku-5-5 | 10 | 6 | 4 | none |
+| sonnet-5-5 | 13 | 4 | 9 | none |
+
+Thinking-on settings: haiku-5-5 thinking adaptive, effort medium, max_tokens 8192; sonnet-5-5 thinking adaptive, effort high, max_tokens 8192.
+
 ## Agreement between the two expert teams
 
 Shared scope: entered PubMed on or before 2019-06-30; TNF-alpha inhibitor studies left out.
@@ -67,22 +103,6 @@ Kappa caveat (gold/overlap.md): records one team never saw count as that team's 
 easy shared exclusions inflate kappa. ERJ's 1-year follow-up and quality rules are not applied to the
 shared scope, so the overlap figure is computed under rules that differ between the teams.
 
-## Claude against the review team
-
-Claude's list is the records it screened in; the team's list is its included studies. Mean of runs is
-the mean (min-max) over the runs; majority vote uses the vote's decisions.
-
-| Review | Model | Scope | Records | Overlap, mean of runs | Cohen's kappa, mean of runs | Overlap, majority vote | Cohen's kappa, majority vote |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| erj-2022 | haiku-5-5 | all records | 1421 | 0.048 (0.048-0.049) | 0.066 (0.065-0.068) | 0.050 | 0.069 |
-| erj-2022 | haiku-5-5 | shared scope | 1407 | 0.049 (0.048-0.050) | 0.066 (0.065-0.068) | 0.050 | 0.069 |
-| erj-2022 | sonnet-5-5 | all records | 1421 | 0.056 (0.056-0.056) | 0.080 (0.079-0.081) | 0.056 | 0.081 |
-| erj-2022 | sonnet-5-5 | shared scope | 1407 | 0.056 (0.056-0.057) | 0.081 (0.080-0.081) | 0.057 | 0.081 |
-| jaha-2021 | haiku-5-5 | all records | 787 | 0.122 (0.119-0.123) | 0.158 (0.153-0.160) | 0.121 | 0.157 |
-| jaha-2021 | haiku-5-5 | shared scope | 719 | 0.109 (0.107-0.110) | 0.143 (0.139-0.145) | 0.108 | 0.141 |
-| jaha-2021 | sonnet-5-5 | all records | 787 | 0.135 (0.134-0.136) | 0.181 (0.180-0.183) | 0.135 | 0.181 |
-| jaha-2021 | sonnet-5-5 | shared scope | 719 | 0.121 (0.120-0.122) | 0.164 (0.163-0.166) | 0.121 | 0.164 |
-
 ## Hard cases
 
 JAHA included studies that the rebuilt PubMed search does not find, screened directly. Decisions and
@@ -93,6 +113,7 @@ scores only, over every run that held them (the brief 002 pilots used ERJ's crit
 | erj-2022 | haiku-5-5 | 21427276 | 1 | 1 | 45 |
 | erj-2022 | haiku-5-5 | 29610956 | 6 | 6 | 45, 45, 45, 45, 40, 45 |
 | erj-2022 | haiku-5-5 | 32184028 | 1 | 0 | 8 |
+| erj-2022 | opus-5-5 | 29610956 | 1 | 1 | 50 |
 | erj-2022 | sonnet-5-5 | 21427276 | 1 | 1 | 40 |
 | erj-2022 | sonnet-5-5 | 29610956 | 6 | 6 | 55, 62, 62, 62, 68, 68 |
 | erj-2022 | sonnet-5-5 | 32184028 | 1 | 0 | 6 |
@@ -115,10 +136,31 @@ include). Per-record decisions and scores are in each run's metrics file.
 | `jaha-2021-haiku-5-5-title-20261213-090607Z` | haiku-5-5 | 120 | 1 | 100.0% (20.7%-100.0%); 1/1 | none | 3.6% (1/28) | 76.7% (92/120) | 0.048 |
 | `jaha-2021-sonnet-5-5-title-20261213-090617Z` | sonnet-5-5 | 120 | 1 | 100.0% (20.7%-100.0%); 1/1 | none | 7.7% (1/13) | 89.2% (107/120) | 0.859 |
 
+## Claude against the review team (not comparable with the expert-team figure)
+
+This compares Claude's first-screen (title and abstract) decisions with each team's final, full-text
+included list, so it is not comparable with the agreement between the two teams above, which compares
+two full-text lists. Claude's list is the records it screened in. Mean of runs: mean (min-max) over runs.
+
+| Review | Model | Scope | Records | Overlap, mean of runs | Cohen's kappa, mean of runs | Overlap, majority vote or single run | Cohen's kappa, majority vote or single run |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| erj-2022 | haiku-5-5 | all records | 1421 | 0.048 (0.048-0.049) | 0.066 (0.065-0.068) | 0.050 | 0.069 |
+| erj-2022 | haiku-5-5 | shared scope | 1407 | 0.049 (0.048-0.050) | 0.066 (0.065-0.068) | 0.050 | 0.069 |
+| erj-2022 | sonnet-5-5 | all records | 1421 | 0.056 (0.056-0.056) | 0.080 (0.079-0.081) | 0.056 | 0.081 |
+| erj-2022 | sonnet-5-5 | shared scope | 1407 | 0.056 (0.056-0.057) | 0.081 (0.080-0.081) | 0.057 | 0.081 |
+| jaha-2021 | haiku-5-5 | all records | 787 | 0.122 (0.119-0.123) | 0.158 (0.153-0.160) | 0.121 | 0.157 |
+| jaha-2021 | haiku-5-5 | shared scope | 719 | 0.109 (0.107-0.110) | 0.143 (0.139-0.145) | 0.108 | 0.141 |
+| jaha-2021 | sonnet-5-5 | all records | 787 | 0.135 (0.134-0.136) | 0.181 (0.180-0.183) | 0.135 | 0.181 |
+| jaha-2021 | sonnet-5-5 | shared scope | 719 | 0.121 (0.120-0.122) | 0.164 (0.163-0.166) | 0.121 | 0.164 |
+| erj-2022 | opus-5-5 (1 run) | all records | 1421 | n/a | n/a | 0.057 | 0.081 |
+| erj-2022 | opus-5-5 (1 run) | shared scope | 1407 | n/a | n/a | 0.057 | 0.082 |
+| jaha-2021 | opus-5-5 (1 run) | all records | 787 | n/a | n/a | 0.147 | 0.201 |
+| jaha-2021 | opus-5-5 (1 run) | shared scope | 719 | n/a | n/a | 0.133 | 0.185 |
+
 ## Single runs
 
 <details>
-<summary>All 37 scored runs</summary>
+<summary>All 39 scored runs</summary>
 
 | Id | Record set | Model | Mode | Records | Gold | Recall (95% CI) | Missed gold | Precision, lower bound (95% CI) | Work saved at decisions | WSS@95 worst / best | US$ per 1,000 records |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -129,6 +171,7 @@ include). Per-record decisions and scores are in each run's metrics file.
 | `erj-2022-haiku-5-5-abs-20261213-081255Z` | erj-2022 | haiku-5-5 | abstract | 1421 | 21 | 100.0% (84.5%-100.0%); 21/21 | none | 4.8% (3.1%-7.2%); 21/439 | 69.1% (982/1421) | 74.8% / 75.5% | 0.060 |
 | `erj-2022-haiku-5-5-abs-s40-20261212-012516Z` | erj-2022 | haiku-5-5 | abstract | 41 | 0 | undefined (0 gold) | none | 0.0% (0.0%-24.2%); 0/12 | 70.7% (29/41) | n/a | 0.068 |
 | `erj-2022-haiku-5-5-title-20261213-090547Z` | erj-2022 | haiku-5-5 | title_only | 242 | 1 | 100.0% (20.7%-100.0%); 1/1 | none | 3.2% (0.6%-16.2%); 1/31 | 87.2% (211/242) | 91.3% / 94.2% | 0.048 |
+| `erj-2022-opus-5-5-abs-20261213-212852Z` | erj-2022 | opus-5-5 | abstract | 1421 | 21 | 100.0% (84.5%-100.0%); 21/21 | none | 5.7% (3.7%-8.5%); 21/371 | 73.9% (1050/1421) | 75.2% / 75.6% | 2.115 |
 | `erj-2022-opus-5-5-abs-s40-20261213-090628Z` | erj-2022 | opus-5-5 | abstract | 40 | 0 | undefined (0 gold) | none | 0.0% (0.0%-21.5%); 0/14 | 65.0% (26/40) | n/a | 1.928 |
 | `erj-2022-sonnet-5-5-abs-20261213-081731Z` | erj-2022 | sonnet-5-5 | abstract | 1421 | 21 | 100.0% (84.5%-100.0%); 21/21 | none | 5.6% (3.7%-8.5%); 21/373 | 73.8% (1048/1421) | 75.5% / 75.7% | 1.694 |
 | `erj-2022-sonnet-5-5-abs-20261213-081742Z` | erj-2022 | sonnet-5-5 | abstract | 1421 | 21 | 100.0% (84.5%-100.0%); 21/21 | none | 5.6% (3.7%-8.5%); 21/373 | 73.8% (1048/1421) | 75.5% / 75.9% | 1.111 |
@@ -153,6 +196,7 @@ include). Per-record decisions and scores are in each run's metrics file.
 | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-20261213-090530Z` | jaha-2021 rules on jaha-2021-hard-cases | sonnet-5-5 | abstract | 3 | 3 | 66.7% (20.8%-93.9%); 2/3 | 32184028 | 100.0% (34.2%-100.0%); 2/2 | 33.3% (1/3) | -5.0% / -5.0% | 1.790 |
 | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-20261213-090534Z` | jaha-2021 rules on jaha-2021-hard-cases | sonnet-5-5 | abstract | 3 | 3 | 66.7% (20.8%-93.9%); 2/3 | 32184028 | 100.0% (34.2%-100.0%); 2/2 | 33.3% (1/3) | -5.0% / -5.0% | 1.737 |
 | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-20261213-090538Z` | jaha-2021 rules on jaha-2021-hard-cases | sonnet-5-5 | abstract | 3 | 3 | 66.7% (20.8%-93.9%); 2/3 | 32184028 | 100.0% (34.2%-100.0%); 2/2 | 33.3% (1/3) | -5.0% / -5.0% | 1.752 |
+| `jaha-2021-opus-5-5-abs-20261213-212902Z` | jaha-2021 | opus-5-5 | abstract | 787 | 31 | 100.0% (89.0%-100.0%); 31/31 | none | 14.7% (10.5%-20.1%); 31/211 | 73.2% (576/787) | 73.0% / 73.1% | 2.086 |
 | `jaha-2021-sonnet-5-5-abs-20261213-090416Z` | jaha-2021 | sonnet-5-5 | abstract | 787 | 31 | 100.0% (89.0%-100.0%); 31/31 | none | 13.5% (9.7%-18.6%); 31/229 | 70.9% (558/787) | 72.9% / 72.9% | 1.087 |
 | `jaha-2021-sonnet-5-5-abs-20261213-090426Z` | jaha-2021 | sonnet-5-5 | abstract | 787 | 31 | 100.0% (89.0%-100.0%); 31/31 | none | 13.4% (9.6%-18.4%); 31/231 | 70.6% (556/787) | 73.0% / 73.3% | 1.085 |
 | `jaha-2021-sonnet-5-5-abs-20261213-090437Z` | jaha-2021 | sonnet-5-5 | abstract | 787 | 31 | 100.0% (89.0%-100.0%); 31/31 | none | 13.4% (9.6%-18.4%); 31/231 | 70.6% (556/787) | 72.9% / 73.4% | 1.083 |
@@ -171,6 +215,7 @@ Without the no-abstract (pass-through) records:
 | `erj-2022-haiku-5-5-abs-20261213-081255Z` | 1179 | 20 | 1 | 100.0% (83.9%-100.0%); 20/20 | 10.2% (20/197) | 83.3% (982/1179) | 91.2% / 92.0% |
 | `erj-2022-haiku-5-5-abs-s40-20261212-012516Z` | 36 | 0 | 0 | undefined (0 gold) | 0.0% (0/7) | 80.6% (29/36) | n/a |
 | `erj-2022-haiku-5-5-title-20261213-090547Z` | 242 | 1 | 0 | 100.0% (20.7%-100.0%); 1/1 | 3.2% (1/31) | 87.2% (211/242) | 91.3% / 94.2% |
+| `erj-2022-opus-5-5-abs-20261213-212852Z` | 1179 | 20 | 1 | 100.0% (83.9%-100.0%); 20/20 | 15.5% (20/129) | 89.1% (1050/1179) | 91.7% / 92.1% |
 | `erj-2022-opus-5-5-abs-s40-20261213-090628Z` | 29 | 0 | 0 | undefined (0 gold) | 0.0% (0/3) | 89.7% (26/29) | n/a |
 | `erj-2022-sonnet-5-5-abs-20261213-081731Z` | 1179 | 20 | 1 | 100.0% (83.9%-100.0%); 20/20 | 15.3% (20/131) | 88.9% (1048/1179) | 92.0% / 92.3% |
 | `erj-2022-sonnet-5-5-abs-20261213-081742Z` | 1179 | 20 | 1 | 100.0% (83.9%-100.0%); 20/20 | 15.3% (20/131) | 88.9% (1048/1179) | 92.0% / 92.5% |
@@ -195,6 +240,7 @@ Without the no-abstract (pass-through) records:
 | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-20261213-090530Z` | 3 | 3 | 0 | 66.7% (20.8%-93.9%); 2/3 | 100.0% (2/2) | 33.3% (1/3) | -5.0% / -5.0% |
 | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-20261213-090534Z` | 3 | 3 | 0 | 66.7% (20.8%-93.9%); 2/3 | 100.0% (2/2) | 33.3% (1/3) | -5.0% / -5.0% |
 | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-20261213-090538Z` | 3 | 3 | 0 | 66.7% (20.8%-93.9%); 2/3 | 100.0% (2/2) | 33.3% (1/3) | -5.0% / -5.0% |
+| `jaha-2021-opus-5-5-abs-20261213-212902Z` | 667 | 30 | 1 | 100.0% (88.6%-100.0%); 30/30 | 33.0% (30/91) | 86.4% (576/667) | 87.1% / 87.2% |
 | `jaha-2021-sonnet-5-5-abs-20261213-090416Z` | 667 | 30 | 1 | 100.0% (88.6%-100.0%); 30/30 | 27.5% (30/109) | 83.7% (558/667) | 86.9% / 86.9% |
 | `jaha-2021-sonnet-5-5-abs-20261213-090426Z` | 667 | 30 | 1 | 100.0% (88.6%-100.0%); 30/30 | 27.0% (30/111) | 83.4% (556/667) | 87.1% / 87.4% |
 | `jaha-2021-sonnet-5-5-abs-20261213-090437Z` | 667 | 30 | 1 | 100.0% (88.6%-100.0%); 30/30 | 27.0% (30/111) | 83.4% (556/667) | 86.9% / 87.5% |
@@ -222,4 +268,5 @@ Without the no-abstract (pass-through) records:
 - **Majority vote:** a record is included when at least half the runs included it (ties count as include); its ranking score is the mean of the runs' scores.
 - **Overlap:** studies included by both lists divided by studies included by either (Jaccard index).
 - **Cohen's kappa (approximate):** agreement on include/exclude over a set of records, corrected for chance, where a record not in a list counts as excluded by it.
+- **Thinking-on side test:** thinking off = no thinking (Haiku `disabled`, Sonnet `between_tools`); thinking on = adaptive thinking, the model decides how much to think. Output tokens and US$ per record come from each request's usage in the raw batch results (thinking tokens are billed as output), averaged over runs and records, at Batch API prices.
 - **Shared scope:** entered PubMed on or before 30 June 2019 and not a TNF-alpha inhibitor study (owner decision, 2026-12-12).

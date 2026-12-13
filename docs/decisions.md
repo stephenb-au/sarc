@@ -282,3 +282,21 @@ Template:
   - *Alternatives:* Opus x5, on a sample, or not at all; all gold plus a random fill, or no thinking
     test; changing the brief 003 choices; categorising now, or an agent draft for review.
 - **Decided by:** owner (options and recommendations proposed by agent)
+
+## 2026-12-14 — Brief 005: Opus on both reviews, thinking-on side test
+- **Decision:** ran Opus once on each full review and the thinking-on side test as briefed; added
+  `sarc thinking-test` (pins the records: in/out flips across the five thinking-off runs, 40 per model,
+  split by candidate counts with largest remainder, random top-up when fewer, seed 20261214) and
+  `sarc score --thinking-test <model>`; moved Claude-vs-team agreement into its own SUMMARY section
+  with a non-comparability line; added a section for single full-review runs (Opus).
+  - Thinking on = `thinking: {type: "adaptive"}`, effort and everything else as the main runs;
+    `max_tokens` 8,192 (the tool's rule whenever thinking is on).
+  - In the combined (both reviews) thinking figures, a PMID selected for both reviews counts once per
+    review, since it was screened under each review's rules.
+  - Spend US$4.98 (estimate 5.81, ceiling 11.56); month to date US$19.11.
+  - *Why:* owner decisions of 2026-12-14 (brief 004 answers).
+  - *Alternatives:* 3-way "same decision" for candidates (brief cites the flip counts, so flips);
+    a separate summary file for the thinking test (kept in SUMMARY.md as the brief asks).
+  - Open for the owner (brief 005 Report): a thinking-off control for the thinking test (Sonnet did
+    no thinking with thinking on); keep or drop Claude-vs-team; error categorisation files.
+- **Decided by:** owner (runs and scope); agent (implementation details above)

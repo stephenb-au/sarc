@@ -17,6 +17,8 @@ export interface RunInfo {
   promptTemplateSha256: string;
   systemPromptSha256: string;
   selectedSha256: string;
+  /** --sample size, or null for a full selection. */
+  sample?: number | null;
 }
 
 export interface Cost {
@@ -198,6 +200,48 @@ export function renderSummary(files: readonly MetricsFile[]): string {
     out.push("");
   }
 
+  const fullVotes = votes.filter((f) => f.pool === f.review && f.mode === "abstract");
+  const inVote = new Set(votes.flatMap((v) => v.runs.map((r) => r.runId)));
+  const singleFull = runs.filter((f) => poolOf(f) === f.run.review && f.run.mode === "abstract" && (f.run.sample ?? null) === null && !inVote.has(f.id));
+  out.push("## Single full-review runs (not repeated)", "");
+  if (!singleFull.length) out.push("None scored yet.", "");
+  else {
+    out.push(...head(["Id", "Review", "Model", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound (95% CI)", "Work saved at decisions", "WSS@95 worst / best", "US$ per 1,000 records"]));
+    for (const f of singleFull) {
+      const e = f.metrics.all;
+      out.push(row([`\`${f.id}\``, f.run.review, short(f.run.model), e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", ci(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e), num(f.cost.usdPer1000Records, 3)]));
+    }
+    out.push("");
+  }
+
+  const thinking = files.filter((f): f is ThinkingMetricsFile => f.kind === "thinking").sort(byId);
+  out.push("## Thinking-on side test", "");
+  if (!thinking.length) out.push("Not run yet.", "");
+  else {
+    out.push(
+      "Records whose in/out decision differed across the five thinking-off runs (plus a random top-up where a",
+      "model had fewer than 40), screened five more times with thinking on. Thinking off: the five main runs,",
+      "restricted to the same records. These records were chosen because thinking-off runs disagreed on them,",
+      "so thinking-off consistency on them is low by construction.",
+      "",
+      ...head(["Model", "Set", "Records", "Thinking", "Same decision in every run", "Same side in every run", "Records that flip", "Fleiss' kappa", "Majority vote screened in", "Output tokens per record", "US$ per record"]),
+    );
+    for (const f of thinking) {
+      const sets: [string, ThinkingComparison][] = [...Object.entries(f.perReview), ["both reviews", f.combined]];
+      for (const [label, c] of sets) {
+        for (const [arm, a] of [["off", c.off], ["on", c.on]] as const) {
+          out.push(row([short(f.model), label, c.records, arm, pct(a.sameDecisionAllRuns), pct(a.sameScreeningAllRuns), a.flips, num(a.fleissKappa.kappa, 3), a.voteScreenedIn, num(a.meanOutputTokensPerRecord, 0), num(a.meanCostUsdPerRecord, 5)]));
+        }
+      }
+    }
+    out.push("", ...head(["Model", "Records whose majority vote changed side", "Out with thinking off, in with it on", "In with thinking off, out with it on", "Gold records: runs that included them, off / on"]));
+    for (const f of thinking) {
+      const c = f.combined;
+      out.push(row([short(f.model), c.voteChanged.count, c.voteChanged.offOutOnIn, c.voteChanged.offInOnOut, c.gold.map((g) => `${g.pmid}: ${g.offIncluded}/${g.runs} / ${g.onIncluded}/${g.runs}`).join("; ") || "none"]));
+    }
+    out.push("", `Thinking-on settings: ${thinking.map((f) => `${short(f.model)} thinking ${f.onSettings.thinking}, effort ${f.onSettings.effort}, max_tokens ${f.onSettings.maxTokens}`).join("; ")}.`, "");
+  }
+
   out.push("## Agreement between the two expert teams", "");
   if (!humans) out.push("Not computed yet (`pnpm sarc score --humans`).", "");
   else {
@@ -219,26 +263,6 @@ export function renderSummary(files: readonly MetricsFile[]): string {
       "shared scope, so the overlap figure is computed under rules that differ between the teams.",
       "",
     );
-  }
-
-  out.push("## Claude against the review team", "");
-  const fullVotes = votes.filter((f) => f.pool === f.review && f.mode === "abstract");
-  if (!fullVotes.length) out.push("No repeated runs on a full review scored yet.", "");
-  else {
-    out.push(
-      "Claude's list is the records it screened in; the team's list is its included studies. Mean of runs is",
-      "the mean (min-max) over the runs; majority vote uses the vote's decisions.",
-      "",
-      ...head(["Review", "Model", "Scope", "Records", "Overlap, mean of runs", "Cohen's kappa, mean of runs", "Overlap, majority vote", "Cohen's kappa, majority vote"]),
-    );
-    for (const f of fullVotes) {
-      for (const scope of ["allRecords", "sharedScope"] as const) {
-        const v = f.vote.agreementWithTeam[scope];
-        const mr = f.agreementMeanOfRuns[scope];
-        out.push(row([f.review, short(f.model), scope === "allRecords" ? "all records" : "shared scope", v.records, mmNum(mr.overlap), mmNum(mr.kappa), num(v.overlap.jaccard, 3), num(v.kappa.kappa, 3)]));
-      }
-    }
-    out.push("");
   }
 
   // Hard cases: every individual run that holds a hard-case PMID, grouped by criteria and model.
@@ -291,6 +315,32 @@ export function renderSummary(files: readonly MetricsFile[]): string {
     out.push("");
   }
 
+  out.push("## Claude against the review team (not comparable with the expert-team figure)", "");
+  if (!fullVotes.length && !singleFull.length) out.push("No full-review runs scored yet.", "");
+  else {
+    out.push(
+      "This compares Claude's first-screen (title and abstract) decisions with each team's final, full-text",
+      "included list, so it is not comparable with the agreement between the two teams above, which compares",
+      "two full-text lists. Claude's list is the records it screened in. Mean of runs: mean (min-max) over runs.",
+      "",
+      ...head(["Review", "Model", "Scope", "Records", "Overlap, mean of runs", "Cohen's kappa, mean of runs", "Overlap, majority vote or single run", "Cohen's kappa, majority vote or single run"]),
+    );
+    for (const f of fullVotes) {
+      for (const scope of ["allRecords", "sharedScope"] as const) {
+        const v = f.vote.agreementWithTeam[scope];
+        const mr = f.agreementMeanOfRuns[scope];
+        out.push(row([f.review, short(f.model), scope === "allRecords" ? "all records" : "shared scope", v.records, mmNum(mr.overlap), mmNum(mr.kappa), num(v.overlap.jaccard, 3), num(v.kappa.kappa, 3)]));
+      }
+    }
+    for (const f of singleFull) {
+      for (const scope of ["allRecords", "sharedScope"] as const) {
+        const v = f.metrics.agreementWithTeam[scope];
+        out.push(row([f.run.review, `${short(f.run.model)} (1 run)`, scope === "allRecords" ? "all records" : "shared scope", v.records, "n/a", "n/a", num(v.overlap.jaccard, 3), num(v.kappa.kappa, 3)]));
+      }
+    }
+    out.push("");
+  }
+
   out.push("## Single runs", "");
   if (!runs.length) out.push("No runs scored yet.", "");
   else {
@@ -331,6 +381,7 @@ export function renderSummary(files: readonly MetricsFile[]): string {
     "- **Majority vote:** a record is included when at least half the runs included it (ties count as include); its ranking score is the mean of the runs' scores.",
     "- **Overlap:** studies included by both lists divided by studies included by either (Jaccard index).",
     "- **Cohen's kappa (approximate):** agreement on include/exclude over a set of records, corrected for chance, where a record not in a list counts as excluded by it.",
+    "- **Thinking-on side test:** thinking off = no thinking (Haiku `disabled`, Sonnet `between_tools`); thinking on = adaptive thinking, the model decides how much to think. Output tokens and US$ per record come from each request's usage in the raw batch results (thinking tokens are billed as output), averaged over runs and records, at Batch API prices.",
     "- **Shared scope:** entered PubMed on or before 30 June 2019 and not a TNF-alpha inhibitor study (owner decision, 2026-12-12).",
     "",
   );

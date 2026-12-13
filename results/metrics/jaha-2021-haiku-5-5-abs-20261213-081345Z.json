@@ -10,7 +10,8 @@
     "criteriaSha256": "0bf105ee3baa53bae9c9a6e267cbaef29b8923c185a6baea8b9a9ada77e8c226",
     "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
     "systemPromptSha256": "58c9dd47700fbb8b718dc5e52d5f2a51338982de5396cb98282a4e7ea9b350f1",
-    "selectedSha256": "786a51387788a7e6cae680276307104877adcba162062eb2980a8135e8eb17a3"
+    "selectedSha256": "786a51387788a7e6cae680276307104877adcba162062eb2980a8135e8eb17a3",
+    "sample": null
   },
   "cost": {
     "actualUsd": 0.046167,

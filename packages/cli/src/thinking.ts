@@ -105,6 +105,7 @@ export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
   const offAll: { runs: RunRecords[]; usage: Map<string, RecordUsage>[] }[] = [];
   const onAll: typeof offAll = [];
   const goldAll = new Set<string>();
+  const reviews: string[] = [];
   let settings: ThinkingMetricsFile["onSettings"] | null = null;
   for (const review of REVIEWS) {
     const name = thinkingPoolName(model, review);
@@ -122,7 +123,8 @@ export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
     const off = arm(offIds);
     const on = arm(onIds);
     const gold = new Set(loadGoldStudies(ctx.root, review).map((s) => s.pmid));
-    for (const p of pmids) if (gold.has(p)) goldAll.add(p);
+    for (const p of pmids) if (gold.has(p)) goldAll.add(`${review}:${p}`);
+    reviews.push(review);
     perReview[review] = compareThinking(off, on, gold);
     selection[review] = { pool: name, records: pmids.size, offRuns: offIds, onRuns: onIds };
     offAll.push(off);
@@ -130,9 +132,14 @@ export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
   }
   if (!offAll.length || !settings) throw new Error(`No thinking-test pools for ${model}. Run: pnpm sarc thinking-test --model ${model} --seed <seed>`);
   // Both reviews together: run i of each review joined into one run (per-record figures do not depend on the pairing).
+  // A PMID can be selected for both reviews (the pools overlap); it is screened under each review's rules,
+  // so in the combined figures each (review, PMID) pair counts as its own record.
   const join5 = (arms: typeof offAll) => ({
-    runs: arms[0]!.runs.map((r, i) => ({ runId: `combined-${i + 1}`, records: arms.flatMap((a) => a.runs[i]!.records) })),
-    usage: arms[0]!.usage.map((_, i) => new Map(arms.flatMap((a) => [...a.usage[i]!]))),
+    runs: arms[0]!.runs.map((_, i) => ({
+      runId: `combined-${i + 1}`,
+      records: arms.flatMap((a, k) => a.runs[i]!.records.map((r) => ({ ...r, pmid: `${reviews[k]}:${r.pmid}` }))),
+    })),
+    usage: arms[0]!.usage.map((_, i) => new Map(arms.flatMap((a, k) => [...a.usage[i]!].map(([p, u]) => [`${reviews[k]}:${p}`, u] as const)))),
   });
   const file: ThinkingMetricsFile = {
     kind: "thinking",

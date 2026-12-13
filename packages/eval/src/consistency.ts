@@ -75,7 +75,7 @@ export function consistency(runs: readonly RunRecords[], gold: ReadonlySet<strin
     sameDecisionAllRuns: n ? sameDecision / n : 0,
     sameScreeningAllRuns: n ? sameScreening / n : 0,
     fleissKappa: fleissKappa(counts),
-    flips: { count: flips.length, pmids: flips.sort((a, b) => Number(a) - Number(b)) },
+    flips: { count: flips.length, pmids: flips.sort((a, b) => Number(a) - Number(b) || a.localeCompare(b)) },
     scoreSpread: { records: spreads.length, median: median(spreads), p90: quantile(spreads, 0.9) },
     perRun,
     recall: spread(perRun.map((r) => r.recall)),
@@ -110,5 +110,5 @@ export function majorityVote(runs: readonly RunRecords[]): ScoredRecord[] {
         criteria: [...new Set(agreeing.flatMap((r) => r.criteria))].sort(),
       };
     })
-    .sort((a, b) => Number(a.pmid) - Number(b.pmid));
+    .sort((a, b) => Number(a.pmid) - Number(b.pmid) || a.pmid.localeCompare(b.pmid));
 }

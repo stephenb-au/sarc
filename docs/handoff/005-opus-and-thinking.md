@@ -1,5 +1,5 @@
 # 005 — Opus on both reviews, and the thinking-on side test
-Status: in progress
+Status: done
 Phase: 5
 Written by: Claude chat, 2026-12-14
 
@@ -109,7 +109,108 @@ medium (Haiku) and high (Sonnet), the same prompt, criteria and output schema. T
 is `max_tokens`, which the tool raises from 1,024 to 8,192 whenever thinking is on, so a thinking
 answer is not cut off. All settings are recorded in each manifest.
 
-_Runs, spend and results follow when the runs finish._
+**Runs and spend** (all 22 submitted one at a time with `SARC_MONTHLY_BUDGET_USD=30`; manifests in
+`results/runs/`, raw outputs in git-ignored `results/raw/`)
+
+| Set | Runs | Requests per run | Schema failures | Retries | Actual US$ | Estimate US$ (expected / ceiling) | Output tokens per request |
+|---|---|---|---|---|---|---|---|
+| Opus, ERJ (`erj-2022-opus-5-5-abs-20261213-212852Z`) | 1 | 1,179 | 0 | 0 | 3.005 | 3.141 / 6.734 | 98 |
+| Opus, JAHA (`jaha-2021-opus-5-5-abs-20261213-212902Z`) | 1 | 667 | 0 | 0 | 1.642 | 1.612 / 3.492 | 94 |
+| Haiku thinking on, ERJ subset | 5 | 28 | 0 | 0 | 0.016 | 0.035 / 0.045 (5 runs) | 268 |
+| Haiku thinking on, JAHA subset | 5 | 12 | 0 | 0 | 0.008 | 0.015 / 0.019 | 381 |
+| Sonnet thinking on, ERJ subset | 5 | 27 | 0 | 0 | 0.208 | 0.679 / 0.869 | 124 |
+| Sonnet thinking on, JAHA subset | 5 | 13 | 0 | 0 | 0.098 | 0.328 / 0.405 | 127 |
+| **Total** | **22** | | **0** | **0** | **4.98** | **5.81 / 11.56** | |
+
+Month to date (sum of all manifests): **US$19.11** (US$14.13 before this brief). Each run's own cost
+is in its manifest (`cost.actualUsd`); per-run thinking-on costs were US$0.0016 to US$0.0438.
+Thinking-on estimates assumed 800 output tokens per request; measured was 125 to 381, hence the gap.
+
+**Opus, single runs** (`results/metrics/SUMMARY.md`, "Single full-review runs")
+
+| Review | Recall (95% CI) | Precision, lower bound | Work saved at decisions | WSS@95 worst / best | US$ per 1,000 records |
+|---|---|---|---|---|---|
+| ERJ | 21/21, 100% (84.5%-100%) | 21/371, 5.7% | 73.9% | 75.2% / 75.6% | 2.115 |
+| JAHA | 31/31, 100% (89.0%-100%) | 31/211, 14.7% | 73.2% | 73.0% / 73.1% | 2.086 |
+
+Error-analysis exports: 0 FN and 40 of 350 FP (ERJ), 0 FN and 40 of 180 FP (JAHA), `category` empty.
+
+**Thinking-on side test** (`results/metrics/thinking-test-{haiku,sonnet}-5-5.json`; `sarc score
+--thinking-test <model>`). Both reviews together, 40 records per model, 5 runs per arm:
+
+| Model | Thinking | Same decision in every run | Records that flip | Fleiss' kappa | Majority vote screened in | Output tokens per record | US$ per record |
+|---|---|---|---|---|---|---|---|
+| Haiku | off | 0.0% | 40 | -0.051 | 10 | 127 | 0.00008 |
+| Haiku | on | 72.5% | 11 | 0.672 | 12 | 302 | 0.00012 |
+| Sonnet | off | 7.5% | 37 | 0.033 | 13 | 129 | 0.00163 |
+| Sonnet | on | 72.5% | 11 | 0.619 | 8 | 125 | 0.00153 |
+
+- Majority vote changed side between the arms on 10 Haiku records (6 out-to-in, 4 in-to-out) and 13
+  Sonnet records (4 out-to-in, 9 in-to-out).
+- Gold records among the selected ones: none, for either model, so the test says nothing directly
+  about recall.
+- Per-review figures are in `SUMMARY.md`. Three Haiku PMIDs and one Sonnet PMID were selected for
+  both reviews; each is screened under each review's rules, so the combined figures count it once
+  per review.
+
+**SUMMARY.md** regenerated: Opus rows ("Single full-review runs"), the thinking-test section with
+definitions, and "Claude against the review team" moved into its own section after the hard-case
+and title-only sections, with the definition the brief asked for. It now includes the Opus single
+runs as well (no mean of runs for those). Every earlier metrics file was rescored; the only change
+in them is a new `run.sample` field (needed to tell full-pool single runs from samples).
+
+**Checks**
+- [x] Estimates committed before any submission (1abb7f8); actual spend per run and month to date above.
+- [x] 2 Opus runs and 4 x 5 thinking-on runs, all with manifests; nothing from `results/raw/`,
+  `data/` or `.env` tracked.
+- [x] Thinking-test PMIDs committed with the seed in each pool file's header (fea15d5).
+- [x] `SUMMARY.md` regenerated as above; numbers and definitions only.
+- [x] `git diff 9c90512 -- packages/core/prompts criteria gold/*.csv` empty; the three pinned review
+  pools unchanged.
+- Typecheck and 103 tests pass. Longest string in committed metrics JSON: 92 characters (a path);
+  longest field in committed CSVs: 170 (the CSV's own `# category` header line).
+
+**Anything unexpected**
+1. **Sonnet did no thinking with thinking on.** Not one of its 200 thinking-on responses contains a
+   thinking block. With `thinking: {type: "adaptive"}` at effort high, Sonnet chose not to think on
+   these records. Its output tokens (125) match thinking off (129). Haiku thought on 72% (ERJ) and
+   88% (JAHA) of requests. So for Sonnet the two arms differ in the request setting only, not in
+   whether the model reasoned first.
+2. **The test cannot separate thinking from the way the records were chosen.** The records were
+   picked because the five thinking-off runs disagreed on them, so those runs are inconsistent by
+   construction. Five new runs of any kind on the same records would be expected to agree more
+   (regression to the mean). Sonnet's rise from 7.5% to 72.5% with no thinking done is consistent
+   with that. Fresh thinking-off runs on the same records would be the control; by the thinking-off
+   costs above, 5 runs per model would cost about US$0.35. No such runs were made (brief: no
+   follow-up runs).
+3. Opus cost less than its full-cache estimate on ERJ (cache reads on nearly every request; JAHA was 2% over)
+   and output stayed near the pilot's 97 tokens.
+4. Outside this brief: the working tree has uncommitted changes to `AGENTS.md` (contamination check)
+   and a `docs/decisions.md` entry dated 2026-12-14 (two post-cutoff reviews) that this session did
+   not make. They are left uncommitted and untouched; this brief's commits do not include them.
+
+**Decisions needed (owner)**
+1. Unexpected results: whether to add a control for the thinking test (fresh thinking-off runs on the
+   same 80 records, about US$0.35) in a later brief, report the test as it stands with the
+   selection caveat, or leave it out of the write-up.
+2. Claude-vs-team agreement: keep it in its own section with the caveat, or drop it.
+3. Error categorisation: the export files (all in `results/error-analysis/`; `category` column empty):
+
+   | File | FN | FP exported |
+   |---|---|---|
+   | `erj-2022-haiku-5-5-abs-vote5-2d7f8fef.csv` | 0 | 40 of 401 |
+   | `erj-2022-sonnet-5-5-abs-vote5-abeb2a63.csv` | 0 | 40 of 351 |
+   | `jaha-2021-haiku-5-5-abs-vote5-e4dd1e68.csv` | 0 | 40 of 225 |
+   | `jaha-2021-sonnet-5-5-abs-vote5-54a3f13a.csv` | 0 | 40 of 199 |
+   | `erj-2022-opus-5-5-abs-20261213-212852Z.csv` | 0 | 40 of 350 |
+   | `jaha-2021-opus-5-5-abs-20261213-212902Z.csv` | 0 | 40 of 180 |
+   | `jaha-2021-on-jaha-2021-hard-cases-haiku-5-5-abs-vote5-635863e1.csv` | 1 (32184028) | 0 |
+   | `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-vote5-32aafb58.csv` | 1 (32184028) | 0 |
+   | `erj-2022-sonnet-5-5-title-20261213-090558Z.csv` (title-only) | 1 (25062558) | 7 of 7 |
+
+   Total: 3 FN rows (2 distinct studies) and 247 FP rows. The other three title-only files (30, 27
+   and 12 FP, 0 FN) and the single-run files exist too. The local copies with titles and reasons are
+   in git-ignored `results/raw/error-analysis/`.
 
 ## Review (Claude chat fills in)
 

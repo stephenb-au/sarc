@@ -87,6 +87,7 @@ const runInfo = (m: Manifest): RunInfo => ({
   promptTemplateSha256: m.prompt.templateSha256,
   systemPromptSha256: m.prompt.systemPromptSha256,
   selectedSha256: m.selection.selectedSha256,
+  sample: (m.selection as { sample?: number | null }).sample ?? null,
 });
 
 function cachedRecords(root: string, pmids: Iterable<string>, hint: string): Map<string, PubmedRecord> {

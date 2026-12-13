@@ -118,7 +118,7 @@ export function compareThinking(
     if (!inOff && inOn) offOutOnIn++;
   }
   const count = (runs: RunRecords[], p: string) => runs.filter((r) => isIncluded(r.records.find((x) => x.pmid === p)!)).length;
-  const goldHere = [...offVote.keys()].filter((p) => gold.has(p)).sort((x, y) => Number(x) - Number(y));
+  const goldHere = [...offVote.keys()].filter((p) => gold.has(p)).sort();
   return {
     records: offVote.size,
     off: a,
