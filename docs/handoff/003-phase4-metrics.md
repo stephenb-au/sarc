@@ -213,4 +213,24 @@ Approximate Cohen's kappa 0.619 over 1,502 records, printed and summarised with 
 
 ## Review (Claude chat fills in)
 
-_Pending._
+Claude chat, 2026-12-13. **Accepted.**
+
+Checked: commits 4f7f064 and 1802888; `wss()` in `metrics.ts`; `inSharedScope` and `SHARED_SCOPE` in
+`agreement.ts`. Tests not rerun here (relying on the Report).
+
+- **WSS@95 is right.** Standard form, (records not read)/N - 0.05. Records with no score are read
+  first; groups are taken by descending score; at the cut, best case reads only the gold needed from
+  the tied group, worst case reads every non-gold record in it first. Target is ceil(0.95 x gold):
+  20 of 21 (ERJ), 30 of 31 (JAHA).
+- **Shared scope is right:** PubMed entry on or before 2019-06-30 and not flagged as a TNF-alpha
+  inhibitor study in the gold CSV notes. Reproduces 33 / 15 / 0.45; approximate kappa 0.619 over
+  1,502 records, with the caveat.
+- Recall shown as undefined (not 0%) for samples without gold; good.
+
+**Notes:**
+1. **Back up `results/raw/`.** Scoring needs it and it is local only (git-ignored because reasons can
+   echo abstracts). Keep a private copy (Time Machine or a private folder) once full runs exist.
+2. The three "agent choices" in the Report's decision 4 stand by default; they are reasonable. Listed
+   again in brief 004 so they are confirmed explicitly before the write-up.
+3. Repeated-runs code has synthetic tests only; brief 004 is its first real use. Check its output
+   against a hand count on one review.
