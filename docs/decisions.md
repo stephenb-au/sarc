@@ -189,3 +189,18 @@ Template:
 - **Decisions needed (owner):** approve the prompt; how to change it without overfitting; score
   scale; full-run plan and spend; thinking/effort settings. See brief 002 Report.
 - **Decided by:** implementation by agent; owner decisions pending
+
+## 2026-12-13 — Screening prompt, settings, run plan and score scale
+- **Decision:** (1) `packages/core/prompts/screen-v1.md` approved and frozen for every run on the ERJ
+  and JAHA reviews; changes get a new version, are developed on a separate review, and are rerun on
+  both test reviews, never tuned from ERJ/JAHA results. (2) Thinking off for Haiku and Sonnet in the
+  main runs; a 40-record thinking-on comparison per model as a side test. (3) Full runs: Haiku x5 and
+  Sonnet x5 on both reviews (~US$13 expected, US$28 ceiling), title-only side test on both models,
+  then a 40-record Opus pilot before choosing Opus on all records or a sample. (4) `inclusion_score`
+  stays 0-100.
+  - *Why:* a frozen prompt keeps the evaluation honest; thinking off is cheapest for a short
+    classification and is what the pilot measured; the plan fits US$50/month at the ceilings; a fine
+    score scale is needed for WSS@95.
+  - *Alternatives:* edit the prompt first; thinking on for all models; three repeats plus Opus on all
+    records; a coarser 1-5 score.
+- **Decided by:** owner (options and recommendations proposed by agent)

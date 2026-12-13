@@ -227,6 +227,16 @@ A 40-record Opus pilot (about US$0.40) would replace the guess with a measuremen
    and a short classification). An adaptive-thinking ablation on a sample could follow if budget allows.]
 
 
+**Owner answers (2026-12-13, after the report):**
+1. Prompt: **approved and frozen** as `screen-v1` for every run on these two reviews. Any change gets
+   a new version, is developed on a separate review, and is rerun on both test reviews; never tuned
+   from results on ERJ or JAHA.
+2. Thinking: **off** for Haiku and Sonnet in the main runs; a 40-record thinking-on comparison per
+   model is planned as a side test.
+3. Full-run plan: **Haiku x5 and Sonnet x5** on both reviews, title-only side test on both models,
+   then a **40-record Opus pilot** before deciding on Opus for all records or a sample.
+4. Score scale: **keep 0-100**; revisit only if full runs show heavy ties.
+
 ## Review (Claude chat fills in)
 
 _Pending._
