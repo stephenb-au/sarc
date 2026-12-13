@@ -253,6 +253,17 @@ ALL MATCH
 4. **Error categorisation and write-up:** fill the `category` column in the vote exports under
    `results/error-analysis/`; the conclusions are yours to write.
 
+**Owner answers (2026-12-14, after the report):**
+1. Opus: **once on both full reviews** (about US$4.75 expected, US$10.23 ceiling).
+2. Thinking-on side test: **records where the five thinking-off runs disagreed**, sampled to 40 per
+   model with a fixed seed and topped up at random.
+3. The three brief 003 agent choices are **confirmed**: "excluding pass-through" removes those
+   records; the human kappa set includes the hard cases and all gold; a tied vote counts as include.
+4. Error categorisation: **deferred** until after the Opus and thinking-on runs, then done in one pass
+   by the owner.
+
+The Opus run and the thinking-on test are not run here; they wait for the next brief.
+
 ## Review (Claude chat fills in)
 
 _Pending._

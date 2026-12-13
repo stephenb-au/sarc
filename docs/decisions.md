@@ -265,3 +265,20 @@ Template:
   categorisation. See brief 004 Report.
 - **Decided by:** runs as approved by the owner (2026-12-13 plan); implementation by agent; owner
   decisions pending
+
+## 2026-12-14 — Opus, thinking-on test, brief 003 choices, error categorisation timing
+- **Decision:**
+  1. Opus 5.5 runs once on both full reviews (about US$4.75 expected, US$10.23 ceiling).
+  2. The thinking-on side test uses, per model, the records where the five thinking-off runs
+     disagreed, sampled to 40 with a fixed seed and topped up at random.
+  3. The brief 003 agent choices are confirmed: "excluding pass-through" removes those records; the
+     approximate human kappa uses both pools plus the hard cases and all gold PMIDs (1,502 records);
+     a tied majority vote counts as include.
+  4. Error categorisation is deferred until the Opus and thinking-on runs are done, then the owner
+     does it in one pass.
+  - *Why:* one Opus run adds the comparator model to the main tables within the monthly cap; the
+    records where runs disagree are where thinking could change a decision (recall is already 21/21
+    and 31/31 with thinking off); one categorisation pass covers every model.
+  - *Alternatives:* Opus x5, on a sample, or not at all; all gold plus a random fill, or no thinking
+    test; changing the brief 003 choices; categorising now, or an agent draft for review.
+- **Decided by:** owner (options and recommendations proposed by agent)
