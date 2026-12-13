@@ -1,0 +1,17 @@
+# Thinking-on side test (brief 005): claude-haiku-5-5, jaha-2021 rules.
+# 12 of 64 records whose in/out decision differed across the five thinking-off runs
+# (jaha-2021-haiku-5-5-abs-20261213-081305Z, jaha-2021-haiku-5-5-abs-20261213-081315Z, jaha-2021-haiku-5-5-abs-20261213-081325Z, jaha-2021-haiku-5-5-abs-20261213-081335Z, jaha-2021-haiku-5-5-abs-20261213-081345Z),
+# plus 0 random top-up from the other screened records. 40 per model, split by candidate counts.
+# Seed 20261214; selection by `pnpm sarc thinking-test --model claude-haiku-5-5 --seed 20261214`.
+2850392
+6721321
+8046842
+8046845
+11059615
+12619006
+17875065
+25194292
+26666961
+28652030
+30327697
+31631075

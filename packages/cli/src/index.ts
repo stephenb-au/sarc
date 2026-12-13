@@ -13,6 +13,7 @@ import { fetchPmidSet, fetchReview, refreshPool } from "./fetch.ts";
 import { DEFAULT_PROMPT, resume, screen } from "./screen.ts";
 import { findRepoRoot, listReviewsWithSearch } from "./review.ts";
 import { scoreHumans, scoreRun, scoreRuns } from "./score.ts";
+import { scoreThinking, selectThinkingTest } from "./thinking.ts";
 
 const USAGE = `Usage:
   sarc fetch --review <id>|all [--refresh] [--update-pool]
@@ -21,7 +22,8 @@ const USAGE = `Usage:
   sarc screen --review <id> --model <model> [--sample N --seed S] [--exclude-gold] [--pmids-file f]
               [--title-only] [--estimate] [--prompt file] [--effort e] [--thinking off|adaptive] [--pool name]
   sarc screen --resume <run-id>
-  sarc score --run <run-id> | --runs <id,id,...> | --humans`;
+  sarc score --run <run-id> | --runs <id,id,...> | --humans | --thinking-test <model>
+  sarc thinking-test --model <model> --seed <seed>   (pin the thinking-on test records)`;
 
 const log = (msg: string) => console.error(msg);
 
@@ -74,11 +76,12 @@ async function main(argv: string[]): Promise<number> {
       run: { type: "string" },
       runs: { type: "string" },
       humans: { type: "boolean", default: false },
+      "thinking-test": { type: "string" },
       help: { type: "boolean", short: "h", default: false },
     },
   });
   const [command] = positionals;
-  if (values.help || !["fetch", "screen", "score"].includes(command ?? "")) {
+  if (values.help || !["fetch", "screen", "score", "thinking-test"].includes(command ?? "")) {
     console.error(USAGE);
     return values.help ? 0 : 2;
   }
@@ -90,11 +93,18 @@ async function main(argv: string[]): Promise<number> {
 
   if (command === "score") {
     const ctx = { root, log };
-    const chosen = [values.run, values.runs, values.humans || undefined].filter((v) => v !== undefined);
-    if (chosen.length !== 1) throw new Error("score needs exactly one of --run <run-id>, --runs <id,id,...> or --humans.");
+    const chosen = [values.run, values.runs, values.humans || undefined, values["thinking-test"]].filter((v) => v !== undefined);
+    if (chosen.length !== 1) throw new Error("score needs exactly one of --run <run-id>, --runs <id,id,...>, --humans or --thinking-test <model>.");
     if (values.run) scoreRun(ctx, values.run);
+    else if (values["thinking-test"]) scoreThinking(ctx, values["thinking-test"]);
     else if (values.runs) scoreRuns(ctx, values.runs.split(",").map((s) => s.trim()).filter(Boolean));
     else scoreHumans(ctx);
+    return 0;
+  }
+
+  if (command === "thinking-test") {
+    if (!values.model || !values.seed || !/^\d+$/.test(values.seed)) throw new Error("thinking-test needs --model and --seed <whole number>.");
+    selectThinkingTest({ root, log }, values.model, Number(values.seed));
     return 0;
   }
 

@@ -1,0 +1,33 @@
+# Thinking-on side test (brief 005): claude-haiku-5-5, erj-2022 rules.
+# 28 of 144 records whose in/out decision differed across the five thinking-off runs
+# (erj-2022-haiku-5-5-abs-20261213-081214Z, erj-2022-haiku-5-5-abs-20261213-081224Z, erj-2022-haiku-5-5-abs-20261213-081234Z, erj-2022-haiku-5-5-abs-20261213-081245Z, erj-2022-haiku-5-5-abs-20261213-081255Z),
+# plus 0 random top-up from the other screened records. 40 per model, split by candidate counts.
+# Seed 20261214; selection by `pnpm sarc thinking-test --model claude-haiku-5-5 --seed 20261214`.
+2298084
+3044050
+6721321
+7670335
+10426842
+10958238
+12868351
+15881279
+16696528
+16813054
+18020492
+18652410
+19548047
+20665393
+22926904
+26311504
+26359191
+26554778
+26666961
+26874704
+27516457
+27613395
+27862596
+28330653
+29335272
+29358190
+30327697
+31124970

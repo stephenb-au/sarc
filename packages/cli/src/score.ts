@@ -41,7 +41,7 @@ interface Ctx {
 }
 
 /** The fields of a run manifest (results/runs/<id>.json) that scoring uses. */
-interface Manifest {
+export interface Manifest {
   runId: string;
   review: string;
   mode: string;
@@ -54,13 +54,13 @@ interface Manifest {
   cost: { actualUsd: number };
 }
 
-function loadManifest(root: string, runId: string): Manifest {
+export function loadManifest(root: string, runId: string): Manifest {
   const file = join(root, "results", "runs", `${runId}.json`);
   if (!existsSync(file)) throw new Error(`No run manifest ${file}`);
   return JSON.parse(readFileSync(file, "utf8")) as Manifest;
 }
 
-function loadDecisions(root: string, runId: string): DecisionRecord[] {
+export function loadDecisions(root: string, runId: string): DecisionRecord[] {
   const file = join(root, "results", "raw", runId, "decisions.jsonl");
   if (!existsSync(file)) throw new Error(`No raw decisions ${file} (results/raw is local to the machine that ran the batch).`);
   return readFileSync(file, "utf8")
@@ -69,7 +69,7 @@ function loadDecisions(root: string, runId: string): DecisionRecord[] {
     .map((l) => JSON.parse(l) as DecisionRecord);
 }
 
-const toScored = (d: DecisionRecord): ScoredRecord => ({ pmid: d.pmid, source: d.source, decision: d.decision, score: d.inclusion_score, criteria: d.criteria });
+export const toScored = (d: DecisionRecord): ScoredRecord => ({ pmid: d.pmid, source: d.source, decision: d.decision, score: d.inclusion_score, criteria: d.criteria });
 
 /** Pinned pool a run selected from: "gold/pools/<name>.pmids.txt" -> "<name>". */
 const poolOf = (m: Manifest) => /gold\/pools\/(.+)\.pmids\.txt$/.exec(m.selection.poolFile)?.[1] ?? m.review;
@@ -305,7 +305,7 @@ export function scoreHumans(ctx: Ctx): HumanMetricsFile {
   return file;
 }
 
-function save(root: string, file: MetricsFile) {
+export function save(root: string, file: MetricsFile) {
   const dir = join(root, "results", "metrics");
   mkdirSync(dir, { recursive: true });
   writeJson(join(dir, `${file.id}.json`), file);

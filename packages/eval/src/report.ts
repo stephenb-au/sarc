@@ -4,6 +4,7 @@ import type { Consistency } from "./consistency.ts";
 import { errorRows, type RecordMeta } from "./error-analysis.ts";
 import { evaluate, evaluateExcludingPassThrough, type Evaluation, type ScoredRecord } from "./metrics.ts";
 import type { Spread } from "./stats.ts";
+import type { ThinkingComparison } from "./thinking.ts";
 
 export interface RunInfo {
   runId: string;
@@ -73,7 +74,18 @@ export interface VoteMetricsFile {
 
 export type HumanMetricsFile = { kind: "humans"; id: "humans"; expected: { either: number; both: number } } & ReturnType<typeof humanAgreement>;
 
-export type MetricsFile = RunMetricsFile | VoteMetricsFile | HumanMetricsFile;
+export interface ThinkingMetricsFile {
+  kind: "thinking";
+  id: string;
+  model: string;
+  /** Settings of the thinking-on runs (the thinking-off runs are the brief 004 main runs). */
+  onSettings: { thinking: string; effort: string; maxTokens: number };
+  selection: Record<string, { pool: string; records: number; offRuns: string[]; onRuns: string[] }>;
+  perReview: Record<string, ThinkingComparison>;
+  combined: ThinkingComparison;
+}
+
+export type MetricsFile = RunMetricsFile | VoteMetricsFile | HumanMetricsFile | ThinkingMetricsFile;
 
 const perRecord = (r: ScoredRecord): PerRecord => ({ pmid: r.pmid, decision: r.decision, source: r.source, score: r.score });
 

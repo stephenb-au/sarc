@@ -6,3 +6,4 @@ export * from "./consistency.ts";
 export * from "./agreement.ts";
 export * from "./error-analysis.ts";
 export * from "./report.ts";
+export * from "./thinking.ts";

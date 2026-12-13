@@ -1,0 +1,32 @@
+# Thinking-on side test (brief 005): claude-sonnet-5-5, erj-2022 rules.
+# 25 of 25 records whose in/out decision differed across the five thinking-off runs
+# (erj-2022-sonnet-5-5-abs-20261213-081731Z, erj-2022-sonnet-5-5-abs-20261213-081742Z, erj-2022-sonnet-5-5-abs-20261213-081752Z, erj-2022-sonnet-5-5-abs-20261213-081802Z, erj-2022-sonnet-5-5-abs-20261213-081812Z),
+# plus 2 random top-up from the other screened records. 40 per model, split by candidate counts.
+# Seed 20261214; selection by `pnpm sarc thinking-test --model claude-sonnet-5-5 --seed 20261214`.
+2629269
+3843592
+4013969
+7143469
+8950063
+9138764
+11059615
+12657436
+12843216
+12852793
+15486407
+18522793
+19070261
+20138470
+22926904
+24585727
+25194292
+25696121
+26043154
+26477356
+28330653
+28904267
+28940781
+29245251
+30049365
+30471710
+30885423
