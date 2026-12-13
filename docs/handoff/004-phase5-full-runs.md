@@ -1,5 +1,5 @@
 # 004 — Phase 5: the full runs and their scores
-Status: ready
+Status: in progress
 Phase: 5
 Written by: Claude chat, 2026-12-13
 
@@ -81,7 +81,32 @@ failures after retry.
 
 ## Report (Claude Code fills in)
 
-_Estimates, runs and spend, results tables, hand-count check, anything unexpected, decisions needed._
+Claude Code, 2026-12-13.
+
+**Estimates (from `--estimate`, recorded and committed before any run was submitted)**
+
+Batch API, prices checked 2026-12-12. "Expected" assumes every request after the first reads the
+cached system prompt (what the pilots measured); "ceiling" assumes no cache hits. Output tokens per
+request are measured from the pilots (Haiku 123, Sonnet 113) except title-only (default 150) and Opus
+(default 800, unmeasured).
+
+| # | Run | Requests per run | Runs | Expected US$ | Ceiling US$ |
+|---|---|---|---|---|---|
+| 1 | ERJ, Haiku | 1,179 sent + 242 pass-through | 5 | 0.455 | 0.881 |
+| 2 | JAHA, Haiku | 667 + 120 | 5 | 0.236 | 0.459 |
+| 3 | ERJ, Sonnet | 1,179 + 242 | 5 | 8.328 | 17.307 |
+| 4 | JAHA, Sonnet | 667 + 120 | 5 | 4.300 | 8.996 |
+| 5 | JAHA rules on hard cases, Haiku and Sonnet | 3 | 5 + 5 | 0.042 | 0.049 |
+| 6 | Title-only: ERJ (242) and JAHA (120), Haiku and Sonnet | 242 / 120 | 4 | 0.416 | 0.974 |
+| 7 | Opus pilot, ERJ, 40 random non-gold records, seed 20261213 | 29 + 11 | 1 | 0.284 | 0.366 |
+| | **Total** | | **55** | **14.06** | **29.03** |
+
+Spent this month before these runs (from manifests): US$0.0563 (the two brief 002 pilots). Ceiling
+total after all runs: US$29.09, under the brief's US$30 stop line and the US$50 cap. Runs are
+submitted with `SARC_MONTHLY_BUDGET_USD=30`, and the guard now counts runs still in flight, so the
+stop line is enforced by the tool as well.
+
+_Runs, spend and results follow when the runs finish._
 
 ## Review (Claude chat fills in)
 
