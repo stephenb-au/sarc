@@ -171,14 +171,27 @@ export function renderSummary(files: readonly MetricsFile[]): string {
   if (!votes.length) out.push("No repeated runs scored yet.", "");
   else {
     out.push(
-      row(["Id", "Runs", "Records", "Same decision in every run", "Same side (in/out) in every run", "Fleiss' kappa", "Records that flip", "Score spread median / 90th pct", "Recall mean (min-max)", "WSS@95 worst, mean (min-max)"]),
-      row(Array(10).fill("---")),
+      "Headline figures for repeated runs are the mean over runs, with min-max (owner decision 2026-12-13).",
+      "The majority-vote rows in the tables above are secondary.",
+      "",
+      row(["Id", "Runs", "Records", "Recall mean (min-max)", "Precision, lower bound, mean (min-max)", "Work saved at decisions mean (min-max)", "WSS@95 worst, mean (min-max)"]),
+      row(Array(7).fill("---")),
+    );
+    const mm = (x: { mean: number | null; min: number | null; max: number | null }) => `${pct(x.mean)} (${pct(x.min)}-${pct(x.max)})`;
+    for (const f of votes) {
+      const c = f.consistency;
+      out.push(row([`\`${f.id}\``, c.runs, c.records, mm(c.recall), mm(c.precisionLowerBound), mm(c.workSavedAtDecisions), mm(c.wss95Worst)]));
+    }
+    out.push(
+      "",
+      "Consistency between runs:",
+      "",
+      row(["Id", "Same decision in every run", "Same side (in/out) in every run", "Fleiss' kappa", "Records that flip", "Score spread median / 90th pct"]),
+      row(Array(6).fill("---")),
     );
     for (const f of votes) {
       const c = f.consistency;
-      out.push(
-        row([`\`${f.id}\``, c.runs, c.records, pct(c.sameDecisionAllRuns), pct(c.sameScreeningAllRuns), num(c.fleissKappa.kappa, 3), c.flips.count, `${num(c.scoreSpread.median, 1)} / ${num(c.scoreSpread.p90, 1)}`, `${pct(c.recall.mean)} (${pct(c.recall.min)}-${pct(c.recall.max)})`, `${pct(c.wss95Worst.mean)} (${pct(c.wss95Worst.min)}-${pct(c.wss95Worst.max)})`]),
-      );
+      out.push(row([`\`${f.id}\``, pct(c.sameDecisionAllRuns), pct(c.sameScreeningAllRuns), num(c.fleissKappa.kappa, 3), c.flips.count, `${num(c.scoreSpread.median, 1)} / ${num(c.scoreSpread.p90, 1)}`]));
     }
     out.push("");
   }
@@ -247,7 +260,7 @@ export function renderSummary(files: readonly MetricsFile[]): string {
     "- **Recall:** TP / (TP + FN), the share of the review's included studies that Claude kept. Undefined when there are no gold records. 95% CI: Wilson score interval.",
     "- **Precision, lower bound:** TP / (TP + FP). The gold lists hold full-text decisions, so records rightly kept at the abstract stage count as FP; true abstract-stage precision is at least this. 95% CI: Wilson.",
     "- **Work saved at decisions:** (TN + FN) / N, the share of records a person would not read if they read only what Claude kept.",
-    "- **WSS@95 (work saved over sampling at 95% recall):** records ranked with unscored records (pass-through, no valid answer) first and always read, then by Claude's inclusion score from high to low. The cut is the shortest top part of the ranking that holds at least 95% of gold records (rounded up). WSS@95 = (TN + FN) / N - 0.05 at that cut. Records sharing the score at the cut are ordered gold-last (worst) and gold-first (best).",
+    "- **WSS@95 (work saved over sampling at 95% recall):** records ranked with unscored records (pass-through, no valid answer) first and always read, then by Claude's inclusion score from high to low. The cut is the shortest top part of the ranking that holds at least 95% of gold records (rounded up). WSS@95 = (TN + FN) / N - 0.05 at that cut. Records sharing the score at the cut are ordered gold-last (worst) and gold-first (best). Headline tables use the worst case (owner decision 2026-12-13).",
     "- **US$ per 1,000 records:** actual cost from the run manifest (Batch API prices) divided by records selected, times 1,000. For repeated runs, the mean over runs.",
     "- **Same decision / same side in every run:** share of records with the identical include/unsure/exclude answer, or the same in/out outcome, in all runs.",
     "- **Fleiss' kappa:** agreement among the runs on in/out, corrected for chance (runs as raters).",

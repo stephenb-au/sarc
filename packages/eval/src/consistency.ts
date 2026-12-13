@@ -20,8 +20,11 @@ export interface Consistency {
   flips: { count: number; pmids: string[] };
   /** Per-record (max - min) inclusion_score, over records scored in every run. */
   scoreSpread: { records: number; median: number | null; p90: number | null };
-  perRun: { runId: string; recall: number | null; wss95Worst: number | null; wss95Best: number | null }[];
+  perRun: { runId: string; recall: number | null; precisionLowerBound: number | null; workSavedAtDecisions: number | null; wss95Worst: number | null; wss95Best: number | null }[];
+  /** Headline for repeated runs (owner decision 2026-12-13): mean over runs, with min and max. */
   recall: Spread;
+  precisionLowerBound: Spread;
+  workSavedAtDecisions: Spread;
   wss95Worst: Spread;
   wss95Best: Spread;
 }
@@ -58,7 +61,12 @@ export function consistency(runs: readonly RunRecords[], gold: ReadonlySet<strin
   }
   const perRun = runs.map((r) => {
     const e = evaluate(r.records, gold);
-    return { runId: r.runId, recall: e.recall.value, wss95Worst: e.wss95?.worst.wss ?? null, wss95Best: e.wss95?.best.wss ?? null };
+    return {
+      runId: r.runId,
+      recall: e.recall.value,
+      precisionLowerBound: e.precisionLowerBound.value,
+      workSavedAtDecisions: e.workSavedAtDecisions.value,
+      wss95Worst: e.wss95?.worst.wss ?? null, wss95Best: e.wss95?.best.wss ?? null };
   });
   const n = pmids.length;
   return {
@@ -71,6 +79,8 @@ export function consistency(runs: readonly RunRecords[], gold: ReadonlySet<strin
     scoreSpread: { records: spreads.length, median: median(spreads), p90: quantile(spreads, 0.9) },
     perRun,
     recall: spread(perRun.map((r) => r.recall)),
+    precisionLowerBound: spread(perRun.map((r) => r.precisionLowerBound)),
+    workSavedAtDecisions: spread(perRun.map((r) => r.workSavedAtDecisions)),
     wss95Worst: spread(perRun.map((r) => r.wss95Worst)),
     wss95Best: spread(perRun.map((r) => r.wss95Best)),
   };

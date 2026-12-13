@@ -33,8 +33,12 @@ describe("consistency", () => {
   it("score spread over records scored in every run: [20, 0, 40]", () => {
     expect(c.scoreSpread).toEqual({ records: 3, median: 20, p90: expect.closeTo(36, 10) });
   });
-  it("recall across runs", () => {
+  it("recall and work saved across runs (the repeated-run headline: mean, min, max)", () => {
     expect(c.recall).toEqual({ mean: 1, min: 1, max: 1 });
+    // Records left unread: run a 1 of 4, run b 2 of 4, run c 1 of 4.
+    expect(c.workSavedAtDecisions).toEqual({ mean: expect.closeTo(1 / 3, 10), min: 0.25, max: 0.5 });
+    // Precision: 1/3, 1/2, 1/3.
+    expect(c.precisionLowerBound.max).toBe(0.5);
   });
   it("refuses runs on different records", () => {
     expect(() => consistency([runs[0]!, { runId: "x", records: runs[1]!.records.slice(1) }], new Set())).toThrow(/different record set/);

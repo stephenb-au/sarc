@@ -226,3 +226,16 @@ Template:
 - **Decisions needed (owner):** WSS@95 conventions; headline for repeated runs (mean, vote or both);
   error categories. See brief 003 Report.
 - **Decided by:** implementation by agent; owner decisions pending
+
+## 2026-12-13 — WSS@95 conventions, repeated-run headline, error categories
+- **Decision:** (1) WSS@95 conventions confirmed: no-abstract and failed records are read first; the
+  target is ceil(0.95 x gold); ties are reported worst and best case, and headline tables use the
+  worst case. (2) For repeated runs, the headline is the mean over runs with min-max; the majority
+  vote is reported as a secondary figure. (3) Error categories kept: abstract lacks detail; criteria
+  ambiguous; study design mislabelled; mixed population; not in English; model error; reviewer
+  judgement; other.
+  - *Why:* the worst case does not depend on how tied scores happen to be ordered; the mean shows
+    what a single run gives, which is how the tool would usually be used.
+  - *Alternatives:* best and worst both as headline, or random tie order; majority vote or both as
+    the repeated-run headline; an edited category list.
+- **Decided by:** owner (options and recommendations proposed by agent)

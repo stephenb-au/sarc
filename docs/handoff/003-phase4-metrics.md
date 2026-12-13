@@ -202,6 +202,15 @@ Approximate Cohen's kappa 0.619 over 1,502 records, printed and summarised with 
    - A tied majority vote counts as include.
 
 
+**Owner answers (2026-12-13, after the report):**
+1. WSS@95 conventions **confirmed**. Headline tables use the **worst case**; the best case is shown
+   alongside.
+2. Headline for repeated runs: the **mean of the runs** with min-max. The majority vote is still
+   computed and shown, as a secondary figure. To support this, the repeated-runs output now also gives
+   mean precision (lower bound) and mean work saved at decisions; before, it had only recall and WSS@95.
+3. Error categories **kept as listed**.
+4. The agent choices in item 4 were not raised separately and stand as implemented unless changed.
+
 ## Review (Claude chat fills in)
 
 _Pending._
