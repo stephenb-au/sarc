@@ -1,0 +1,72 @@
+# Criteria for: Clinical presentation, investigation findings, and outcomes of hypophysitis in sarcoidosis: a systematic review
+# Status: DRAFT, extracted by agent from the paper and its supplement on 2026-12-14. Owner to check.
+# Purpose: contamination check (published after the models' June 2026 knowledge cutoff).
+# Criteria are paraphrased in plain language; see the paper's Methods for the exact wording.
+
+id: hypophysitis-2026
+purpose: contamination_check
+review:
+  title: "Clinical presentation, investigation findings, and outcomes of hypophysitis in sarcoidosis: a systematic review"
+  journal: "Pituitary 2026"
+  pmid: 42622961
+  pmcid: PMC13493403
+  doi: 10.1007/s11102-026-01753-y
+  first_online: 2026-08-20
+  licence: CC BY 4.0
+
+question: >
+  In adults with sarcoidosis affecting the nervous system, what are the symptoms, test and scan
+  findings, treatments and outcomes when the pituitary gland or hypothalamus is involved?
+
+search:
+  databases: [PubMed, Scopus, Embase, reference lists of included studies]
+  end_date: 2025-01-22          # main text; the supplement says last updated 2025-01-20
+  strategy_text: data/sources/11102_2026_1753_MOESM1_ESM.pdf   # local only (git-ignored)
+  pubmed_query: criteria/search/hypophysitis-2026.pubmed.txt
+  pubmed_date_limit: '("1000/01/01"[edat] : "2025/01/22"[edat])'
+  coverage_2026_12_14: { records: 399, matches_reported_pubmed_count: true, included_in_pubmed: 108, included_found: 102, included_total: 166 }   # see gold/search-coverage-2026.md
+
+flow:   # counts from the paper's Results and flow diagram
+  records_identified: { pubmed: 399, scopus: 808, embase: 1004 }
+  duplicates_removed: 1898
+  screened_title_abstract: 313
+  excluded_title_abstract: 30
+  sought_full_text: 283
+  not_retrieved: 78
+  full_text_assessed: 205
+  excluded_full_text: 39
+  excluded_full_text_reasons: { no_individual_patient_data: 37, other_condition_on_histopathology: 2 }
+  included: 166
+  included_patients: 274
+
+screening_process:
+  reviewers: 2 independent (title/abstract), consensus; full text by consensus
+  agreement_statistic: none reported for screening (kappa 0.94 reported for data extraction)
+  note: The team kept 283 of 313 records (90%) at title/abstract stage.
+
+criteria:
+  include:
+    - id: I1
+      stage: abstract
+      rule: Patients with sarcoidosis affecting the nervous system (neurosarcoidosis), confirmed by biopsy or by tests such as MRI, spinal fluid analysis or nerve studies.
+      detail: The review accepted possible, probable and definite neurosarcoidosis (2018 consensus criteria). At abstract stage, accept any patient with sarcoidosis and nervous-system or pituitary involvement.
+    - id: I2
+      stage: abstract
+      rule: Evidence that the pituitary gland or hypothalamus is involved, on scans (a mass in or near the pituitary, or a thickened pituitary stalk) or on hormone tests (low or abnormal pituitary hormones, or diabetes insipidus).
+    - id: I3
+      stage: abstract
+      rule: Reports individual patients (case reports or case series).
+      detail: Large studies qualify only if they give patient-level details; this is often clear only in the full text.
+  exclude:
+    - id: E1
+      stage: abstract
+      rule: Patients younger than 18.
+    - id: E2
+      stage: full_text
+      rule: No individual patient data.
+    - id: E3
+      stage: full_text
+      rule: Another condition found on biopsy (e.g. lymphoma, neuroendocrine tumour).
+
+languages: no restriction
+study_designs_included: [case report, case series]

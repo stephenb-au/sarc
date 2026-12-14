@@ -1,0 +1,4 @@
+# Search terms from the sarcoid hypophysitis review (Pituitary 2026, doi 10.1007/s11102-026-01753-y), supplement section 1,
+# used for PubMed, Embase and Scopus. CC BY 4.0. Terms unchanged; run in PubMed without field tags (all fields).
+# Date limit applied separately: added to PubMed on or before 2025-01-22.
+("sarcoidosis" OR "neurosarcoidosis" OR "neurologic sarcoidosis") AND ("hypophysis" OR "pituitary" OR "pituitary inflammation" OR "pituitary disease" OR "hypophysitis" OR "granulomatous hypophysitis" OR "pituitary dysfunction" OR "hypopituitarism" OR "panhypopituitarism")

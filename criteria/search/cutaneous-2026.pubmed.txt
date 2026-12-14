@@ -1,0 +1,4 @@
+# PubMed search from the cutaneous sarcoidosis review (Acta Derm Venereol 2026, doi 10.2340/actadv.v106.adv-2026-0490),
+# supplement "Full Search Strategy", PubMed (MEDLINE), searched 2025-01-31. CC BY-NC 4.0. Terms unchanged.
+# Filters (Humans; English or German; Clinical Trial) and the date limit are applied separately (see the criteria file).
+("sarcoidosis"[MeSH Terms] OR "sarcoidosis"[tiab]) AND ("cutaneous"[tiab] OR "skin"[tiab] OR "Skin Diseases"[MeSH]) AND (randomized OR randomised OR "randomized controlled trial"[Publication Type] OR "placebo")

@@ -145,7 +145,10 @@ Re-verify counts with a script before quoting them in the write-up.
   Sarcoidosis Vasc Diffuse Lung Dis 2020. PMID 33093765, PMC7569531 (open access).
 - Diagnostic-accuracy reviews (FDG-PET, cardiac MRI) are mostly paywalled; search strategies and
   included lists may be unavailable.
-- **Contamination check:** both primary reviews predate the models' training cutoff. Add at least one
+- **Contamination check (decided 2026-12-14):** reviews published after the models' June 2026 knowledge
+  cutoff: sarcoid hypophysitis (Pituitary 2026, PMID 42622961, PMC13493403; 166 studies) and cutaneous
+  sarcoidosis treatment (Acta Derm Venereol 2026, PMID 42708647, PMC13551569; 6 RCTs).
+- Original note: both primary reviews predate the models' training cutoff. Add at least one
   test set whose search ran after the cutoff (or a prospective "living" set), and never name the
   review in the prompt.
 

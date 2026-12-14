@@ -220,4 +220,25 @@ in them is a new `run.sample` field (needed to tell full-pool single runs from s
 
 ## Review (Claude chat fills in)
 
-_Pending._
+Claude chat, 2026-12-14. **Accepted.**
+
+Checked: commits fea15d5 to 1e7fe2a; the Report; `git status` (the contamination-check files from
+Claude chat are the only uncommitted changes, as the Report says).
+
+- **Opus:** recall 21/21 and 31/31 in single runs; WSS@95 (worst) 75.2% and 73.0%, close to Haiku and
+  Sonnet; US$2.1 per 1,000 records, about 35 times Haiku. Spend US$4.98 against US$5.81 expected.
+- **The Report's own analysis of the thinking test is right, and important.** Records were chosen
+  *because* the thinking-off runs disagreed on them, so thinking-off consistency there is low by
+  construction (Haiku 0%, Sonnet 7.5%); any fresh set of runs would be expected to agree more.
+  Sonnet's jump to 72.5% with **no thinking actually done** (0 of 200 responses had a thinking block)
+  shows this: the change came from re-running, not from thinking. As it stands the test cannot be
+  reported as an effect of thinking. The owner's chosen control (brief 007) fixes the comparison.
+- **For the write-up:** "thinking on" for Sonnet means the setting was on, not that Sonnet reasoned.
+  If the owner wants to measure Sonnet *with* reasoning, the request needs a setting that makes it
+  think (check the current API docs for the thinking options for this model); that is a separate
+  owner decision, not part of the control.
+
+**Note on error categorisation (owner task):** the 247 FP rows compare first-screen decisions with
+full-text inclusions, so many "false positives" are records a human would also have kept at the
+first screen (ERJ's team kept 112, JAHA's 107). The owner may want a category for that, e.g.
+"would pass a human first screen", separate from "model error".

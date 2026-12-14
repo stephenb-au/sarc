@@ -283,6 +283,24 @@ Template:
     test; changing the brief 003 choices; categorising now, or an agent draft for review.
 - **Decided by:** owner (options and recommendations proposed by agent)
 
+## 2026-12-14 — Contamination check: two post-cutoff reviews
+- **Decision:** test the frozen screener on two reviews published after the models' June 2026
+  reliable knowledge cutoff (no training-data cutoff is published for the 5.5 models):
+  - *Sarcoid hypophysitis*, Pituitary, online 2026-08-20, PMID 42622961, PMC13493403, CC BY 4.0;
+    166 studies (mostly case reports); PubMed, Embase, Scopus to 2025-01-22 plus reference lists.
+  - *Cutaneous sarcoidosis treatment*, Acta Derm Venereol, online 2026-09-08, PMID 42708647,
+    PMC13551569, CC BY-NC 4.0; 6 double-blind placebo-controlled RCTs; PubMed, Cochrane Library,
+    ClinicalTrials.gov to January 2025.
+  - Prepared the same way as Phase 1 (criteria, included lists, rebuilt PubMed search, pinned pool);
+    screening runs planned for January (new monthly budget).
+  - *Why:* both reviews' inclusion decisions post-date the cutoff; hypophysitis gives statistical
+    power, cutaneous mirrors the main (treatment) task. No suitable post-cutoff cardiac review exists
+    (the only one, PET for checkpoint-inhibitor myocarditis, Dec 2026, includes 3 studies).
+  - *Caveats for the write-up:* the included studies themselves pre-date the cutoff (only the review
+    decisions are new); a margin of 2-3 months after the cutoff is the best available.
+  - *Alternatives:* hypophysitis only; cutaneous only; wait for a cardiac review.
+- **Decided by:** owner (candidates found and options proposed by agent)
+
 ## 2026-12-14 — Brief 005: Opus on both reviews, thinking-on side test
 - **Decision:** ran Opus once on each full review and the thinking-on side test as briefed; added
   `sarc thinking-test` (pins the records: in/out flips across the five thinking-off runs, 40 per model,
@@ -300,6 +318,19 @@ Template:
   - Open for the owner (brief 005 Report): a thinking-off control for the thinking test (Sonnet did
     no thinking with thinking on); keep or drop Claude-vs-team; error categorisation files.
 - **Decided by:** owner (runs and scope); agent (implementation details above)
+
+## 2026-12-14 — Contamination-check reviews prepared (draft)
+- **Done (agent, in Claude chat):** `criteria/cutaneous-2026.yaml`, `criteria/hypophysitis-2026.yaml`,
+  `criteria/search/{cutaneous,hypophysitis}-2026.pubmed.txt`, `gold/cutaneous-2026.csv` (6 RCTs),
+  `gold/hypophysitis-2026.csv` (166 studies; 108 in PubMed), `gold/search-coverage-2026.md`.
+  Rebuilt searches on 2026-12-14: hypophysitis 399 records (exactly the review's reported PubMed count),
+  102 of 108 in-PubMed included studies found; cutaneous 15 records with the review's filters, 68
+  without, 6 of 6 found either way.
+- **Found:** 55 of the 57 PMIDs in the hypophysitis supplement are wrong (unrelated papers); all PMIDs
+  were matched independently and non-exact matches checked by hand. Details in `gold/search-coverage-2026.md`.
+- **Decisions needed (owner):** cutaneous pool (filtered 15 or unfiltered 68); hypophysitis recall
+  denominator (102 in pool; 6 out-of-pool as hard cases); review the two criteria files.
+- **Decided by:** extraction by agent; owner to review and approve
 
 ## 2026-12-14 — Owner answers to brief 005
 - **Decision:**

@@ -1,0 +1,79 @@
+# Criteria for: The Efficacy of Different Treatment Options in Cutaneous Sarcoidosis: A Meta-analysis of RCTs
+# Status: DRAFT, extracted by agent from the paper and its supplement on 2026-12-14. Owner to check.
+# Purpose: contamination check (published after the models' June 2026 knowledge cutoff).
+# Criteria are paraphrased in plain language; see the paper's Methods for the exact wording.
+
+id: cutaneous-2026
+purpose: contamination_check
+review:
+  title: "The Efficacy of Different Treatment Options in Cutaneous Sarcoidosis: A Meta-analysis of RCTs"
+  journal: "Acta Derm Venereol 2026;106:adv-2026-0490"
+  pmid: 42708647
+  pmcid: PMC13551569
+  doi: 10.2340/actadv.v106.adv-2026-0490
+  first_online: 2026-09-08
+  licence: CC BY-NC 4.0
+
+question: >
+  In adults with sarcoidosis of the skin, do medicines work better than placebo for clearing the
+  skin, for quality of life, and without more serious side effects?
+
+search:
+  databases: [PubMed, Cochrane CENTRAL, ClinicalTrials.gov, Google Scholar (first 200 results), reference lists]
+  run_date: 2025-01-31          # supplement; the paper says "through January 2025"
+  end_date: 2025-01-31
+  strategy_text: data/sources/ActaDv-106-0490-s0001.pdf   # local only (git-ignored)
+  pubmed_query: criteria/search/cutaneous-2026.pubmed.txt
+  pubmed_filters: 'humans[mh] AND (english[la] OR german[la]) AND clinical trial[pt]'   # "Humans; English or German; Clinical Trial"
+  pubmed_date_limit: '("1000/01/01"[edat] : "2025/01/31"[edat])'
+  coverage_2026_12_14:
+    with_filters: { records: 15, included_found: 6, included_total: 6 }
+    without_filters: { records: 68, included_found: 6, included_total: 6 }
+
+flow:   # PRISMA counts from the paper's flow diagram
+  records_from_databases: 181
+  records_from_other_sources: 3
+  after_duplicates_removed: 100
+  screened_title_abstract: 100
+  excluded_title_abstract: 68
+  full_text_assessed: 32
+  excluded_full_text: 26
+  excluded_full_text_reasons: { no_controls: 18, not_published: 3, language_not_english_or_german: 5 }
+  included: 6
+  included_patients: 156
+  note: >
+    Supplement Table SIII lists all 94 excluded records (title/abstract and full-text exclusions
+    together) with reasons, so the team's full screened set of 100 is known.
+
+screening_process:
+  reviewers: 2 independent (titles, abstracts, full texts); consensus, third reviewer if needed
+  agreement_statistic: none reported
+
+criteria:
+  include:
+    - id: I1
+      stage: abstract
+      rule: Adults with sarcoidosis of the skin.
+      detail: Trials of sarcoidosis in general qualify only if they report skin results separately; at abstract stage, accept any trial that includes patients with skin involvement.
+    - id: I2
+      stage: abstract
+      rule: A medicine compared with placebo.
+    - id: I3
+      stage: abstract
+      rule: A double-blind randomised controlled trial.
+      detail: At abstract stage accept any randomised placebo-controlled trial; blinding is often only stated in the full text.
+    - id: I4
+      stage: abstract
+      rule: Written in English or German.
+    - id: I5
+      stage: full_text
+      rule: Reports skin-specific outcomes.
+  exclude:
+    - id: E1
+      stage: abstract
+      rule: Not a trial of patients (reviews, letters, case reports, observational studies, open-label studies without a placebo group).
+    - id: E2
+      stage: full_text
+      rule: Not published (trial registrations without published results).
+
+study_designs_included: [double-blind placebo-controlled RCT]
