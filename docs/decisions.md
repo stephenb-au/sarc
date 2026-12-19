@@ -442,3 +442,33 @@ Template:
   - Open for the owner: whether and how (d) vs (e) goes in the write-up; a setting that forces Sonnet to
     reason.
 - **Decided by:** owner (the rerun); proposed by agent (design)
+
+## 2026-12-19 — Language rule spelled out: criteria version 2 for both reviews
+- **Decision:** applied the pending wording (entry "Pending criteria wording change" above) word for word
+  as the `detail` of I1 in `criteria/jaha-2021.yaml` and `criteria/erj-2022.yaml`. Both files now carry
+  `version: 2` and a short change list. Prompt template `screen-v1`, the other rules and the output
+  schema are unchanged; each system prompt gains exactly one line. No runs made: every result so far is
+  from version 1 (the criteria sha256 in each manifest tells them apart).
+  - *Checked first (local records, no API calls):* the prompt shows each record's language and
+    publication types, as the pending entry asked. No included study of either review is non-English, so
+    the rule itself rules out none of them. Non-English records with an abstract: 200 (ERJ) and 121 (JAHA);
+    version 1 runs kept, per run:
+
+    | Model | ERJ, of 200 | JAHA, of 121 |
+    |---|---|---|
+    | Haiku (5 runs) | 14-18 | 17-22 |
+    | Sonnet (5 runs) | 1-4 | 11-12 |
+    | Opus (1 run) | 0 | 2 |
+
+  - *Found:* PubMed does not mark all of these 'English Abstract' (151 of 200 ERJ, 92 of 121 JAHA are
+    marked). The language line is there for all of them; wording kept as decided.
+  - *Nothing else bundled:* no other wording fix is recorded from the error categorisation.
+  - *Caveat for the write-up:* the change came from reading errors on these same two reviews, while the
+    2026-12-13 decision says changes are never tuned from ERJ/JAHA results. Version 2 scores on them are
+    therefore not an independent test.
+  - *Before version 2 is scored:* `score --thinking-test` expects exactly five full-pool thinking-off
+    runs per model and review, and `SUMMARY.md` does not label criteria versions; both need a change.
+  - *Rerun estimate (`--estimate`; expected / ceiling, both reviews):* Haiku x5 US$0.68 / 1.36; Sonnet x5
+    US$12.54 / 26.89; Opus x1 US$4.77 / 10.52. December to date US$20.08, cap US$50.
+  - Open for the owner: when to rerun and with which models; which version is the headline.
+- **Decided by:** owner (wording and timing); applied by agent

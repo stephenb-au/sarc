@@ -3,6 +3,14 @@
 # Criteria are paraphrased in plain language; see the paper's Methods for the exact wording.
 
 id: jaha-2021
+version: 2
+changes:
+  - version: 2
+    date: 2026-12-19
+    change: I1 gained a detail spelling out the English-language rule (owner decision, docs/decisions.md).
+  - version: 1
+    date: 2026-12-07
+    change: First version. Every run made up to 2026-12-19 used it (criteria sha256 0bf105... in the run manifests).
 review:
   title: "Corticosteroid and Immunosuppressant Therapy for Cardiac Sarcoidosis: A Systematic Review"
   journal: "J Am Heart Assoc 2021;10(17):e021183"
@@ -69,6 +77,11 @@ criteria:
     - id: I1
       stage: abstract
       rule: Written in English (or an English translation exists).
+      detail: >
+        The paper itself must be in English, or an English translation of the whole paper must exist.
+        An English abstract on a paper in another language does not count. PubMed marks such records
+        'English Abstract' and gives the paper's language; exclude when the record shows the paper is
+        not in English.
     - id: I2
       stage: abstract
       rule: Patients have cardiac sarcoidosis.
