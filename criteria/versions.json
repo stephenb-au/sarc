@@ -1,0 +1,6 @@
+[
+  { "review": "erj-2022", "version": 1, "sha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f", "from": "2026-12-07" },
+  { "review": "erj-2022", "version": 2, "sha256": "0ef802f8f4d63ab3031f6f3b6a6c4fcfe6508f0575b172c2b2bd544cfbf00222", "from": "2026-12-19" },
+  { "review": "jaha-2021", "version": 1, "sha256": "0bf105ee3baa53bae9c9a6e267cbaef29b8923c185a6baea8b9a9ada77e8c226", "from": "2026-12-07" },
+  { "review": "jaha-2021", "version": 2, "sha256": "af1f45ab8febaac62c007488e19cc5730a63ad59df2352e459c5dea7d00a860d", "from": "2026-12-19" }
+]

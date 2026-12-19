@@ -34,12 +34,15 @@ function manifests(root: string): FullManifest[] {
 
 const poolOf = (m: Manifest) => /gold\/pools\/(.+)\.pmids\.txt$/.exec(m.selection.poolFile)?.[1] ?? m.review;
 
-/** The five thinking-off runs of a model on a review's full pool (brief 004). */
+/**
+ * The five thinking-off runs of a model on a review's full pool (brief 004), oldest first. Full runs made later
+ * with a new criteria version are left out: the test keeps the version of the first full run.
+ */
 function offRuns(root: string, model: string, review: string): string[] {
-  const ids = manifests(root)
+  const full = manifests(root)
     .filter((m) => m.model === model && m.review === review && m.mode === "abstract" && poolOf(m) === review && m.selection.sample === null && m.settings.thinking === "off")
-    .map((m) => m.runId)
-    .sort();
+    .sort((a, b) => a.runId.localeCompare(b.runId));
+  const ids = full.filter((m) => m.criteria.sha256 === full[0]!.criteria.sha256).map((m) => m.runId);
   if (ids.length !== 5) throw new Error(`Expected 5 thinking-off runs of ${model} on ${review}, found ${ids.length}.`);
   return ids;
 }
@@ -149,7 +152,7 @@ export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
     for (const p of pmids) if (gold.has(p)) goldAll.add(`${review}:${p}`);
     reviews.push(review);
     perReview[review] = compareThinking(arms, gold);
-    selection[review] = { pool: name, records: pmids.size, offRuns: offIds, controlRuns: controlIds, onRuns: onIds, pairedOffRuns: pairedOffIds, pairedOnRuns: pairedOnIds };
+    selection[review] = { pool: name, criteriaSha256: loadManifest(ctx.root, offIds[0]!).criteria.sha256, records: pmids.size, offRuns: offIds, controlRuns: controlIds, onRuns: onIds, pairedOffRuns: pairedOffIds, pairedOnRuns: pairedOnIds };
     all.push(arms);
   }
   if (!all.length || !settings) throw new Error(`No thinking-test pools for ${model}. Run: pnpm sarc thinking-test --model ${model} --seed <seed>`);

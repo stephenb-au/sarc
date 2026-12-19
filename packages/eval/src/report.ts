@@ -82,7 +82,7 @@ export interface ThinkingMetricsFile {
   model: string;
   /** Settings of the thinking-on runs (the original thinking-off runs are the brief 004 main runs; arms (b) and (d) use their settings). */
   onSettings: { thinking: string; effort: string; maxTokens: number };
-  selection: Record<string, { pool: string; records: number; offRuns: string[]; controlRuns: string[]; onRuns: string[]; pairedOffRuns: string[]; pairedOnRuns: string[] }>;
+  selection: Record<string, { pool: string; criteriaSha256: string; records: number; offRuns: string[]; controlRuns: string[]; onRuns: string[]; pairedOffRuns: string[]; pairedOnRuns: string[] }>;
   perReview: Record<string, ThinkingComparison>;
   combined: ThinkingComparison;
 }
@@ -150,6 +150,8 @@ const row = (cells: (string | number)[]) => `| ${cells.join(" | ")} |`;
 const head = (cells: string[]) => [row(cells), row(cells.map(() => "---"))];
 const short = (model: string) => model.replace(/^claude-/, "");
 const setLabel = (review: string, pool: string) => (pool === review ? review : `${review} rules on ${pool}`);
+/** Vote ids end in a hash of their runs; without it, versions of the same set sort together. */
+const stem = (id: string) => id.replace(/-vote\d+-[0-9a-f]{8}$/, "");
 
 function errorCategorySection(counts: readonly CategoryCounts[]): string[] {
   const out = ["## Error categories", ""];
@@ -178,10 +180,13 @@ function errorCategorySection(counts: readonly CategoryCounts[]): string[] {
   return out;
 }
 
-export function renderSummary(files: readonly MetricsFile[], categories: readonly CategoryCounts[] = []): string {
+/** `versions`: criteria version by criteria sha256 (criteria/versions.json); an unlisted file shows as its short hash. */
+export function renderSummary(files: readonly MetricsFile[], categories: readonly CategoryCounts[] = [], versions: ReadonlyMap<string, number> = new Map()): string {
+  const version = (sha: string) => (versions.has(sha) ? `v${versions.get(sha)}` : sha.slice(0, 8));
+  const voteVersion = (f: VoteMetricsFile) => version(f.runs[0]!.criteriaSha256);
   const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
   const runs = files.filter((f): f is RunMetricsFile => f.kind === "run").sort(byId);
-  const votes = files.filter((f): f is VoteMetricsFile => f.kind === "vote").sort(byId);
+  const votes = files.filter((f): f is VoteMetricsFile => f.kind === "vote").sort((a, b) => stem(a.id).localeCompare(stem(b.id)) || voteVersion(a).localeCompare(voteVersion(b)) || byId(a, b));
   const humans = files.find((f): f is HumanMetricsFile => f.kind === "humans");
   const poolOf = (f: RunMetricsFile) => f.run.pool ?? f.run.review;
 
@@ -194,35 +199,36 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
     "## Headline: mean over repeated runs",
     "",
     "Mean over the runs, with the lowest and highest run in brackets (owner decision 2026-12-13). WSS@95",
-    "is the worst case for tied scores, with the best case alongside.",
+    "is the worst case for tied scores, with the best case alongside. Criteria: the version of the review's",
+    "criteria file the runs used (`criteria/versions.json`; changes are listed in each file).",
     "",
   ];
   if (!votes.length) out.push("No repeated runs scored yet.", "");
   else {
-    out.push(...head(["Record set", "Model", "Mode", "Runs", "Records", "Gold", "Recall", "Precision, lower bound", "Work saved at decisions", "WSS@95 worst", "WSS@95 best", "US$ per 1,000 records"]));
+    out.push(...head(["Record set", "Criteria", "Model", "Mode", "Runs", "Records", "Gold", "Recall", "Precision, lower bound", "Work saved at decisions", "WSS@95 worst", "WSS@95 best", "US$ per 1,000 records"]));
     for (const f of votes) {
       const c = f.consistency;
-      out.push(row([setLabel(f.review, f.pool), short(f.model), f.mode, c.runs, c.records, f.vote.all.gold, mmPct(c.recall), mmPct(c.precisionLowerBound), mmPct(c.workSavedAtDecisions), mmPct(c.wss95Worst), mmPct(c.wss95Best), num(f.cost.meanUsdPer1000Records, 3)]));
+      out.push(row([setLabel(f.review, f.pool), voteVersion(f), short(f.model), f.mode, c.runs, c.records, f.vote.all.gold, mmPct(c.recall), mmPct(c.precisionLowerBound), mmPct(c.workSavedAtDecisions), mmPct(c.wss95Worst), mmPct(c.wss95Best), num(f.cost.meanUsdPer1000Records, 3)]));
     }
     out.push(
       "",
       "## Majority vote across the runs (secondary)",
       "",
-      ...head(["Id", "Record set", "Model", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound (95% CI)", "Work saved at decisions", "WSS@95 worst / best"]),
+      ...head(["Id", "Record set", "Criteria", "Model", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound (95% CI)", "Work saved at decisions", "WSS@95 worst / best"]),
     );
     for (const f of votes) {
       const e = f.vote.all;
-      out.push(row([`\`${f.id}\``, setLabel(f.review, f.pool), short(f.model), e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", ci(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e)]));
+      out.push(row([`\`${f.id}\``, setLabel(f.review, f.pool), voteVersion(f), short(f.model), e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", ci(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e)]));
     }
-    out.push("", "Majority vote without the no-abstract (pass-through) records:", "", ...head(["Id", "Records", "Gold", "Gold among pass-through", "Recall (95% CI)", "Precision, lower bound", "Work saved at decisions", "WSS@95 worst / best"]));
+    out.push("", "Majority vote without the no-abstract (pass-through) records:", "", ...head(["Id", "Criteria", "Records", "Gold", "Gold among pass-through", "Recall (95% CI)", "Precision, lower bound", "Work saved at decisions", "WSS@95 worst / best"]));
     for (const f of votes) {
       const e = f.vote.excludingPassThrough;
-      out.push(row([`\`${f.id}\``, e.records, e.gold, e.goldAmongPassThrough, ci(e.recall), prop(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e)]));
+      out.push(row([`\`${f.id}\``, voteVersion(f), e.records, e.gold, e.goldAmongPassThrough, ci(e.recall), prop(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e)]));
     }
-    out.push("", "## Consistency between runs", "", ...head(["Id", "Runs", "Records", "Same decision in every run", "Same side (in/out) in every run", "Fleiss' kappa", "Records that flip", "Score spread median / 90th pct"]));
+    out.push("", "## Consistency between runs", "", ...head(["Id", "Criteria", "Runs", "Records", "Same decision in every run", "Same side (in/out) in every run", "Fleiss' kappa", "Records that flip", "Score spread median / 90th pct"]));
     for (const f of votes) {
       const c = f.consistency;
-      out.push(row([`\`${f.id}\``, c.runs, c.records, pct(c.sameDecisionAllRuns), pct(c.sameScreeningAllRuns), num(c.fleissKappa.kappa, 3), c.flips.count, `${num(c.scoreSpread.median, 1)} / ${num(c.scoreSpread.p90, 1)}`]));
+      out.push(row([`\`${f.id}\``, voteVersion(f), c.runs, c.records, pct(c.sameDecisionAllRuns), pct(c.sameScreeningAllRuns), num(c.fleissKappa.kappa, 3), c.flips.count, `${num(c.scoreSpread.median, 1)} / ${num(c.scoreSpread.p90, 1)}`]));
     }
     out.push("");
   }
@@ -233,10 +239,10 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
   out.push("## Single full-review runs (not repeated)", "");
   if (!singleFull.length) out.push("None scored yet.", "");
   else {
-    out.push(...head(["Id", "Review", "Model", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound (95% CI)", "Work saved at decisions", "WSS@95 worst / best", "US$ per 1,000 records"]));
+    out.push(...head(["Id", "Review", "Criteria", "Model", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound (95% CI)", "Work saved at decisions", "WSS@95 worst / best", "US$ per 1,000 records"]));
     for (const f of singleFull) {
       const e = f.metrics.all;
-      out.push(row([`\`${f.id}\``, f.run.review, short(f.run.model), e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", ci(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e), num(f.cost.usdPer1000Records, 3)]));
+      out.push(row([`\`${f.id}\``, f.run.review, version(f.run.criteriaSha256), short(f.run.model), e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", ci(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e), num(f.cost.usdPer1000Records, 3)]));
     }
     out.push("");
   }
@@ -263,7 +269,7 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
       "and both ran at the same time (chosen as the main comparison before these runs were made).",
       "(b) vs (c) is also free of the selection, but those arms ran on different dates. (a) vs (c) mixes the",
       "setting with the way the records were chosen.",
-      `Run dates (UTC): (a) ${runDates(thinking, "offRuns")}; (b) ${runDates(thinking, "controlRuns")}; (c) ${runDates(thinking, "onRuns")}; (d) ${runDates(thinking, "pairedOffRuns")}; (e) ${runDates(thinking, "pairedOnRuns")}.`,
+      `Run dates (UTC): (a) ${runDates(thinking, "offRuns")}; (b) ${runDates(thinking, "controlRuns")}; (c) ${runDates(thinking, "onRuns")}; (d) ${runDates(thinking, "pairedOffRuns")}; (e) ${runDates(thinking, "pairedOnRuns")}. Criteria version in every arm: ${[...new Set(thinking.flatMap((f) => Object.values(f.selection).map((s) => version(s.criteriaSha256))))].sort().join(", ")}.`,
       "",
       ...head(["Model", "Set", "Records", "Arm", "Same decision in every run", "Same side in every run", "Records that flip", "Fleiss' kappa", "Majority vote screened in", "Responses with a thinking block", "Output tokens per record", "US$ per record"]),
     );
@@ -314,12 +320,13 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
   }
 
   // Hard cases: every individual run that holds a hard-case PMID, grouped by criteria and model.
-  const groups = new Map<string, { criteria: string; model: string; perPmid: Map<string, { runs: number; included: number; scores: number[] }> }>();
+  const groups = new Map<string, { criteria: string; version: string; model: string; perPmid: Map<string, { runs: number; included: number; scores: number[] }> }>();
   for (const f of runs) {
     const h = f.metrics.hardCases;
     if (!h) continue;
-    const key = `${h.criteriaReview}|${f.run.model}`;
-    const g = groups.get(key) ?? { criteria: h.criteriaReview, model: f.run.model, perPmid: new Map() };
+    const v = version(f.run.criteriaSha256);
+    const key = `${h.criteriaReview}|${v}|${f.run.model}`;
+    const g = groups.get(key) ?? { criteria: h.criteriaReview, version: v, model: f.run.model, perPmid: new Map() };
     for (const r of h.records) {
       const p = g.perPmid.get(r.pmid) ?? { runs: 0, included: 0, scores: [] };
       p.runs++;
@@ -336,11 +343,11 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
       "JAHA included studies that the rebuilt PubMed search does not find, screened directly. Decisions and",
       "scores only, over every run that held them (the brief 002 pilots used ERJ's criteria).",
       "",
-      ...head(["Criteria used", "Model", "PMID", "Runs", "Included in", "Scores"]),
+      ...head(["Criteria used", "Version", "Model", "PMID", "Runs", "Included in", "Scores"]),
     );
-    for (const g of [...groups.values()].sort((a, b) => `${a.criteria}${a.model}`.localeCompare(`${b.criteria}${b.model}`))) {
+    for (const g of [...groups.values()].sort((a, b) => `${a.criteria}${a.model}${a.version}`.localeCompare(`${b.criteria}${b.model}${b.version}`))) {
       for (const [pmid, p] of [...g.perPmid].sort(([a], [b]) => Number(a) - Number(b))) {
-        out.push(row([g.criteria, short(g.model), pmid, p.runs, p.included, p.scores.map((s) => num(s, 0)).join(", ") || "n/a"]));
+        out.push(row([g.criteria, g.version, short(g.model), pmid, p.runs, p.included, p.scores.map((s) => num(s, 0)).join(", ") || "n/a"]));
       }
     }
     out.push("");
@@ -354,11 +361,11 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
       "Records with no abstract, screened on title and metadata only (in the main runs they pass through as",
       "include). Per-record decisions and scores are in each run's metrics file.",
       "",
-      ...head(["Id", "Model", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound", "Work saved at decisions", "US$ per 1,000 records"]),
+      ...head(["Id", "Criteria", "Model", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound", "Work saved at decisions", "US$ per 1,000 records"]),
     );
     for (const f of titleOnly) {
       const e = f.metrics.all;
-      out.push(row([`\`${f.id}\``, short(f.run.model), e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", prop(e.precisionLowerBound), prop(e.workSavedAtDecisions), num(f.cost.usdPer1000Records, 3)]));
+      out.push(row([`\`${f.id}\``, version(f.run.criteriaSha256), short(f.run.model), e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", prop(e.precisionLowerBound), prop(e.workSavedAtDecisions), num(f.cost.usdPer1000Records, 3)]));
     }
     out.push("");
   }
@@ -371,19 +378,19 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
       "included list, so it is not comparable with the agreement between the two teams above, which compares",
       "two full-text lists. Claude's list is the records it screened in. Mean of runs: mean (min-max) over runs.",
       "",
-      ...head(["Review", "Model", "Scope", "Records", "Overlap, mean of runs", "Cohen's kappa, mean of runs", "Overlap, majority vote or single run", "Cohen's kappa, majority vote or single run"]),
+      ...head(["Review", "Criteria", "Model", "Scope", "Records", "Overlap, mean of runs", "Cohen's kappa, mean of runs", "Overlap, majority vote or single run", "Cohen's kappa, majority vote or single run"]),
     );
     for (const f of fullVotes) {
       for (const scope of ["allRecords", "sharedScope"] as const) {
         const v = f.vote.agreementWithTeam[scope];
         const mr = f.agreementMeanOfRuns[scope];
-        out.push(row([f.review, short(f.model), scope === "allRecords" ? "all records" : "shared scope", v.records, mmNum(mr.overlap), mmNum(mr.kappa), num(v.overlap.jaccard, 3), num(v.kappa.kappa, 3)]));
+        out.push(row([f.review, voteVersion(f), short(f.model), scope === "allRecords" ? "all records" : "shared scope", v.records, mmNum(mr.overlap), mmNum(mr.kappa), num(v.overlap.jaccard, 3), num(v.kappa.kappa, 3)]));
       }
     }
     for (const f of singleFull) {
       for (const scope of ["allRecords", "sharedScope"] as const) {
         const v = f.metrics.agreementWithTeam[scope];
-        out.push(row([f.run.review, `${short(f.run.model)} (1 run)`, scope === "allRecords" ? "all records" : "shared scope", v.records, "n/a", "n/a", num(v.overlap.jaccard, 3), num(v.kappa.kappa, 3)]));
+        out.push(row([f.run.review, version(f.run.criteriaSha256), `${short(f.run.model)} (1 run)`, scope === "allRecords" ? "all records" : "shared scope", v.records, "n/a", "n/a", num(v.overlap.jaccard, 3), num(v.kappa.kappa, 3)]));
       }
     }
     out.push("");
@@ -398,11 +405,11 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
       "<details>",
       `<summary>All ${runs.length} scored runs</summary>`,
       "",
-      ...head(["Id", "Record set", "Model", "Mode", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound (95% CI)", "Work saved at decisions", "WSS@95 worst / best", "US$ per 1,000 records"]),
+      ...head(["Id", "Record set", "Criteria", "Model", "Mode", "Records", "Gold", "Recall (95% CI)", "Missed gold", "Precision, lower bound (95% CI)", "Work saved at decisions", "WSS@95 worst / best", "US$ per 1,000 records"]),
     );
     for (const f of runs) {
       const e = f.metrics.all;
-      out.push(row([`\`${f.id}\``, setLabel(f.run.review, poolOf(f)), short(f.run.model), f.run.mode, e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", ci(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e), num(f.cost.usdPer1000Records, 3)]));
+      out.push(row([`\`${f.id}\``, setLabel(f.run.review, poolOf(f)), version(f.run.criteriaSha256), short(f.run.model), f.run.mode, e.records, e.gold, ci(e.recall), e.missedGold.join(", ") || "none", ci(e.precisionLowerBound), prop(e.workSavedAtDecisions), wssCell(e), num(f.cost.usdPer1000Records, 3)]));
     }
     out.push("", "Without the no-abstract (pass-through) records:", "", ...head(["Id", "Records", "Gold", "Gold among pass-through", "Recall (95% CI)", "Precision, lower bound", "Work saved at decisions", "WSS@95 worst / best"]));
     for (const f of runs) {

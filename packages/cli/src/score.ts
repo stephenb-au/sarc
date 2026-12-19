@@ -348,6 +348,13 @@ export function save(root: string, file: MetricsFile) {
   writeSummary(root);
 }
 
+/** criteria/versions.json: which version of a review's criteria file each sha256 in the run manifests is. */
+export function criteriaVersions(root: string): Map<string, number> {
+  const file = join(root, "criteria", "versions.json");
+  if (!existsSync(file)) return new Map();
+  return new Map((JSON.parse(readFileSync(file, "utf8")) as { sha256: string; version: number }[]).map((v) => [v.sha256, v.version]));
+}
+
 export function writeSummary(root: string) {
   const dir = join(root, "results", "metrics");
   const files = readdirSync(dir)
@@ -357,5 +364,5 @@ export function writeSummary(root: string) {
     const counts = f.kind === "run" || f.kind === "vote" ? countCategories(f.id, exportAnnotations(root, f.id)) : null;
     return counts ? [counts] : [];
   });
-  writeFileSync(join(dir, "SUMMARY.md"), renderSummary(files, categories));
+  writeFileSync(join(dir, "SUMMARY.md"), renderSummary(files, categories, criteriaVersions(root)));
 }

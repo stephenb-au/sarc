@@ -5,7 +5,9 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { DecisionRecord } from "@sarc/core";
 import { RecordCache, type PubmedRecord } from "@sarc/sources";
-import { scoreRun, scoreRuns } from "./score.ts";
+import { sha256File } from "@sarc/core";
+import { parse as parseYaml } from "yaml";
+import { criteriaVersions, scoreRun, scoreRuns } from "./score.ts";
 
 let root: string;
 const ctx = () => ({ root, log: () => {} });
@@ -57,6 +59,16 @@ beforeAll(() => {
 });
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
+describe("criteria versions", () => {
+  const repo = join(import.meta.dirname, "..", "..", "..");
+  for (const id of ["erj-2022", "jaha-2021"]) {
+    it(`${id}: the current criteria file is listed in criteria/versions.json under its own version`, () => {
+      const file = join(repo, "criteria", `${id}.yaml`);
+      expect(criteriaVersions(repo).get(sha256File(file))).toBe((parseYaml(readFileSync(file, "utf8")) as { version: number }).version);
+    });
+  }
+});
+
 describe("sarc score", () => {
   it("--run: confusion counts, missed gold, error files without text", () => {
     const f = scoreRun(ctx(), "run-a");
@@ -84,7 +96,7 @@ describe("sarc score", () => {
     expect(f.agreementMeanOfRuns.allRecords.overlap).toEqual({ mean: expect.closeTo((0.2 + 0.4 + 0.2) / 3, 10), min: 0.2, max: 0.4 });
     const summary = readFileSync(join(root, "results", "metrics", "SUMMARY.md"), "utf8");
     expect(summary).toContain("## Headline: mean over repeated runs");
-    expect(summary).toContain("| erj-2022 | haiku-5-5 | abstract | 3 | 20 | 2 | 66.7% (50.0%-100.0%)");
+    expect(summary).toContain("| erj-2022 | c | haiku-5-5 | abstract | 3 | 20 | 2 | 66.7% (50.0%-100.0%)");
   });
 
   it("--runs refuses runs from different models", () => {

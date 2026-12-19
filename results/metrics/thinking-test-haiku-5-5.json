@@ -10,6 +10,7 @@
   "selection": {
     "erj-2022": {
       "pool": "thinking-test-haiku-5-5-erj-2022",
+      "criteriaSha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f",
       "records": 28,
       "offRuns": [
         "erj-2022-haiku-5-5-abs-20261213-081214Z",
@@ -49,6 +50,7 @@
     },
     "jaha-2021": {
       "pool": "thinking-test-haiku-5-5-jaha-2021",
+      "criteriaSha256": "0bf105ee3baa53bae9c9a6e267cbaef29b8923c185a6baea8b9a9ada77e8c226",
       "records": 12,
       "offRuns": [
         "jaha-2021-haiku-5-5-abs-20261213-081305Z",
