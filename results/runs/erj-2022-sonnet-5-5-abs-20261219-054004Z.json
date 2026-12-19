@@ -1,0 +1,113 @@
+{
+  "runId": "erj-2022-sonnet-5-5-abs-20261219-054004Z",
+  "createdAt": "2026-12-19T05:40:04.045Z",
+  "finishedAt": "2026-12-19T05:43:59.492Z",
+  "wallTimeSeconds": 235,
+  "review": "erj-2022",
+  "mode": "abstract",
+  "model": "claude-sonnet-5-5",
+  "settings": {
+    "model": "claude-sonnet-5-5",
+    "thinking": "off",
+    "effort": "high",
+    "maxTokens": 1024,
+    "cacheTtl": "1h",
+    "thinkingParam": {
+      "type": "between_tools"
+    },
+    "api": "message-batches",
+    "structuredOutput": "output_config.format json_schema"
+  },
+  "selection": {
+    "poolFile": "gold/pools/erj-2022.pmids.txt",
+    "poolSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c",
+    "poolSize": 1421,
+    "excludeGold": false,
+    "goldExcluded": 0,
+    "sample": null,
+    "seed": null,
+    "extraPmidsFile": null,
+    "extraPmidsSha256": null,
+    "extraPmids": 0,
+    "selected": 1421,
+    "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c"
+  },
+  "prompt": {
+    "templateFile": "packages/core/prompts/screen-v1.md",
+    "templateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "f872b2bd4ad58471e6c8946f2c8a41123bbbe0afa9114b259f68a377589f1bf8",
+    "stages": [
+      "abstract"
+    ],
+    "ruleIds": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "E1",
+      "E2",
+      "E3"
+    ]
+  },
+  "criteria": {
+    "file": "criteria/erj-2022.yaml",
+    "sha256": "0ef802f8f4d63ab3031f6f3b6a6c4fcfe6508f0575b172c2b2bd544cfbf00222"
+  },
+  "outputSchemaSha256": "0e5ff29c28f58d1b5e3cf3c35f8c15f8160a723fb1c2ef633e9deaf593d7bdd2",
+  "parserVersion": 3,
+  "batches": [
+    {
+      "round": 1,
+      "batchId": "msgbatch_01GncEJRpFNHMjCjJ1ujZsbC",
+      "requests": 1179,
+      "submittedAt": "2026-12-19T05:40:25.318Z",
+      "endedAt": "2026-12-19T05:43:59.366Z",
+      "requestCounts": {
+        "processing": 0,
+        "succeeded": 1179,
+        "errored": 0,
+        "canceled": 0,
+        "expired": 0
+      }
+    }
+  ],
+  "records": {
+    "selected": 1421,
+    "sent": 1179,
+    "passedThrough": 242,
+    "validFirstTry": 1179,
+    "retried": 0,
+    "failedAfterRetry": 0,
+    "sentAttempts": 1179
+  },
+  "failures": [],
+  "decisions": {
+    "include": 38,
+    "exclude": 1046,
+    "unsure": 95,
+    "passThroughInclude": 242,
+    "failedAsUnsure": 0,
+    "screenedIn": 375,
+    "screenedOut": 1046
+  },
+  "tokens": {
+    "input": 825024,
+    "cacheWrite5m": 0,
+    "cacheWrite1h": 0,
+    "cacheRead": 1970109,
+    "output": 131196
+  },
+  "cost": {
+    "actualUsd": 1.579509,
+    "pricesChecked": "2026-12-12",
+    "batchDiscount": 0.5,
+    "estimate": {
+      "noCacheUsd": 3.529792995698647,
+      "fullCacheUsd": 1.6536211956986473,
+      "meanInputTokens": 2443.55,
+      "prefixTokens": 1678,
+      "outputTokensPerRecord": 110.06743777754828,
+      "outputSource": "measured from earlier runs"
+    }
+  }
+}

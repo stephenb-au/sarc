@@ -1,0 +1,428 @@
+{
+  "kind": "vote",
+  "id": "erj-2022-sonnet-5-5-abs-vote5-2eced024",
+  "review": "erj-2022",
+  "model": "claude-sonnet-5-5",
+  "mode": "abstract",
+  "pool": "erj-2022",
+  "runs": [
+    {
+      "runId": "erj-2022-sonnet-5-5-abs-20261219-053946Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-sonnet-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "0ef802f8f4d63ab3031f6f3b6a6c4fcfe6508f0575b172c2b2bd544cfbf00222",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "f872b2bd4ad58471e6c8946f2c8a41123bbbe0afa9114b259f68a377589f1bf8",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c",
+      "sample": null
+    },
+    {
+      "runId": "erj-2022-sonnet-5-5-abs-20261219-053955Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-sonnet-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "0ef802f8f4d63ab3031f6f3b6a6c4fcfe6508f0575b172c2b2bd544cfbf00222",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "f872b2bd4ad58471e6c8946f2c8a41123bbbe0afa9114b259f68a377589f1bf8",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c",
+      "sample": null
+    },
+    {
+      "runId": "erj-2022-sonnet-5-5-abs-20261219-054004Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-sonnet-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "0ef802f8f4d63ab3031f6f3b6a6c4fcfe6508f0575b172c2b2bd544cfbf00222",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "f872b2bd4ad58471e6c8946f2c8a41123bbbe0afa9114b259f68a377589f1bf8",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c",
+      "sample": null
+    },
+    {
+      "runId": "erj-2022-sonnet-5-5-abs-20261219-054012Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-sonnet-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "0ef802f8f4d63ab3031f6f3b6a6c4fcfe6508f0575b172c2b2bd544cfbf00222",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "f872b2bd4ad58471e6c8946f2c8a41123bbbe0afa9114b259f68a377589f1bf8",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c",
+      "sample": null
+    },
+    {
+      "runId": "erj-2022-sonnet-5-5-abs-20261219-054021Z",
+      "review": "erj-2022",
+      "pool": "erj-2022",
+      "model": "claude-sonnet-5-5",
+      "mode": "abstract",
+      "criteriaSha256": "0ef802f8f4d63ab3031f6f3b6a6c4fcfe6508f0575b172c2b2bd544cfbf00222",
+      "promptTemplateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+      "systemPromptSha256": "f872b2bd4ad58471e6c8946f2c8a41123bbbe0afa9114b259f68a377589f1bf8",
+      "selectedSha256": "799d36e446e7bd603e64d8cc1cb6653d01428b785f9a4e78c050eda7c48a539c",
+      "sample": null
+    }
+  ],
+  "consistency": {
+    "runs": 5,
+    "records": 1421,
+    "sameDecisionAllRuns": 0.9774806474313863,
+    "sameScreeningAllRuns": 0.9845179451090781,
+    "fleissKappa": {
+      "po": 0.9925404644616468,
+      "pe": 0.6130884426376049,
+      "kappa": 0.9807203083071351
+    },
+    "flips": {
+      "count": 22,
+      "pmids": [
+        "3843592",
+        "4013969",
+        "6502935",
+        "7988183",
+        "8047724",
+        "8483000",
+        "12843216",
+        "15486407",
+        "17613402",
+        "17823671",
+        "17875065",
+        "23188627",
+        "25696121",
+        "26043154",
+        "26477356",
+        "27758994",
+        "28330653",
+        "28967698",
+        "29245251",
+        "29931541",
+        "30885423",
+        "31235064"
+      ]
+    },
+    "scoreSpread": {
+      "records": 1179,
+      "median": 0,
+      "p90": 3
+    },
+    "perRun": [
+      {
+        "runId": "erj-2022-sonnet-5-5-abs-20261219-053946Z",
+        "recall": 1,
+        "precisionLowerBound": 0.056,
+        "workSavedAtDecisions": 0.7361013370865588,
+        "wss95Worst": 0.7494370161857846,
+        "wss95Best": 0.7515482054890922
+      },
+      {
+        "runId": "erj-2022-sonnet-5-5-abs-20261219-053955Z",
+        "recall": 1,
+        "precisionLowerBound": 0.057065217391304345,
+        "workSavedAtDecisions": 0.741027445460943,
+        "wss95Worst": 0.7564743138634764,
+        "wss95Best": 0.7592892329345531
+      },
+      {
+        "runId": "erj-2022-sonnet-5-5-abs-20261219-054004Z",
+        "recall": 1,
+        "precisionLowerBound": 0.056,
+        "workSavedAtDecisions": 0.7361013370865588,
+        "wss95Worst": 0.7571780436312455,
+        "wss95Best": 0.7571780436312455
+      },
+      {
+        "runId": "erj-2022-sonnet-5-5-abs-20261219-054012Z",
+        "recall": 1,
+        "precisionLowerBound": 0.05630026809651475,
+        "workSavedAtDecisions": 0.7375087966220971,
+        "wss95Worst": 0.7536593947923996,
+        "wss95Best": 0.7571780436312455
+      },
+      {
+        "runId": "erj-2022-sonnet-5-5-abs-20261219-054021Z",
+        "recall": 1,
+        "precisionLowerBound": 0.056451612903225805,
+        "workSavedAtDecisions": 0.7382125263898663,
+        "wss95Worst": 0.7529556650246305,
+        "wss95Best": 0.7564743138634764
+      }
+    ],
+    "recall": {
+      "mean": 1,
+      "min": 1,
+      "max": 1
+    },
+    "precisionLowerBound": {
+      "mean": 0.05636341967820898,
+      "min": 0.056,
+      "max": 0.057065217391304345
+    },
+    "workSavedAtDecisions": {
+      "mean": 0.7377902885292048,
+      "min": 0.7361013370865588,
+      "max": 0.741027445460943
+    },
+    "wss95Worst": {
+      "mean": 0.7539408866995073,
+      "min": 0.7494370161857846,
+      "max": 0.7571780436312455
+    },
+    "wss95Best": {
+      "mean": 0.7563335679099226,
+      "min": 0.7515482054890922,
+      "max": 0.7592892329345531
+    }
+  },
+  "agreementMeanOfRuns": {
+    "allRecords": {
+      "overlap": {
+        "mean": 0.05636341967820898,
+        "min": 0.056,
+        "max": 0.057065217391304345
+      },
+      "kappa": {
+        "mean": 0.08099859141125645,
+        "min": 0.08031943484604177,
+        "max": 0.08230956630492818
+      }
+    },
+    "sharedScope": {
+      "overlap": {
+        "mean": 0.056667623143003956,
+        "min": 0.05630026809651475,
+        "max": 0.05737704918032787
+      },
+      "kappa": {
+        "mean": 0.08130389025184599,
+        "min": 0.08061749571183527,
+        "max": 0.0826288843909994
+      }
+    }
+  },
+  "cost": {
+    "totalUsd": 7.903434,
+    "meanUsdPer1000Records": 1.112376354679803
+  },
+  "vote": {
+    "records": {
+      "inRun": 1421,
+      "evaluated": 1421,
+      "outsidePool": 0,
+      "passThrough": 242,
+      "failed": 0
+    },
+    "goldInPool": 21,
+    "all": {
+      "records": 1421,
+      "gold": 21,
+      "screenedIn": 374,
+      "screenedOut": 1047,
+      "confusion": {
+        "tp": 21,
+        "fp": 353,
+        "fn": 0,
+        "tn": 1047
+      },
+      "recall": {
+        "k": 21,
+        "n": 21,
+        "value": 1,
+        "ci95": [
+          0.8453609810751531,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 21,
+        "n": 374,
+        "value": 0.05614973262032086,
+        "ci95": [
+          0.03701540475983402,
+          0.08430918191673906
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 1047,
+        "n": 1421,
+        "value": 0.7368050668543279,
+        "ci95": [
+          0.7132922577733405,
+          0.7590409943465306
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 21,
+        "goldNeeded": 20,
+        "unscoredReadFirst": 242,
+        "cut": {
+          "score": 65.4,
+          "recordsWithThisScore": 1,
+          "goldWithThisScore": 1
+        },
+        "best": {
+          "read": 278,
+          "recall": 0.9523809523809523,
+          "wss": 0.7543631245601689
+        },
+        "worst": {
+          "read": 278,
+          "recall": 0.9523809523809523,
+          "wss": 0.7543631245601689
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 9,
+        "E2": 773,
+        "E3": 1,
+        "I1": 200,
+        "I2": 612,
+        "I3": 595,
+        "I4": 757
+      }
+    },
+    "excludingPassThrough": {
+      "passThroughRemoved": 242,
+      "goldAmongPassThrough": 1,
+      "records": 1179,
+      "gold": 20,
+      "screenedIn": 132,
+      "screenedOut": 1047,
+      "confusion": {
+        "tp": 20,
+        "fp": 112,
+        "fn": 0,
+        "tn": 1047
+      },
+      "recall": {
+        "k": 20,
+        "n": 20,
+        "value": 1,
+        "ci95": [
+          0.8388748419471806,
+          1
+        ]
+      },
+      "precisionLowerBound": {
+        "k": 20,
+        "n": 132,
+        "value": 0.15151515151515152,
+        "ci95": [
+          0.10027481254369539,
+          0.2224650873462439
+        ]
+      },
+      "workSavedAtDecisions": {
+        "k": 1047,
+        "n": 1179,
+        "value": 0.8880407124681934,
+        "ci95": [
+          0.8687670473687569,
+          0.9047939342629362
+        ]
+      },
+      "wss95": {
+        "target": 0.95,
+        "goldTotal": 20,
+        "goldNeeded": 19,
+        "unscoredReadFirst": 0,
+        "cut": {
+          "score": 65.4,
+          "recordsWithThisScore": 1,
+          "goldWithThisScore": 1
+        },
+        "best": {
+          "read": 36,
+          "recall": 0.95,
+          "wss": 0.9194656488549617
+        },
+        "worst": {
+          "read": 36,
+          "recall": 0.95,
+          "wss": 0.9194656488549617
+        }
+      },
+      "missedGold": [],
+      "exclusionRuleIds": {
+        "E1": 9,
+        "E2": 773,
+        "E3": 1,
+        "I1": 200,
+        "I2": 612,
+        "I3": 595,
+        "I4": 757
+      }
+    },
+    "agreementWithTeam": {
+      "allRecords": {
+        "records": 1421,
+        "overlap": {
+          "either": 374,
+          "both": 21,
+          "onlyA": 353,
+          "onlyB": 0,
+          "jaccard": 0.05614973262032086
+        },
+        "kappa": {
+          "table": {
+            "both": 21,
+            "onlyA": 353,
+            "onlyB": 0,
+            "neither": 1047
+          },
+          "records": 1421,
+          "po": 0.7515833919774807,
+          "pe": 0.7298059023167617,
+          "kappa": 0.08059942777228919
+        }
+      },
+      "sharedScope": {
+        "records": 1407,
+        "overlap": {
+          "either": 372,
+          "both": 21,
+          "onlyA": 351,
+          "onlyB": 0,
+          "jaccard": 0.056451612903225805
+        },
+        "kappa": {
+          "table": {
+            "both": 21,
+            "onlyA": 351,
+            "onlyB": 0,
+            "neither": 1035
+          },
+          "records": 1407,
+          "po": 0.7505330490405118,
+          "pe": 0.7285746109537599,
+          "kappa": 0.08090045726345467
+        }
+      }
+    },
+    "hardCases": {
+      "criteriaReview": "erj-2022",
+      "records": [
+        {
+          "pmid": "29610956",
+          "decision": "include",
+          "source": "model",
+          "score": 61.6
+        }
+      ]
+    },
+    "perRecord": null,
+    "errorAnalysis": {
+      "file": "results/error-analysis/erj-2022-sonnet-5-5-abs-vote5-2eced024.csv",
+      "falseNegatives": 0,
+      "falsePositives": 353,
+      "falsePositivesExported": 40,
+      "seed": 20261213
+    },
+    "notes": []
+  }
+}

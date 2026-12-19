@@ -472,3 +472,32 @@ Template:
     US$12.54 / 26.89; Opus x1 US$4.77 / 10.52. December to date US$20.08, cap US$50.
   - Open for the owner: when to rerun and with which models; which version is the headline.
 - **Decided by:** owner (wording and timing); applied by agent
+
+## 2026-12-19 — Criteria version 2: Haiku and Sonnet rerun on both reviews
+- **Decision:** reran the full-review runs with criteria version 2 (language rule): Haiku x5 and Sonnet x5
+  on ERJ (1,421 records) and JAHA (787), settings as in brief 004. 20 runs, 0 failures, 0 retries,
+  US$12.81 (estimate 13.22, ceiling 28.25); December to date US$32.89 of the US$50 cap. Opus, the hard
+  cases and the title-only test were not rerun, so their results are still version 1.
+- **Numbers** (means over 5 runs; version 1 -> version 2; full tables in `SUMMARY.md`):
+
+  | Review | Model | Recall, every run | Records kept | Precision, lower bound | Work saved at decisions | WSS@95 worst | Non-English records kept, per run | Records that flip |
+  |---|---|---|---|---|---|---|---|---|
+  | ERJ | Haiku | 21/21 -> 21/21 | 434.6 -> 412.4 | 4.8% -> 5.1% | 69.4% -> 71.0% | 74.9% -> 75.1% | 14-18 -> 0-2 of 200 | 144 -> 128 |
+  | ERJ | Sonnet | 21/21 -> 21/21 | 374.6 -> 372.6 | 5.6% -> 5.6% | 73.6% -> 73.8% | 75.5% -> 75.4% | 1-4 -> 0 of 200 | 25 -> 22 |
+  | JAHA | Haiku | 31/31 -> 31/31 | 254.6 -> 238.0 | 12.2% -> 13.0% | 67.6% -> 69.8% | 71.3% -> 71.3% | 17-22 -> 2-7 of 121 | 64 -> 54 |
+  | JAHA | Sonnet | 31/31 -> 31/31 | 230.0 -> 219.4 | 13.5% -> 14.1% | 70.8% -> 72.1% | 73.0% -> 73.0% | 11-12 -> 0 of 121 | 12 -> 6 |
+
+  - Majority vote: no included study lost. Non-English records moved only from in to out (ERJ: Haiku 14,
+    Sonnet 2; JAHA: Haiku 17, Sonnet 11). English records moved both ways (in to out / out to in: ERJ
+    Haiku 21 / 17, Sonnet 7 / 11; JAHA Haiku 10 / 7, Sonnet 3 / 4); part of any total change is
+    therefore not from the language rule.
+  - Haiku's majority vote on JAHA still keeps 3 non-English records (19382639, 8544384, 9138764).
+  - The caveat in the entry above stands: version 2 was prompted by errors on these same reviews.
+- **Scoring changes (agent):** `criteria/versions.json` lists each criteria version's sha256, and
+  `SUMMARY.md` shows the version in every results table; the hard-case table no longer pools versions; the
+  thinking test stays on version 1 runs. A test fails if a criteria file changes without being listed.
+- **Checks:** recall, records kept, flips, precision and work saved recomputed from the raw decisions by a
+  separate script; all match. The owner's error categories and all version 1 figures are unchanged.
+- **Open for the owner:** which version is the headline; whether to rerun Opus (and the hard cases and
+  title-only test) with version 2; whether to categorise the version 2 error exports (`category` empty).
+- **Decided by:** owner (the rerun and its models); scoring changes by agent

@@ -1,0 +1,112 @@
+{
+  "runId": "jaha-2021-haiku-5-5-abs-20261219-053955Z",
+  "createdAt": "2026-12-19T05:39:55.094Z",
+  "finishedAt": "2026-12-19T05:46:40.841Z",
+  "wallTimeSeconds": 406,
+  "review": "jaha-2021",
+  "mode": "abstract",
+  "model": "claude-haiku-5-5",
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "thinking": "off",
+    "effort": "medium",
+    "maxTokens": 1024,
+    "cacheTtl": "1h",
+    "thinkingParam": {
+      "type": "disabled"
+    },
+    "api": "message-batches",
+    "structuredOutput": "output_config.format json_schema"
+  },
+  "selection": {
+    "poolFile": "gold/pools/jaha-2021.pmids.txt",
+    "poolSha256": "786a51387788a7e6cae680276307104877adcba162062eb2980a8135e8eb17a3",
+    "poolSize": 787,
+    "excludeGold": false,
+    "goldExcluded": 0,
+    "sample": null,
+    "seed": null,
+    "extraPmidsFile": null,
+    "extraPmidsSha256": null,
+    "extraPmids": 0,
+    "selected": 787,
+    "selectedSha256": "786a51387788a7e6cae680276307104877adcba162062eb2980a8135e8eb17a3"
+  },
+  "prompt": {
+    "templateFile": "packages/core/prompts/screen-v1.md",
+    "templateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "5ff9880a0602af6fdde531d114d3c5aa1a3ed43c3914c82c07668df186e4d927",
+    "stages": [
+      "abstract"
+    ],
+    "ruleIds": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "E1"
+    ]
+  },
+  "criteria": {
+    "file": "criteria/jaha-2021.yaml",
+    "sha256": "af1f45ab8febaac62c007488e19cc5730a63ad59df2352e459c5dea7d00a860d"
+  },
+  "outputSchemaSha256": "2b0faa34d7ae7ed983db8c33d79a8e520e68afa7999b8eab1495caff632c6d12",
+  "parserVersion": 3,
+  "batches": [
+    {
+      "round": 1,
+      "batchId": "msgbatch_018ELRhBU2V4fwbHwGLXyWEG",
+      "requests": 667,
+      "submittedAt": "2026-12-19T05:40:04.109Z",
+      "endedAt": "2026-12-19T05:46:40.752Z",
+      "requestCounts": {
+        "processing": 0,
+        "succeeded": 667,
+        "errored": 0,
+        "canceled": 0,
+        "expired": 0
+      }
+    }
+  ],
+  "records": {
+    "selected": 787,
+    "sent": 667,
+    "passedThrough": 120,
+    "validFirstTry": 667,
+    "retried": 0,
+    "failedAfterRetry": 0,
+    "sentAttempts": 667
+  },
+  "failures": [],
+  "decisions": {
+    "include": 56,
+    "exclude": 547,
+    "unsure": 64,
+    "passThroughInclude": 120,
+    "failedAsUnsure": 0,
+    "screenedIn": 240,
+    "screenedOut": 547
+  },
+  "tokens": {
+    "input": 454703,
+    "cacheWrite5m": 0,
+    "cacheWrite1h": 0,
+    "cacheRead": 1045189,
+    "output": 73730
+  },
+  "cost": {
+    "actualUsd": 0.046394,
+    "pricesChecked": "2026-12-12",
+    "batchDiscount": 0.5,
+    "estimate": {
+      "noCacheUsd": 0.09334330483966748,
+      "fullCacheUsd": 0.04624922483966745,
+      "meanInputTokens": 2220.25,
+      "prefixTokens": 1574,
+      "outputTokensPerRecord": 115.72993906847051,
+      "outputSource": "measured from earlier runs"
+    }
+  }
+}
