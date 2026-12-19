@@ -409,3 +409,21 @@ Template:
     each; none is at present.
   - *Alternatives:* rows only.
 - **Decided by:** owner (option proposed by the brief)
+
+## 2026-12-19 — Brief 007: control for the thinking-on side test
+- **Decision:** ran the owner's control (five fresh thinking-off runs per model on the same 80 records;
+  20 runs, 0 failures, US$0.324; December to date US$19.43). `sarc score --thinking-test` and
+  `SUMMARY.md` now compare three arms: (a) original off, (b) fresh off, (c) on.
+  - *Why:* owner decision of 2026-12-14 (brief 005 answers): the records were chosen because the
+    original runs disagreed on them.
+  - *Implementation choices (agent):* (a) vs (c) stays in the summary beside (b) vs (c), labelled as
+    mixing the setting with the selection; scoring stops if the arms' inputs or settings do not match;
+    `SUMMARY.md` gives each arm's run dates.
+  - *Alternatives:* dropping (a) vs (c); a separate score mode for the control.
+  - *Found:* Sonnet's fresh runs screened in more than its original ones (majority vote 22 against 13
+    of 40) with identical inputs and settings; cause not known. (b) ran six days after (a) and (c).
+  - Frozen inputs unchanged. The pending language-rule change is no longer blocked by 007, unless the
+    owner wants the rerun below first (it needs the same frozen inputs).
+  - Open for the owner (brief 007 Report): whether and how (b) vs (c) goes in the write-up; a setting
+    that forces Sonnet to reason; rerunning (b) and (c) side by side (about US$0.65).
+- **Decided by:** owner (runs and scope); agent (implementation details above)

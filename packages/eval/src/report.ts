@@ -4,7 +4,7 @@ import type { Consistency } from "./consistency.ts";
 import { countStudies, ERROR_CATEGORIES, errorRows, FP_SAMPLE_SIZE, NO_ABSTRACT_NOTE, type CategoryCounts, type Counts, type RecordMeta } from "./error-analysis.ts";
 import { evaluate, evaluateExcludingPassThrough, type Evaluation, type ScoredRecord } from "./metrics.ts";
 import type { Spread } from "./stats.ts";
-import type { ThinkingComparison } from "./thinking.ts";
+import type { ArmSummary, ThinkingComparison } from "./thinking.ts";
 
 export interface RunInfo {
   runId: string;
@@ -80,9 +80,9 @@ export interface ThinkingMetricsFile {
   kind: "thinking";
   id: string;
   model: string;
-  /** Settings of the thinking-on runs (the thinking-off runs are the brief 004 main runs). */
+  /** Settings of the thinking-on runs (the original thinking-off runs are the brief 004 main runs; the control uses their settings). */
   onSettings: { thinking: string; effort: string; maxTokens: number };
-  selection: Record<string, { pool: string; records: number; offRuns: string[]; onRuns: string[] }>;
+  selection: Record<string, { pool: string; records: number; offRuns: string[]; controlRuns: string[]; onRuns: string[] }>;
   perReview: Record<string, ThinkingComparison>;
   combined: ThinkingComparison;
 }
@@ -241,30 +241,47 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
     out.push("");
   }
 
+  const runDates = (fs: ThinkingMetricsFile[], arm: "offRuns" | "controlRuns" | "onRuns") =>
+    [...new Set(fs.flatMap((f) => Object.values(f.selection).flatMap((s) => s[arm])).map((id) => id.replace(/^.*-(\d{4})(\d{2})(\d{2})-\d{6}Z$/, "$1-$2-$3")))].sort().join(", ");
+  const thoughtCell = ({ responsesWithThinking: t }: ArmSummary) => (t.of ? `${pct(t.count / t.of)} (${t.count}/${t.of})` : "n/a");
   const thinking = files.filter((f): f is ThinkingMetricsFile => f.kind === "thinking").sort(byId);
   out.push("## Thinking-on side test", "");
   if (!thinking.length) out.push("Not run yet.", "");
   else {
     out.push(
       "Records whose in/out decision differed across the five thinking-off runs (plus a random top-up where a",
-      "model had fewer than 40), screened five more times with thinking on. Thinking off: the five main runs,",
-      "restricted to the same records. These records were chosen because thinking-off runs disagreed on them,",
-      "so thinking-off consistency on them is low by construction.",
+      "model had fewer than 40), 40 per model. Three arms on the same records, five runs each:",
       "",
-      ...head(["Model", "Set", "Records", "Thinking", "Same decision in every run", "Same side in every run", "Records that flip", "Fleiss' kappa", "Majority vote screened in", "Output tokens per record", "US$ per record"]),
+      "- **(a) Off, original:** the five main thinking-off runs, restricted to these records. The records were",
+      "  chosen because these runs disagreed on them, so their consistency here is low by construction.",
+      "- **(b) Off, fresh (control):** five new thinking-off runs with the same settings as (a).",
+      "- **(c) On:** five runs with the thinking setting on.",
+      "",
+      "**(b) vs (c) is the comparison that isolates the setting:** neither arm was used to choose the records.",
+      "(a) vs (c) mixes the setting with the way the records were chosen.",
+      `Run dates (UTC): (a) ${runDates(thinking, "offRuns")}; (b) ${runDates(thinking, "controlRuns")}; (c) ${runDates(thinking, "onRuns")}. The comparison does not control for the date.`,
+      "",
+      ...head(["Model", "Set", "Records", "Arm", "Same decision in every run", "Same side in every run", "Records that flip", "Fleiss' kappa", "Majority vote screened in", "Responses with a thinking block", "Output tokens per record", "US$ per record"]),
     );
     for (const f of thinking) {
       const sets: [string, ThinkingComparison][] = [...Object.entries(f.perReview), ["both reviews", f.combined]];
       for (const [label, c] of sets) {
-        for (const [arm, a] of [["off", c.off], ["on", c.on]] as const) {
-          out.push(row([short(f.model), label, c.records, arm, pct(a.sameDecisionAllRuns), pct(a.sameScreeningAllRuns), a.flips, num(a.fleissKappa.kappa, 3), a.voteScreenedIn, num(a.meanOutputTokensPerRecord, 0), num(a.meanCostUsdPerRecord, 5)]));
+        for (const [arm, a] of [["(a) off, original", c.off], ["(b) off, fresh", c.control], ["(c) on", c.on]] as const) {
+          out.push(row([short(f.model), label, c.records, arm, pct(a.sameDecisionAllRuns), pct(a.sameScreeningAllRuns), a.flips, num(a.fleissKappa.kappa, 3), a.voteScreenedIn, thoughtCell(a), num(a.meanOutputTokensPerRecord, 0), num(a.meanCostUsdPerRecord, 5)]));
         }
       }
     }
-    out.push("", ...head(["Model", "Records whose majority vote changed side", "Out with thinking off, in with it on", "In with thinking off, out with it on", "Gold records: runs that included them, off / on"]));
+    out.push("", "Majority-vote changes, both reviews together:", "", ...head(["Model", "Comparison", "Records", "Records whose majority vote changed side", "Out with thinking off, in with it on", "In with thinking off, out with it on"]));
     for (const f of thinking) {
       const c = f.combined;
-      out.push(row([short(f.model), c.voteChanged.count, c.voteChanged.offOutOnIn, c.voteChanged.offInOnOut, c.gold.map((g) => `${g.pmid}: ${g.offIncluded}/${g.runs} / ${g.onIncluded}/${g.runs}`).join("; ") || "none"]));
+      for (const [label, v] of [["(b) vs (c)", c.voteChangedFromControl], ["(a) vs (c)", c.voteChanged]] as const) {
+        out.push(row([short(f.model), label, c.records, v.count, v.offOutOnIn, v.offInOnOut]));
+      }
+    }
+    const gold = thinking.map((f) => `${short(f.model)} ${f.combined.gold.map((g) => `${g.pmid} (a) ${g.offIncluded}/${g.runs}, (b) ${g.controlIncluded}/${g.runs}, (c) ${g.onIncluded}/${g.runs}`).join("; ") || "none"}`);
+    out.push("", `Gold records among the selected ones (runs that included them, per arm): ${gold.join("; ")}.`);
+    for (const f of thinking.filter((f) => f.combined.on.responsesWithThinking.count === 0)) {
+      out.push("", `${short(f.model)}: no thinking-on response contained a thinking block, so its arms (b) and (c) differ in the request setting only, not in whether the model reasoned first.`);
     }
     out.push("", `Thinking-on settings: ${thinking.map((f) => `${short(f.model)} thinking ${f.onSettings.thinking}, effort ${f.onSettings.effort}, max_tokens ${f.onSettings.maxTokens}`).join("; ")}.`, "");
   }
@@ -410,7 +427,7 @@ export function renderSummary(files: readonly MetricsFile[], categories: readonl
     "- **Majority vote:** a record is included when at least half the runs included it (ties count as include); its ranking score is the mean of the runs' scores.",
     "- **Overlap:** studies included by both lists divided by studies included by either (Jaccard index).",
     "- **Cohen's kappa (approximate):** agreement on include/exclude over a set of records, corrected for chance, where a record not in a list counts as excluded by it.",
-    "- **Thinking-on side test:** thinking off = no thinking (Haiku `disabled`, Sonnet `between_tools`); thinking on = adaptive thinking, the model decides how much to think. Output tokens and US$ per record come from each request's usage in the raw batch results (thinking tokens are billed as output), averaged over runs and records, at Batch API prices.",
+    "- **Thinking-on side test:** thinking off = no thinking (Haiku `disabled`, Sonnet `between_tools`); thinking on = adaptive thinking, the model decides whether and how much to think. Responses with a thinking block: count over runs and records. Output tokens and US$ per record come from each request's usage in the raw batch results (thinking tokens are billed as output), averaged over runs and records, at Batch API prices.",
     "- **Shared scope:** entered PubMed on or before 30 June 2019 and not a TNF-alpha inhibitor study (owner decision, 2026-12-12).",
     "",
   );

@@ -34,16 +34,42 @@ describe("compareThinking", () => {
   // On: A in, in, out -> vote in; B in, in, in.
   const off = [["include", "include"], ["exclude", "include"], ["exclude", "unsure"]] as const;
   const on = [["include", "include"], ["unsure", "include"], ["exclude", "include"]] as const;
-  const runs = (arms: typeof off | typeof on) => arms.map((d, i) => ({ runId: `r${i}`, records: [r("A", d[0]), r("B", d[1])] }));
-  const usage = (out: number) => [0, 1, 2].map(() => new Map([["A", { outputTokens: out, costUsd: 0.001 }], ["B", { outputTokens: out + 10, costUsd: 0.003 }]]));
-  const c = compareThinking({ runs: runs(off), usage: usage(100) }, { runs: runs(on), usage: usage(300) }, new Set(["A"]));
+  // Control (fresh off): A in, in, in -> vote in; B out, out, out -> vote out.
+  const control = [["include", "exclude"], ["include", "exclude"], ["unsure", "exclude"]] as const;
+  const runs = (arms: typeof off | typeof control | typeof on) => arms.map((d, i) => ({ runId: `r${i}`, records: [r("A", d[0]), r("B", d[1])] }));
+  // In the thinking-on arm only A's responses hold a thinking block.
+  const usage = (out: number, thought = false) =>
+    [0, 1, 2].map(() => new Map([["A", { outputTokens: out, costUsd: 0.001, thought }], ["B", { outputTokens: out + 10, costUsd: 0.003, thought: false }]]));
+  const arms = {
+    off: { runs: runs(off), usage: usage(100) },
+    control: { runs: runs(control), usage: usage(200) },
+    on: { runs: runs(on), usage: usage(300, true) },
+  };
+  const c = compareThinking(arms, new Set(["A"]));
 
   it("counts vote changes and gold inclusions per arm", () => {
     expect(c.voteChanged).toEqual({ count: 1, offInOnOut: 0, offOutOnIn: 1 });
-    expect(c.gold).toEqual([{ pmid: "A", offIncluded: 1, onIncluded: 2, runs: 3 }]);
+    expect(c.gold).toEqual([{ pmid: "A", offIncluded: 1, controlIncluded: 3, onIncluded: 2, runs: 3 }]);
     expect(c.off.flips).toBe(1);
     expect(c.on.flips).toBe(1);
     expect(c.off.sameDecisionAllRuns).toBe(0); // B: include, include, unsure
+  });
+
+  it("compares the control with the thinking-on arm separately from the original runs", () => {
+    expect(c.voteChangedFromControl).toEqual({ count: 1, offInOnOut: 0, offOutOnIn: 1 }); // B only; A is in for both
+    expect(c.control.flips).toBe(0);
+    expect(c.control.voteScreenedIn).toBe(1);
+    expect(c.control.meanOutputTokensPerRecord).toBe(205);
+  });
+
+  it("counts responses with a thinking block per arm", () => {
+    expect(c.off.responsesWithThinking).toEqual({ count: 0, of: 6 });
+    expect(c.on.responsesWithThinking).toEqual({ count: 3, of: 6 });
+  });
+
+  it("refuses arms that hold different records", () => {
+    const short = { ...arms.control, runs: arms.control.runs.map((r) => ({ ...r, records: r.records.slice(0, 1) })) };
+    expect(() => compareThinking({ ...arms, control: short }, new Set())).toThrow(/different records/);
   });
 
   it("averages output tokens and cost per record over runs x records", () => {

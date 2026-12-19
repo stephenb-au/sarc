@@ -18,6 +18,13 @@
         "erj-2022-haiku-5-5-abs-20261213-081245Z",
         "erj-2022-haiku-5-5-abs-20261213-081255Z"
       ],
+      "controlRuns": [
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-043037Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-043045Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-043054Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-043102Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-043111Z"
+      ],
       "onRuns": [
         "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261213-212912Z",
         "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261213-212922Z",
@@ -35,6 +42,13 @@
         "jaha-2021-haiku-5-5-abs-20261213-081325Z",
         "jaha-2021-haiku-5-5-abs-20261213-081335Z",
         "jaha-2021-haiku-5-5-abs-20261213-081345Z"
+      ],
+      "controlRuns": [
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-043035Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-043040Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-043046Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-043052Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-043057Z"
       ],
       "onRuns": [
         "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261213-213000Z",
@@ -61,7 +75,30 @@
         },
         "voteScreenedIn": 5,
         "meanOutputTokensPerRecord": 125.42857142857143,
-        "meanCostUsdPerRecord": 0.00007845750000000005
+        "meanCostUsdPerRecord": 0.00007845750000000005,
+        "responsesWithThinking": {
+          "count": 0,
+          "of": 140
+        }
+      },
+      "control": {
+        "runs": 5,
+        "records": 28,
+        "sameDecisionAllRuns": 0.42857142857142855,
+        "sameScreeningAllRuns": 0.4642857142857143,
+        "flips": 15,
+        "fleissKappa": {
+          "po": 0.7285714285714286,
+          "pe": 0.5330612244897959,
+          "kappa": 0.4187062937062939
+        },
+        "voteScreenedIn": 9,
+        "meanOutputTokensPerRecord": 124.42142857142858,
+        "meanCostUsdPerRecord": 0.00007929075000000006,
+        "responsesWithThinking": {
+          "count": 0,
+          "of": 140
+        }
       },
       "on": {
         "runs": 5,
@@ -76,12 +113,21 @@
         },
         "voteScreenedIn": 7,
         "meanOutputTokensPerRecord": 267.84285714285716,
-        "meanCostUsdPerRecord": 0.00011515178571428566
+        "meanCostUsdPerRecord": 0.00011515178571428566,
+        "responsesWithThinking": {
+          "count": 101,
+          "of": 140
+        }
       },
       "voteChanged": {
         "count": 6,
         "offInOnOut": 2,
         "offOutOnIn": 4
+      },
+      "voteChangedFromControl": {
+        "count": 6,
+        "offInOnOut": 4,
+        "offOutOnIn": 2
       },
       "gold": []
     },
@@ -100,7 +146,30 @@
         },
         "voteScreenedIn": 5,
         "meanOutputTokensPerRecord": 131.66666666666666,
-        "meanCostUsdPerRecord": 0.00007356666666666666
+        "meanCostUsdPerRecord": 0.00007356666666666666,
+        "responsesWithThinking": {
+          "count": 0,
+          "of": 60
+        }
+      },
+      "control": {
+        "runs": 5,
+        "records": 12,
+        "sameDecisionAllRuns": 0.08333333333333333,
+        "sameScreeningAllRuns": 0.08333333333333333,
+        "flips": 11,
+        "fleissKappa": {
+          "po": 0.5166666666666666,
+          "pe": 0.5050000000000001,
+          "kappa": 0.023569023569023222
+        },
+        "voteScreenedIn": 3,
+        "meanOutputTokensPerRecord": 135.11666666666667,
+        "meanCostUsdPerRecord": 0.00007677250000000004,
+        "responsesWithThinking": {
+          "count": 0,
+          "of": 60
+        }
       },
       "on": {
         "runs": 5,
@@ -115,12 +184,21 @@
         },
         "voteScreenedIn": 5,
         "meanOutputTokensPerRecord": 381.1333333333333,
-        "meanCostUsdPerRecord": 0.00013828325
+        "meanCostUsdPerRecord": 0.00013828325,
+        "responsesWithThinking": {
+          "count": 53,
+          "of": 60
+        }
       },
       "voteChanged": {
         "count": 4,
         "offInOnOut": 2,
         "offOutOnIn": 2
+      },
+      "voteChangedFromControl": {
+        "count": 6,
+        "offInOnOut": 2,
+        "offOutOnIn": 4
       },
       "gold": []
     }
@@ -140,7 +218,30 @@
       },
       "voteScreenedIn": 10,
       "meanOutputTokensPerRecord": 127.3,
-      "meanCostUsdPerRecord": 0.00007699025000000004
+      "meanCostUsdPerRecord": 0.00007699025000000004,
+      "responsesWithThinking": {
+        "count": 0,
+        "of": 200
+      }
+    },
+    "control": {
+      "runs": 5,
+      "records": 40,
+      "sameDecisionAllRuns": 0.325,
+      "sameScreeningAllRuns": 0.35,
+      "flips": 26,
+      "fleissKappa": {
+        "po": 0.6649999999999999,
+        "pe": 0.52205,
+        "kappa": 0.299089862956376
+      },
+      "voteScreenedIn": 12,
+      "meanOutputTokensPerRecord": 127.63,
+      "meanCostUsdPerRecord": 0.00007853527500000007,
+      "responsesWithThinking": {
+        "count": 0,
+        "of": 200
+      }
     },
     "on": {
       "runs": 5,
@@ -155,11 +256,20 @@
       },
       "voteScreenedIn": 12,
       "meanOutputTokensPerRecord": 301.83,
-      "meanCostUsdPerRecord": 0.00012209122499999998
+      "meanCostUsdPerRecord": 0.00012209122499999998,
+      "responsesWithThinking": {
+        "count": 154,
+        "of": 200
+      }
     },
     "voteChanged": {
       "count": 10,
       "offInOnOut": 4,
+      "offOutOnIn": 6
+    },
+    "voteChangedFromControl": {
+      "count": 12,
+      "offInOnOut": 6,
       "offOutOnIn": 6
     },
     "gold": []

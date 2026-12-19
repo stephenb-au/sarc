@@ -60,29 +60,50 @@ Majority vote without the no-abstract (pass-through) records:
 ## Thinking-on side test
 
 Records whose in/out decision differed across the five thinking-off runs (plus a random top-up where a
-model had fewer than 40), screened five more times with thinking on. Thinking off: the five main runs,
-restricted to the same records. These records were chosen because thinking-off runs disagreed on them,
-so thinking-off consistency on them is low by construction.
+model had fewer than 40), 40 per model. Three arms on the same records, five runs each:
 
-| Model | Set | Records | Thinking | Same decision in every run | Same side in every run | Records that flip | Fleiss' kappa | Majority vote screened in | Output tokens per record | US$ per record |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| haiku-5-5 | erj-2022 | 28 | off | 0.0% | 0.0% | 28 | -0.080 | 5 | 125 | 0.00008 |
-| haiku-5-5 | erj-2022 | 28 | on | 78.6% | 78.6% | 6 | 0.729 | 7 | 268 | 0.00012 |
-| haiku-5-5 | jaha-2021 | 12 | off | 0.0% | 0.0% | 12 | -0.010 | 5 | 132 | 0.00007 |
-| haiku-5-5 | jaha-2021 | 12 | on | 58.3% | 58.3% | 5 | 0.550 | 5 | 381 | 0.00014 |
-| haiku-5-5 | both reviews | 40 | off | 0.0% | 0.0% | 40 | -0.051 | 10 | 127 | 0.00008 |
-| haiku-5-5 | both reviews | 40 | on | 72.5% | 72.5% | 11 | 0.672 | 12 | 302 | 0.00012 |
-| sonnet-5-5 | erj-2022 | 27 | off | 7.4% | 7.4% | 25 | 0.006 | 8 | 128 | 0.00170 |
-| sonnet-5-5 | erj-2022 | 27 | on | 74.1% | 74.1% | 7 | 0.672 | 7 | 124 | 0.00154 |
-| sonnet-5-5 | jaha-2021 | 13 | off | 7.7% | 7.7% | 12 | 0.090 | 5 | 132 | 0.00148 |
-| sonnet-5-5 | jaha-2021 | 13 | on | 69.2% | 69.2% | 4 | 0.453 | 1 | 127 | 0.00150 |
-| sonnet-5-5 | both reviews | 40 | off | 7.5% | 7.5% | 37 | 0.033 | 13 | 129 | 0.00163 |
-| sonnet-5-5 | both reviews | 40 | on | 72.5% | 72.5% | 11 | 0.619 | 8 | 125 | 0.00153 |
+- **(a) Off, original:** the five main thinking-off runs, restricted to these records. The records were
+  chosen because these runs disagreed on them, so their consistency here is low by construction.
+- **(b) Off, fresh (control):** five new thinking-off runs with the same settings as (a).
+- **(c) On:** five runs with the thinking setting on.
 
-| Model | Records whose majority vote changed side | Out with thinking off, in with it on | In with thinking off, out with it on | Gold records: runs that included them, off / on |
-| --- | --- | --- | --- | --- |
-| haiku-5-5 | 10 | 6 | 4 | none |
-| sonnet-5-5 | 13 | 4 | 9 | none |
+**(b) vs (c) is the comparison that isolates the setting:** neither arm was used to choose the records.
+(a) vs (c) mixes the setting with the way the records were chosen.
+Run dates (UTC): (a) 2026-12-13; (b) 2026-12-19; (c) 2026-12-13. The comparison does not control for the date.
+
+| Model | Set | Records | Arm | Same decision in every run | Same side in every run | Records that flip | Fleiss' kappa | Majority vote screened in | Responses with a thinking block | Output tokens per record | US$ per record |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| haiku-5-5 | erj-2022 | 28 | (a) off, original | 0.0% | 0.0% | 28 | -0.080 | 5 | 0.0% (0/140) | 125 | 0.00008 |
+| haiku-5-5 | erj-2022 | 28 | (b) off, fresh | 42.9% | 46.4% | 15 | 0.419 | 9 | 0.0% (0/140) | 124 | 0.00008 |
+| haiku-5-5 | erj-2022 | 28 | (c) on | 78.6% | 78.6% | 6 | 0.729 | 7 | 72.1% (101/140) | 268 | 0.00012 |
+| haiku-5-5 | jaha-2021 | 12 | (a) off, original | 0.0% | 0.0% | 12 | -0.010 | 5 | 0.0% (0/60) | 132 | 0.00007 |
+| haiku-5-5 | jaha-2021 | 12 | (b) off, fresh | 8.3% | 8.3% | 11 | 0.024 | 3 | 0.0% (0/60) | 135 | 0.00008 |
+| haiku-5-5 | jaha-2021 | 12 | (c) on | 58.3% | 58.3% | 5 | 0.550 | 5 | 88.3% (53/60) | 381 | 0.00014 |
+| haiku-5-5 | both reviews | 40 | (a) off, original | 0.0% | 0.0% | 40 | -0.051 | 10 | 0.0% (0/200) | 127 | 0.00008 |
+| haiku-5-5 | both reviews | 40 | (b) off, fresh | 32.5% | 35.0% | 26 | 0.299 | 12 | 0.0% (0/200) | 128 | 0.00008 |
+| haiku-5-5 | both reviews | 40 | (c) on | 72.5% | 72.5% | 11 | 0.672 | 12 | 77.0% (154/200) | 302 | 0.00012 |
+| sonnet-5-5 | erj-2022 | 27 | (a) off, original | 7.4% | 7.4% | 25 | 0.006 | 8 | 0.0% (0/135) | 128 | 0.00170 |
+| sonnet-5-5 | erj-2022 | 27 | (b) off, fresh | 51.9% | 51.9% | 13 | 0.519 | 16 | 0.0% (0/135) | 128 | 0.00156 |
+| sonnet-5-5 | erj-2022 | 27 | (c) on | 74.1% | 74.1% | 7 | 0.672 | 7 | 0.0% (0/135) | 124 | 0.00154 |
+| sonnet-5-5 | jaha-2021 | 13 | (a) off, original | 7.7% | 7.7% | 12 | 0.090 | 5 | 0.0% (0/65) | 132 | 0.00148 |
+| sonnet-5-5 | jaha-2021 | 13 | (b) off, fresh | 53.8% | 53.8% | 6 | 0.561 | 6 | 0.0% (0/65) | 127 | 0.00150 |
+| sonnet-5-5 | jaha-2021 | 13 | (c) on | 69.2% | 69.2% | 4 | 0.453 | 1 | 0.0% (0/65) | 127 | 0.00150 |
+| sonnet-5-5 | both reviews | 40 | (a) off, original | 7.5% | 7.5% | 37 | 0.033 | 13 | 0.0% (0/200) | 129 | 0.00163 |
+| sonnet-5-5 | both reviews | 40 | (b) off, fresh | 52.5% | 52.5% | 19 | 0.545 | 22 | 0.0% (0/200) | 128 | 0.00154 |
+| sonnet-5-5 | both reviews | 40 | (c) on | 72.5% | 72.5% | 11 | 0.619 | 8 | 0.0% (0/200) | 125 | 0.00153 |
+
+Majority-vote changes, both reviews together:
+
+| Model | Comparison | Records | Records whose majority vote changed side | Out with thinking off, in with it on | In with thinking off, out with it on |
+| --- | --- | --- | --- | --- | --- |
+| haiku-5-5 | (b) vs (c) | 40 | 12 | 6 | 6 |
+| haiku-5-5 | (a) vs (c) | 40 | 10 | 6 | 4 |
+| sonnet-5-5 | (b) vs (c) | 40 | 14 | 0 | 14 |
+| sonnet-5-5 | (a) vs (c) | 40 | 13 | 4 | 9 |
+
+Gold records among the selected ones (runs that included them, per arm): haiku-5-5 none; sonnet-5-5 none.
+
+sonnet-5-5: no thinking-on response contained a thinking block, so its arms (b) and (c) differ in the request setting only, not in whether the model reasoned first.
 
 Thinking-on settings: haiku-5-5 thinking adaptive, effort medium, max_tokens 8192; sonnet-5-5 thinking adaptive, effort high, max_tokens 8192.
 
@@ -297,5 +318,5 @@ Without the no-abstract (pass-through) records:
 - **Majority vote:** a record is included when at least half the runs included it (ties count as include); its ranking score is the mean of the runs' scores.
 - **Overlap:** studies included by both lists divided by studies included by either (Jaccard index).
 - **Cohen's kappa (approximate):** agreement on include/exclude over a set of records, corrected for chance, where a record not in a list counts as excluded by it.
-- **Thinking-on side test:** thinking off = no thinking (Haiku `disabled`, Sonnet `between_tools`); thinking on = adaptive thinking, the model decides how much to think. Output tokens and US$ per record come from each request's usage in the raw batch results (thinking tokens are billed as output), averaged over runs and records, at Batch API prices.
+- **Thinking-on side test:** thinking off = no thinking (Haiku `disabled`, Sonnet `between_tools`); thinking on = adaptive thinking, the model decides whether and how much to think. Responses with a thinking block: count over runs and records. Output tokens and US$ per record come from each request's usage in the raw batch results (thinking tokens are billed as output), averaged over runs and records, at Batch API prices.
 - **Shared scope:** entered PubMed on or before 30 June 2019 and not a TNF-alpha inhibitor study (owner decision, 2026-12-12).

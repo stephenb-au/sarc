@@ -1,4 +1,5 @@
-// Thinking-on side test: choose the records, and compare thinking-off with thinking-on runs on them.
+// Thinking-on side test: choose the records, and compare three arms on them: the original thinking-off
+// runs (selected on), fresh thinking-off runs (the control, brief 007) and thinking-on runs.
 import { samplePmids } from "@sarc/core";
 import { consistency, majorityVote, type RunRecords } from "./consistency.ts";
 import { isIncluded } from "./metrics.ts";
@@ -56,6 +57,14 @@ export function selectThinkingSample(
 export interface RecordUsage {
   outputTokens: number;
   costUsd: number;
+  /** The response holds a thinking block. */
+  thought: boolean;
+}
+
+/** One arm: repeated runs over the same records, with each response's usage. */
+export interface ThinkingArm {
+  runs: RunRecords[];
+  usage: Map<string, RecordUsage>[];
 }
 
 export interface ArmSummary {
@@ -70,19 +79,34 @@ export interface ArmSummary {
   /** Mean over runs x records of output tokens and cost (Batch prices) per record. */
   meanOutputTokensPerRecord: number | null;
   meanCostUsdPerRecord: number | null;
+  /** Responses (runs x records) that hold a thinking block. */
+  responsesWithThinking: { count: number; of: number };
+}
+
+/** Records whose majority-vote side (in/out) differs between a thinking-off arm and the thinking-on arm. */
+export interface VoteChange {
+  count: number;
+  offInOnOut: number;
+  offOutOnIn: number;
 }
 
 export interface ThinkingComparison {
   records: number;
+  /** (a) The original thinking-off runs: the records were chosen because these runs disagreed on them. */
   off: ArmSummary;
+  /** (b) Fresh thinking-off runs on the same records. */
+  control: ArmSummary;
+  /** (c) Thinking-on runs. */
   on: ArmSummary;
-  /** Records whose majority-vote side (in/out) differs between thinking off and on. */
-  voteChanged: { count: number; offInOnOut: number; offOutOnIn: number };
+  /** (a) vs (c): mixes the setting with the way the records were chosen. */
+  voteChanged: VoteChange;
+  /** (b) vs (c): the comparison that isolates the setting. */
+  voteChangedFromControl: VoteChange;
   /** Gold records among the selected ones: runs (of 5) that included them, per arm. */
-  gold: { pmid: string; offIncluded: number; onIncluded: number; runs: number }[];
+  gold: { pmid: string; offIncluded: number; controlIncluded: number; onIncluded: number; runs: number }[];
 }
 
-function arm(runs: readonly RunRecords[], usage: readonly Map<string, RecordUsage>[], gold: ReadonlySet<string>): ArmSummary {
+function arm({ runs, usage }: ThinkingArm, gold: ReadonlySet<string>): ArmSummary {
   const c = consistency(runs, gold);
   const vote = majorityVote(runs);
   const u = usage.flatMap((m, i) => runs[i]!.records.map((r) => m.get(r.pmid)).filter((x): x is RecordUsage => !!x));
@@ -96,34 +120,39 @@ function arm(runs: readonly RunRecords[], usage: readonly Map<string, RecordUsag
     voteScreenedIn: vote.filter(isIncluded).length,
     meanOutputTokensPerRecord: u.length ? u.reduce((s, x) => s + x.outputTokens, 0) / u.length : null,
     meanCostUsdPerRecord: u.length ? u.reduce((s, x) => s + x.costUsd, 0) / u.length : null,
+    responsesWithThinking: { count: u.filter((x) => x.thought).length, of: u.length },
   };
 }
 
-/** Thinking-off vs thinking-on runs on the same records (each arm: runs with identical record sets). */
-export function compareThinking(
-  off: { runs: RunRecords[]; usage: Map<string, RecordUsage>[] },
-  on: { runs: RunRecords[]; usage: Map<string, RecordUsage>[] },
-  gold: ReadonlySet<string>,
-): ThinkingComparison {
-  const a = arm(off.runs, off.usage, gold);
-  const b = arm(on.runs, on.usage, gold);
-  const offVote = new Map(majorityVote(off.runs).map((r) => [r.pmid, isIncluded(r)]));
-  const onVote = new Map(majorityVote(on.runs).map((r) => [r.pmid, isIncluded(r)]));
-  if (offVote.size !== onVote.size || [...offVote.keys()].some((p) => !onVote.has(p))) throw new Error("compareThinking: arms hold different records");
+const voteSides = (a: ThinkingArm) => new Map(majorityVote(a.runs).map((r) => [r.pmid, isIncluded(r)]));
+
+function voteChange(off: Map<string, boolean>, on: Map<string, boolean>): VoteChange {
+  if (off.size !== on.size || [...off.keys()].some((p) => !on.has(p))) throw new Error("compareThinking: arms hold different records");
   let offInOnOut = 0;
   let offOutOnIn = 0;
-  for (const [p, inOff] of offVote) {
-    const inOn = onVote.get(p)!;
+  for (const [p, inOff] of off) {
+    const inOn = on.get(p)!;
     if (inOff && !inOn) offInOnOut++;
     if (!inOff && inOn) offOutOnIn++;
   }
-  const count = (runs: RunRecords[], p: string) => runs.filter((r) => isIncluded(r.records.find((x) => x.pmid === p)!)).length;
-  const goldHere = [...offVote.keys()].filter((p) => gold.has(p)).sort();
+  return { count: offInOnOut + offOutOnIn, offInOnOut, offOutOnIn };
+}
+
+/** Compare the three arms on the same records (each arm: runs with identical record sets). */
+export function compareThinking(arms: { off: ThinkingArm; control: ThinkingArm; on: ThinkingArm }, gold: ReadonlySet<string>): ThinkingComparison {
+  const { off, control, on } = arms;
+  const onVote = voteSides(on);
+  const voteChanged = voteChange(voteSides(off), onVote);
+  const voteChangedFromControl = voteChange(voteSides(control), onVote);
+  const count = (a: ThinkingArm, p: string) => a.runs.filter((r) => isIncluded(r.records.find((x) => x.pmid === p)!)).length;
+  const goldHere = [...onVote.keys()].filter((p) => gold.has(p)).sort();
   return {
-    records: offVote.size,
-    off: a,
-    on: b,
-    voteChanged: { count: offInOnOut + offOutOnIn, offInOnOut, offOutOnIn },
-    gold: goldHere.map((p) => ({ pmid: p, offIncluded: count(off.runs, p), onIncluded: count(on.runs, p), runs: off.runs.length })),
+    records: onVote.size,
+    off: arm(off, gold),
+    control: arm(control, gold),
+    on: arm(on, gold),
+    voteChanged,
+    voteChangedFromControl,
+    gold: goldHere.map((p) => ({ pmid: p, offIncluded: count(off, p), controlIncluded: count(control, p), onIncluded: count(on, p), runs: on.runs.length })),
   };
 }

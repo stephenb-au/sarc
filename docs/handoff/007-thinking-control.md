@@ -1,5 +1,5 @@
 # 007 — Control for the thinking-on side test
-Status: in progress
+Status: done
 Phase: 5
 Written by: Claude chat, 2026-12-14
 
@@ -61,6 +61,68 @@ earlier thinking-off runs.
 
 Month to date before these runs (sum of all manifests): US$19.11. At the ceiling: US$19.72, under
 the US$30 line. Runs are submitted with `SARC_MONTHLY_BUDGET_USD=30`.
+
+**Runs and spend** (20 runs, 2026-12-19; manifests in `results/runs/`, raw outputs in git-ignored
+`results/raw/`)
+
+| Set (thinking off) | Runs | Requests per run | Failures | Retries | Per run US$ | Actual US$ | Estimate US$ (expected / ceiling) | Output tokens per request |
+|---|---|---|---|---|---|---|---|---|
+| Haiku, ERJ subset | 5 | 28 | 0 | 0 | 0.0022-0.0023 | 0.011 | 0.011 / 0.021 | 124 |
+| Haiku, JAHA subset | 5 | 12 | 0 | 0 | 0.0009-0.0010 | 0.005 | 0.005 / 0.008 | 135 |
+| Sonnet, ERJ subset | 5 | 27 | 0 | 0 | 0.0410-0.0447 | 0.211 | 0.213 / 0.403 | 128 |
+| Sonnet, JAHA subset | 5 | 13 | 0 | 0 | 0.0188-0.0217 | 0.098 | 0.103 / 0.181 | 127 |
+| **Total** | **20** | | **0** | **0** | | **0.324** | **0.33 / 0.61** | |
+
+Month to date (sum of all December manifests): **US$19.43**. The four sets were submitted side by
+side; within a set, each run was submitted after the previous one had passed the budget guard.
+
+**Three arms on the same 40 records per model, both reviews together, 5 runs per arm** (per-review
+figures in `SUMMARY.md`; files `results/metrics/thinking-test-{haiku,sonnet}-5-5.json`)
+
+| Model | Arm | Same decision in every run | Records that flip | Fleiss' kappa | Majority vote screened in | Responses with a thinking block |
+|---|---|---|---|---|---|---|
+| Haiku | (a) off, original | 0.0% | 40 | -0.051 | 10 | 0/200 |
+| Haiku | (b) off, fresh (control) | 32.5% | 26 | 0.299 | 12 | 0/200 |
+| Haiku | (c) on | 72.5% | 11 | 0.672 | 12 | 154/200 (77.0%) |
+| Sonnet | (a) off, original | 7.5% | 37 | 0.033 | 13 | 0/200 |
+| Sonnet | (b) off, fresh (control) | 52.5% | 19 | 0.545 | 22 | 0/200 |
+| Sonnet | (c) on | 72.5% | 11 | 0.619 | 8 | 0/200 |
+
+Majority-vote changes between (b) and (c): Haiku 12 records (6 out-to-in, 6 in-to-out); Sonnet 14
+records (0 out-to-in, 14 in-to-out). For Sonnet the thinking-on arm contained no thinking (brief
+005), so (b) and (c) differ in the request setting only. No gold records are among the selected ones.
+
+**Code:** `sarc score --thinking-test <model>` now compares three arms, and stops if the arms differ
+in prompt, criteria, output schema or effort, or if (a) and (b) differ in any setting.
+
+**Checks**
+- [x] Estimate committed before any run (e591346); spend above; month to date US$19.43, under US$30.
+- [x] 20 control runs with manifests; nothing from `results/raw/` or `data/` tracked.
+- [x] Three-arm table in `SUMMARY.md`, which states that (b) vs (c) isolates the setting. Frozen
+  inputs unchanged: no diff from 3fba8a2 in `packages/core`, `criteria/`, `gold/`, the existing
+  manifests or the error exports. The "Error categories" section is unchanged, and so are all
+  earlier (a) and (c) figures.
+- Every figure in the table above was recomputed from the raw batch results by a separate script that
+  shares no code with the scorer (not committed); all match. Input tokens per record are identical in
+  all ten thinking-off runs, for all 80 records.
+- Typecheck and 114 tests pass.
+
+**Anything unexpected**
+1. **Sonnet's fresh thinking-off runs screened in more records than its original ones**, with the same
+   settings and inputs. Majority vote: 22 of 40 against 13 (11 records out-to-in, 2 in-to-out).
+   Single decisions: 110 of 200 against 78, nearly all of the gap on the ERJ subset (82 of 135
+   against 53; JAHA 28 of 65 against 25). Haiku shows no such gap (79 of 200 against 78). Prompt,
+   criteria and schema hashes, the model name returned and the service tier are the same. Cause not known.
+2. **The control does not remove one difference: the date.** Arms (a) and (c) ran on 2026-12-13 and
+   (b) on 2026-12-19. Given point 1, Sonnet's (b) vs (c) difference could include whatever moved (b)
+   away from (a). `SUMMARY.md` gives the run dates and says the date is not controlled for. Running
+   (b) and (c) again at the same time would remove it; by the costs in briefs 005 and 007 that is
+   about US$0.65. Not done (outside this brief).
+
+**Decisions needed (owner)**
+1. Whether the (b) vs (c) result goes in the write-up, and how, given point 2.
+2. Whether to test Sonnet with a setting that forces it to reason (separate decision).
+3. Whether to rerun (b) and (c) side by side to remove the date difference.
 
 ## Review (Claude chat fills in)
 
