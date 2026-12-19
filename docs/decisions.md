@@ -343,3 +343,44 @@ Template:
   - *Alternatives:* report the thinking test as is, or drop it; drop Claude-vs-team; a smaller FP set,
     or agent-drafted categories for owner review.
 - **Decided by:** owner (options and recommendations proposed by agent)
+
+## 2026-12-15 — Contamination-check pools
+- **Decision:** cutaneous review evaluated on its PubMed string **without** the review's filters
+  (68 records, 6 included); hypophysitis recall measured against the **102** included studies in its
+  rebuilt pool, with the 6 out-of-pool PubMed studies screened as hard cases.
+  - *Why:* the filtered cutaneous pool (15 records) is too small to say anything about work saved;
+    the hypophysitis rule matches the approach used for JAHA.
+  - *Alternatives:* filtered pool of 15; count the 6 out-of-pool hypophysitis studies in recall.
+- **Decided by:** owner (options and recommendations proposed by agent)
+
+## 2026-12-19 — Error categorisation method
+- **Decision:** the 250 error rows are categorised row by row in a Claude Sheet. Claude chat proposes a
+  category with its evidence (the review rule, the abstract read from the local PubMed cache, a
+  confidence level); the owner accepts or changes each one. The 142 no-abstract pass-through rows
+  were labelled "abstract lacks detail" in one decision. Categories go back into the 9 CSVs in
+  `results/error-analysis/` when the walk-through is finished.
+  - *Why:* the owner is not a trained systematic reviewer and wanted each row explained against the
+    review's rules rather than judged cold.
+  - *Write-up wording:* "categories proposed by Claude, checked and decided by the owner". Note the
+    bias risk: Claude is judging Claude's errors, so suggestions may lean towards excusing the model.
+  - *Alternatives:* owner categorises alone (brief 005 answer); agent-only categories.
+  - *Done 2026-12-19:* all 250 rows decided; categories and short notes (own words, no abstract
+    text) written into the 9 per-run CSVs (new `note` column) and into
+    `results/error-analysis/categories-2026-12-19.csv`. Caution: `sarc score` rewrites the per-run
+    CSVs, so re-scoring those 9 runs would blank the categories; the combined file is the master
+    until `score` is changed to keep existing categories.
+- **Decided by:** owner (method proposed by agent)
+
+## 2026-12-19 — Pending criteria wording change: language rule (apply after brief 007)
+- **Decision:** spell out the English-language rule in both criteria files. Five wrong keeps so far
+  were non-English papers with an English abstract (French, German, Russian), four of them JAHA.
+  - Proposed `detail` for I1 in `criteria/jaha-2021.yaml`: "The paper itself must be in English, or
+    an English translation of the whole paper must exist. An English abstract on a paper in another
+    language does not count. PubMed marks such records 'English Abstract' and gives the paper's
+    language; exclude when the record shows the paper is not in English."
+  - Proposed `detail` for I1 in `criteria/erj-2022.yaml`: the same, without the translation clause.
+  - Check while applying: that the screening prompt shows each record's language field.
+- **Timing:** not applied yet. Brief 007 needs the frozen inputs unchanged (same rules as the brief
+  004 runs), so this goes in after 007, bundled with any other wording fixes from the error
+  categorisation, as a new criteria version re-run on both reviews.
+- **Decided by:** owner (proposed by agent)

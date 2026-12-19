@@ -49,12 +49,10 @@ PMIDs 28032842, 20943117, 21825853, 10080848, 4608759, 4879970 are in PubMed but
 The review also searched Embase and Scopus and screened reference lists, which likely found them.
 As with JAHA's 3, they are outside the recall denominator and could be screened as hard cases.
 
-## Decisions needed (owner)
+## Decisions (owner, 2026-12-15)
 
-1. **Cutaneous pool:** with the review's filters (15 records, faithful but tiny) or without (68)?
-   Recall is 6/6 either way; only the unfiltered pool can say anything about work saved.
-2. **Hypophysitis recall denominator:** the 102 included studies in the rebuilt pool (recommended,
-   consistent with JAHA), with the 6 out-of-pool studies as hard cases.
-3. **Owner check of the criteria files** (`criteria/cutaneous-2026.yaml`, `criteria/hypophysitis-2026.yaml`),
-   especially which rules are abstract-stage. The prompt `screen-v1` stays frozen; these reviews use it
-   unchanged.
+1. **Cutaneous pool:** the review's PubMed string **without** its filters: 68 records, 6 included.
+   *Why:* recall is 6/6 either way; only the larger pool can say anything about work saved.
+2. **Hypophysitis recall denominator:** the **102** included studies in the rebuilt pool; the 6
+   in-PubMed studies outside it are screened separately as hard cases (as with JAHA).
+3. Criteria files: still to be checked by the owner before brief 006 runs.

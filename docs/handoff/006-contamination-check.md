@@ -1,5 +1,5 @@
 # 006 — Contamination check: fetch and screen the two post-cutoff reviews
-Status: draft (waiting for owner decisions in gold/search-coverage-2026.md; run in January 2027)
+Status: ready after the owner checks the two criteria files (run in January 2027)
 Phase: 5
 Written by: Claude chat, 2026-12-14
 
@@ -20,8 +20,9 @@ knowledge cutoff: cutaneous sarcoidosis treatment (`cutaneous-2026`) and sarcoid
 ## Steps
 
 1. Pinned pools: `sarc fetch --review cutaneous-2026` and `--review hypophysitis-2026`.
-   The cutaneous YAML has `pubmed_filters`; apply them or not per the owner's decision (pool of 15 or 68).
-   Expected counts on 2026-12-14: hypophysitis 399 (102 gold found); cutaneous 15 or 68 (6 found).
+   Cutaneous: **do not apply** `pubmed_filters` (`pubmed_filters_applied: false`; owner decision
+   2026-12-15). Expected counts on 2026-12-14: hypophysitis 399 (102 gold found); cutaneous 68 (6 found).
+   Hypophysitis recall denominator: the 102 gold PMIDs in the pool (owner decision 2026-12-15).
    Record any differences; don't "fix" them.
 2. Hard-case sets: hypophysitis out-of-pool gold (PMIDs 28032842, 20943117, 21825853, 10080848,
    4608759, 4879970), screened with hypophysitis rules.

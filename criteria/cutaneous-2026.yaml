@@ -25,6 +25,7 @@ search:
   strategy_text: data/sources/ActaDv-106-0490-s0001.pdf   # local only (git-ignored)
   pubmed_query: criteria/search/cutaneous-2026.pubmed.txt
   pubmed_filters: 'humans[mh] AND (english[la] OR german[la]) AND clinical trial[pt]'   # "Humans; English or German; Clinical Trial"
+  pubmed_filters_applied: false   # owner decision 2026-12-15: evaluate on the unfiltered pool (68 records)
   pubmed_date_limit: '("1000/01/01"[edat] : "2025/01/31"[edat])'
   coverage_2026_12_14:
     with_filters: { records: 15, included_found: 6, included_total: 6 }

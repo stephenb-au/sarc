@@ -1,43 +1,43 @@
 # Error analysis for jaha-2021-sonnet-5-5-abs-vote5-54a3f13a. All false negatives (FN); false positives (FP) as a random sample of up to 40 (seed 20261213).
-# category (owner fills in): abstract lacks detail; criteria ambiguous; study design mislabelled; mixed population; not in English; model error; reviewer judgement; other
-pmid,year,publication_types,decision,score,rule_ids,gold,error_type,category
-1894867,1991,Journal Article,include,72.4,I2 I3 I5,no,FP,
-1915455,1991,Journal Article,include,85,I2 I3 I4 I5,no,FP,
-2629269,1989,Comparative Study; English Abstract; Journal Article,unsure,49,I1 I3 I5,no,FP,
-3757563,1986,"Journal Article; Research Support, U.S. Gov't, P.H.S.",include,49.4,I2 I3 I5,no,FP,
-3906901,1985,Journal Article; Review,include (pass-through),,,no,FP,
-4911655,1970,Journal Article,include (pass-through),,,no,FP,
-5044487,1972,Journal Article,include (pass-through),,,no,FP,
-5354878,1969,Case Reports; Journal Article,include (pass-through),,,no,FP,
-5510788,1970,Journal Article,include (pass-through),,,no,FP,
-5789854,1969,Journal Article,include (pass-through),,,no,FP,
-8483000,1993,Journal Article,unsure,22.2,I2 I3 I5,no,FP,
-8950063,1996,"Journal Article; Research Support, Non-U.S. Gov't; Review",unsure,22.6,I3 I4 I5,no,FP,
-9110911,1997,"Journal Article; Research Support, U.S. Gov't, P.H.S.; Review",include (pass-through),,,no,FP,
-12352128,2002,Case Reports; Journal Article,include (pass-through),,,no,FP,
-12657436,2003,English Abstract; Journal Article,unsure,28.4,E1 I1 I2 I3 I5,no,FP,
-12843216,2003,Evaluation Study; Journal Article; Validation Study,unsure,31,I3 I5,no,FP,
-14620165,2003,Journal Article,unsure,39,E1 I2 I5,no,FP,
-15119697,2004,Journal Article,unsure,33,I3 I5,no,FP,
-18032765,2007,"Journal Article; Research Support, N.I.H., Extramural; Review",include (pass-through),,,no,FP,
-19736585,2009,Case Reports; Letter,include (pass-through),,,no,FP,
-20445184,2010,Case Reports; Journal Article,include (pass-through),,,no,FP,
-21081735,2010,Case Reports; Journal Article,include (pass-through),,,no,FP,
-21156719,2011,Case Reports; Journal Article,include (pass-through),,,no,FP,
-22411943,2012,Case Reports; Journal Article; Review,include (pass-through),,,no,FP,
-22564580,2012,Journal Article,unsure,26.8,E1 I3 I5,no,FP,
-24168907,2014,Case Reports; Journal Article,include (pass-through),,,no,FP,
-25150491,2014,Case Reports; Letter,include (pass-through),,,no,FP,
-25223127,2014,Case Reports; Journal Article,include (pass-through),,,no,FP,
-26578651,2016,Case Reports; Journal Article,include (pass-through),,,no,FP,
-27546780,2016,Case Reports; Letter,include (pass-through),,,no,FP,
-28109920,2017,"Journal Article; Research Support, Non-U.S. Gov't",unsure,35,I2 I3 I5,no,FP,
-28204445,2017,Case Reports; Journal Article,include (pass-through),,,no,FP,
-28392046,2017,Journal Article; Multicenter Study,unsure,30,I2 I5,no,FP,
-28566197,2017,Journal Article,include,93,I1 I2 I3 I4 I5,no,FP,
-28822108,2017,Journal Article,unsure,41,I5,no,FP,
-29231290,2018,Journal Article,unsure,39,I3 I5,no,FP,
-31597819,2019,Journal Article; Practice Guideline,include (pass-through),,,no,FP,
-31713658,2020,"Case Reports; Journal Article; Research Support, Non-U.S. Gov't",include (pass-through),,,no,FP,
-32122700,2020,Journal Article,unsure,37,I3 I5,no,FP,
-32830024,2020,Case Reports; Letter,include (pass-through),,,no,FP,
+# category (owner decided 2026-12-19; proposed by Claude chat, see docs/decisions.md): abstract lacks detail; criteria ambiguous; study design mislabelled; mixed population; not in English; model error; reviewer judgement; would pass a human first screen; other
+pmid,year,publication_types,decision,score,rule_ids,gold,error_type,category,note
+1894867,1991,Journal Article,include,72.4,I2 I3 I5,no,FP,would pass a human first screen,"7 patients; mostly antiarrhythmic therapy, steroid data thin"
+1915455,1991,Journal Article,include,85,I2 I3 I4 I5,no,FP,abstract lacks detail,suspected cardiac involvement; outcomes not quantified
+2629269,1989,Comparative Study; English Abstract; Journal Article,unsure,49,I1 I3 I5,no,FP,not in English,"Russian paper, English abstract only; model noted Russian but kept"
+3757563,1986,"Journal Article; Research Support, U.S. Gov't, P.H.S.",include,49.4,I2 I3 I5,no,FP,mixed population,diagnosis study; only 4 treated; some diagnoses revised to other conditions
+3906901,1985,Journal Article; Review,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+4911655,1970,Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+5044487,1972,Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+5354878,1969,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+5510788,1970,Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+5789854,1969,Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+8483000,1993,Journal Article,unsure,22.2,I2 I3 I5,no,FP,mixed population,general sarcoidosis; only 8 cardiac
+8950063,1996,"Journal Article; Research Support, Non-U.S. Gov't; Review",unsure,22.6,I3 I4 I5,no,FP,abstract lacks detail,narrative review that also uses authors' own cases; original data unclear
+9110911,1997,"Journal Article; Research Support, U.S. Gov't, P.H.S.; Review",include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+12352128,2002,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+12657436,2003,English Abstract; Journal Article,unsure,28.4,E1 I1 I2 I3 I5,no,FP,not in English,"French paper, English abstract only; also mixed population (7 of 50 cardiac)"
+12843216,2003,Evaluation Study; Journal Article; Validation Study,unsure,31,I3 I5,no,FP,model error,only post-treatment outcome is PET change; all three models noted it yet chose unsure
+14620165,2003,Journal Article,unsure,39,E1 I2 I5,no,FP,mixed population,general sarcoidosis on steroids; cardiac subgroup
+15119697,2004,Journal Article,unsure,33,I3 I5,no,FP,abstract lacks detail,VT mechanisms; no drug treatment data; same study as row 130
+18032765,2007,"Journal Article; Research Support, N.I.H., Extramural; Review",include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+19736585,2009,Case Reports; Letter,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+20445184,2010,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+21081735,2010,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+21156719,2011,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+22411943,2012,Case Reports; Journal Article; Review,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+22564580,2012,Journal Article,unsure,26.8,E1 I3 I5,no,FP,criteria ambiguous,post-transplant outcomes; same study as row 80
+24168907,2014,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+25150491,2014,Case Reports; Letter,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+25223127,2014,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+26578651,2016,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+27546780,2016,Case Reports; Letter,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+28109920,2017,"Journal Article; Research Support, Non-U.S. Gov't",unsure,35,I2 I3 I5,no,FP,model error,outcomes only blood flow/inflammation on PET; known or suspected CS
+28204445,2017,Case Reports; Journal Article,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+28392046,2017,Journal Article; Multicenter Study,unsure,30,I2 I5,no,FP,mixed population,"refractory sarcoidosis, heart one of several organs"
+28566197,2017,Journal Article,include,93,I1 I2 I3 I4 I5,no,FP,would pass a human first screen,diagnostic criteria may not be HRS 2014 or JMHW
+28822108,2017,Journal Article,unsure,41,I5,no,FP,model error,outcome is steroid dose; models noted it yet chose unsure
+29231290,2018,Journal Article,unsure,39,I3 I5,no,FP,abstract lacks detail,treatment not described
+31597819,2019,Journal Article; Practice Guideline,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+31713658,2020,"Case Reports; Journal Article; Research Support, Non-U.S. Gov't",include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design
+32122700,2020,Journal Article,unsure,37,I3 I5,no,FP,model error,"mostly diagnosed only after transplant, so not treated for CS; model noted it yet chose unsure"
+32830024,2020,Case Reports; Letter,include (pass-through),,,no,FP,abstract lacks detail,no abstract; kept automatically by design

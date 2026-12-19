@@ -1,0 +1,252 @@
+# Owner-decided error categories for the 9 brief-005 exports (FP rows are a random sample of up to 40 per run). Kept separately because `sarc score` rewrites the per-run CSVs.
+run_id,pmid,error_type,category,note
+erj-2022-sonnet-5-5-title-20261213-090558Z,25062558,FN,criteria ambiguous,
+jaha-2021-on-jaha-2021-hard-cases-haiku-5-5-abs-vote5-635863e1,32184028,FN,abstract lacks detail,no treatment info
+jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-vote5-32aafb58,32184028,FN,abstract lacks detail,no treatment info
+erj-2022-opus-5-5-abs-20261213-212852Z,30412710,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,30412777,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,30412777,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,6999312,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,24724370,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,24724370,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,9914958,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,6688135,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,7653931,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,7808987,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,7808987,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,22337329,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,6803716,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,9381070,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,6721321,FP,not in English,French discussion paper; also a review
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,7049996,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,21547484,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,12535829,FP,mixed population,CS vs giant cell myocarditis (look-alike)
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,6432826,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,25411254,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,27828754,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,22411943,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,28934844,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,30885423,FP,mixed population,"general sarcoidosis, not cardiac"
+erj-2022-opus-5-5-abs-20261213-212852Z,30015582,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,23233756,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-title-20261213-090558Z,23233756,FP,abstract lacks detail,title-only run; no abstract in PubMed either
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,25447668,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,16415205,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,27828751,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,25527698,FP,would pass a human first screen,
+erj-2022-opus-5-5-abs-20261213-212852Z,24450522,FP,would pass a human first screen,
+erj-2022-opus-5-5-abs-20261213-212852Z,6881041,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,29231290,FP,abstract lacks detail,treatment data not described
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,18853062,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,25833081,FP,model error,
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,20445184,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,27428321,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,23498675,FP,mixed population,suspected CS; most patients had no cardiac involvement
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,31235064,FP,model error,"pathology study; 22 of 25 diagnosed only after transplant, so no CS treatment possible"
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,10491505,FP,abstract lacks detail,
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,17823671,FP,model error,outcome is haemodynamics during dental extraction; model said it likely fails yet chose unsure
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,21205717,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-title-20261213-090558Z,26809438,FP,abstract lacks detail,title-only run; no abstract in PubMed either
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,15534072,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,19380011,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,28438355,FP,mixed population,definite + suspected CS vs dilated cardiomyopathy (look-alike)
+erj-2022-opus-5-5-abs-20261213-212852Z,4013969,FP,mixed population,sarcoidosis screening study; cardiac involvement only possible in some
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,24169440,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,21496164,FP,would pass a human first screen,
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,25762035,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,30815833,FP,mixed population,"suspected CS, not confirmed"
+erj-2022-opus-5-5-abs-20261213-212852Z,25591138,FP,mixed population,"general sarcoidosis, not cardiac"
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,20123854,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,11343676,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,11343676,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,23928368,FP,mixed population,"heart failure/LVAD cohort; unexplained granulomatous myocarditis, infection excluded (look-alike)"
+erj-2022-opus-5-5-abs-20261213-212852Z,26090647,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,23953552,FP,criteria ambiguous,"steroids are post-transplant maintenance, not treatment of CS in the native heart; unwritten rule"
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,12062749,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,18852359,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,18852359,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,21163450,FP,model error,only outcome is PET change; compares with dilated cardiomyopathy (look-alike)
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,24819193,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,15553305,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,15781746,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,11914265,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,11914265,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,15956140,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,22812589,FP,abstract lacks detail,treatment not mentioned
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,22812589,FP,abstract lacks detail,treatment not mentioned
+erj-2022-opus-5-5-abs-20261213-212852Z,26272522,FP,mixed population,unexplained cardiomyopathy; sarcoidosis vs nongranulomatous inflammation (look-alike)
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,27865201,FP,mixed population,general sarcoidosis vs healthy controls
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,28343598,FP,mixed population,"suspected CS, not confirmed"
+erj-2022-opus-5-5-abs-20261213-212852Z,20397288,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,22564580,FP,criteria ambiguous,post-transplant outcomes; explanted hearts showed sarcoidosis and giant cell cardiomyopathy (look-alike)
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,28770463,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,11059615,FP,model error,lab marker only; compared with other heart diseases
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,10802022,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,21700089,FP,mixed population,granulomatous VT; TB vs sarcoidosis (look-alike)
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,16315784,FP,would pass a human first screen,
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,24168907,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-title-20261213-090558Z,25865230,FP,abstract lacks detail,title-only run; no abstract in PubMed
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,30236386,FP,mixed population,"non-ischaemic VT; sarcoidosis ~3%, mostly dilated cardiomyopathy (look-alike)"
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,20156617,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,11877369,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,11877369,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,27621357,FP,study design mislabelled,systematic review/meta-analysis; E2 excludes reviews
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,21193539,FP,abstract lacks detail,treatment not stated
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,28823747,FP,mixed population,"suspected CS, not confirmed"
+erj-2022-opus-5-5-abs-20261213-212852Z,29610956,FP,abstract lacks detail,treatment not stated; JAHA reviewers included this study (JAHA gold); missed by our JAHA PubMed search
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,32476922,FP,mixed population,diagnostic-method study; scans for suspected CS
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,24879453,FP,would pass a human first screen,relates scans to immunosuppressive treatment response; needs full text
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,31722624,FP,mixed population,"general sarcoidosis (22% cardiac); corticotropin, not conventional immunosuppressant"
+erj-2022-opus-5-5-abs-20261213-212852Z,27354042,FP,abstract lacks detail,patient count not given
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,27354042,FP,abstract lacks detail,patient count not given
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,28967698,FP,mixed population,pulmonary sarcoidosis; cardiac involvement only in some
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,28940781,FP,mixed population,RV scar VT: ARVC vs CS vs unknown cause (look-alike)
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,21051390,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,30413656,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,30413656,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-title-20261213-090558Z,30413656,FP,abstract lacks detail,title-only run; no abstract; likely commentary
+erj-2022-opus-5-5-abs-20261213-212852Z,7320964,FP,abstract lacks detail,"observations and advice, no treatment results"
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,3843135,FP,model error,narrative overview; model recognised it yet chose unsure
+erj-2022-sonnet-5-5-title-20261213-090558Z,1344060,FP,abstract lacks detail,title-only run; no abstract
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,6659836,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,6659836,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-title-20261213-090558Z,6659836,FP,abstract lacks detail,title-only run; no abstract; 5 patients per title
+erj-2022-opus-5-5-abs-20261213-212852Z,9110911,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,3906901,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,23705573,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,19854726,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,18228021,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,18228021,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,28750467,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,30466859,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,26973088,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,25719182,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,23355135,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-title-20261213-090558Z,25447669,FP,criteria ambiguous,"Letter; same research-letter ambiguity as row 2 (model kept a letter here, excluded one there)"
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,26671936,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,23361861,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-opus-5-5-abs-20261213-212852Z,23791597,FP,abstract lacks detail,no abstract; kept automatically by design
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,23038089,FP,model error,lab marker only
+erj-2022-opus-5-5-abs-20261213-212852Z,3757563,FP,mixed population,diagnosis study; only 4 treated; some diagnoses revised to other conditions
+erj-2022-haiku-5-5-abs-vote5-2d7f8fef,15119697,FP,abstract lacks detail,VT mechanisms; no drug treatment data
+erj-2022-sonnet-5-5-abs-vote5-abeb2a63,25527825,FP,abstract lacks detail,ablation outcomes; drug treatment not described
+jaha-2021-opus-5-5-abs-20261213-212902Z,27408844,FP,would pass a human first screen,
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,6359528,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,4911655,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,14655479,FP,not in English,"German discussion piece, English abstract only"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,5510788,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,28462614,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,3900937,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,9138764,FP,not in English,"French paper, English abstract only; Haiku noted French but kept"
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,7027376,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,7049996,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,2629269,FP,not in English,"Russian paper, English abstract only; model noted Russian but kept"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,12657436,FP,not in English,"French paper, English abstract only; also mixed population (7 of 50 cardiac)"
+jaha-2021-opus-5-5-abs-20261213-212902Z,31720924,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,21547484,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,5354878,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,6432826,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,19797455,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,29860431,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,22411943,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,28491641,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,28491641,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,31120540,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,30885423,FP,mixed population,"general sarcoidosis, not cardiac"
+jaha-2021-opus-5-5-abs-20261213-212902Z,14090397,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,25150491,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,28913789,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,23500259,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,27828751,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,32946452,FP,reviewer judgement,"157 patients, relapse and death outcomes; entered PubMed 3-4 weeks before review's last search"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,28566197,FP,would pass a human first screen,diagnostic criteria may not be HRS 2014 or JMHW
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,8950063,FP,abstract lacks detail,narrative review that also uses authors' own cases; original data unclear
+jaha-2021-opus-5-5-abs-20261213-212902Z,27614001,FP,would pass a human first screen,"WASOG criteria, not HRS or JMHW; full-text exclusion"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,29231290,FP,abstract lacks detail,treatment not described
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,17875065,FP,model error,only 4 cardiac patients; model noted four but missed the under-5 rule
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,14620165,FP,mixed population,general sarcoidosis on steroids; cardiac subgroup
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,29619923,FP,would pass a human first screen,
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,20445184,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,31713658,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,11343665,FP,model error,only outcome is MRI change after 1 month
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,32578957,FP,mixed population,suspected CS; diagnostic criteria study
+jaha-2021-opus-5-5-abs-20261213-212902Z,19208587,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,6502935,FP,mixed population,pulmonary sarcoidosis; mostly mitral valve findings
+jaha-2021-opus-5-5-abs-20261213-212902Z,28392046,FP,mixed population,"refractory sarcoidosis, heart one of several organs"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,28392046,FP,mixed population,"refractory sarcoidosis, heart one of several organs"
+jaha-2021-opus-5-5-abs-20261213-212902Z,31862334,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,18852359,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,12843216,FP,model error,only post-treatment outcome is PET change; all three models noted it yet chose unsure
+jaha-2021-opus-5-5-abs-20261213-212902Z,12843216,FP,model error,only post-treatment outcome is PET change; all three models noted it yet chose unsure
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,12843216,FP,model error,only post-treatment outcome is PET change; all three models noted it yet chose unsure
+jaha-2021-opus-5-5-abs-20261213-212902Z,15553305,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,16717157,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,11914265,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,15956140,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,21156719,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,21156719,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,26272522,FP,mixed population,unexplained cardiomyopathy; sarcoidosis vs nongranulomatous inflammation (look-alike)
+jaha-2021-opus-5-5-abs-20261213-212902Z,20397288,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,22564580,FP,criteria ambiguous,post-transplant outcomes; same study as row 80
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,21081735,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,21081735,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,31597819,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,31597819,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,26578651,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,11059615,FP,model error,lab marker only; same study as row 82
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,10802022,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,10802022,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,26120779,FP,mixed population,only 4 of 16 cardiac; mostly neurosarcoidosis
+jaha-2021-opus-5-5-abs-20261213-212902Z,32694353,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,5789854,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,5789854,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,8047724,FP,model error,1 patient + review of 9 published cases; model recognised design yet chose unsure
+jaha-2021-opus-5-5-abs-20261213-212902Z,25223127,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,25223127,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,12352128,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,28109920,FP,model error,outcomes only blood flow/inflammation on PET; known or suspected CS
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,28109920,FP,model error,outcomes only blood flow/inflammation on PET; known or suspected CS
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,16315784,FP,would pass a human first screen,
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,27546780,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,24168907,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,24168907,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,24168907,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,14199290,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,7809494,FP,would pass a human first screen,survey pooled with 70 literature cases
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,24879453,FP,would pass a human first screen,same study as row 97
+jaha-2021-opus-5-5-abs-20261213-212902Z,24307261,FP,would pass a human first screen,
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,27354042,FP,abstract lacks detail,patient count not given
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,26438771,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,1915455,FP,abstract lacks detail,suspected cardiac involvement; outcomes not quantified
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,4818140,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,4818140,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,32122700,FP,model error,"mostly diagnosed only after transplant, so not treated for CS; model noted it yet chose unsure"
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,8299266,FP,mixed population,"early-onset childhood sarcoidosis (likely Blau syndrome, a genetic look-alike); multisystem"
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,8893389,FP,model error,3 patients + literature review; model noted three but missed the under-5 rule
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,19736585,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,14160326,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,9110911,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,18032765,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,3906901,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,28822108,FP,model error,outcome is steroid dose; models noted it yet chose unsure
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,28822108,FP,model error,outcome is steroid dose; models noted it yet chose unsure
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,30825644,FP,abstract lacks detail,outcomes mostly treatment changes; qualifying outcomes not stated
+jaha-2021-opus-5-5-abs-20261213-212902Z,27886616,FP,would pass a human first screen,
+jaha-2021-opus-5-5-abs-20261213-212902Z,12652246,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,19854726,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,30466859,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,1894867,FP,would pass a human first screen,"7 patients; mostly antiarrhythmic therapy, steroid data thin"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,1894867,FP,would pass a human first screen,"7 patients; mostly antiarrhythmic therapy, steroid data thin"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,8483000,FP,mixed population,general sarcoidosis; only 8 cardiac
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,16088654,FP,model error,"general treatment overview, not a study; model recognised it yet chose unsure"
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,28204445,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,32830024,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,26452631,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-opus-5-5-abs-20261213-212902Z,26671936,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,26209113,FP,would pass a human first screen,"outcomes analysed by troponin, not by treatment"
+jaha-2021-opus-5-5-abs-20261213-212902Z,15486407,FP,mixed population,"diagnostic study of sarcoidosis patients, not all cardiac"
+jaha-2021-opus-5-5-abs-20261213-212902Z,3757563,FP,mixed population,diagnosis study; only 4 treated; some diagnoses revised to other conditions
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,3757563,FP,mixed population,diagnosis study; only 4 treated; some diagnoses revised to other conditions
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,5044487,FP,abstract lacks detail,no abstract; kept automatically by design
+jaha-2021-haiku-5-5-abs-vote5-e4dd1e68,15119697,FP,abstract lacks detail,VT mechanisms; no drug treatment data; same study as row 130
+jaha-2021-sonnet-5-5-abs-vote5-54a3f13a,15119697,FP,abstract lacks detail,VT mechanisms; no drug treatment data; same study as row 130
