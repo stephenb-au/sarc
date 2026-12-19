@@ -1,6 +1,6 @@
 // Error-analysis rows: every missed gold record (FN) and a reproducible sample of false positives.
 import { samplePmids } from "@sarc/core";
-import { csvLine } from "./csv.ts";
+import { csvLine, parseCsv } from "./csv.ts";
 import { isIncluded, type ScoredRecord } from "./metrics.ts";
 
 export const ERROR_CATEGORIES = [
@@ -11,8 +11,13 @@ export const ERROR_CATEGORIES = [
   "not in English",
   "model error",
   "reviewer judgement",
+  "would pass a human first screen",
   "other",
 ] as const;
+export type ErrorCategory = (typeof ERROR_CATEGORIES)[number];
+
+/** Notes starting with this mark no-abstract records that passed through unscreened. */
+export const NO_ABSTRACT_NOTE = "no abstract; kept automatically by design";
 
 export const FP_SAMPLE_SIZE = 40;
 export const FP_SAMPLE_SEED = 20261213;
@@ -64,28 +69,134 @@ export function errorRows(records: readonly ScoredRecord[], gold: ReadonlySet<st
   };
 }
 
-const HEADER = ["pmid", "year", "publication_types", "decision", "score", "rule_ids", "gold", "error_type", "category"];
+// ---------- Categories and notes (decided by the owner) ----------
 
-function commentLines(id: string): string[] {
+/** What the owner decided about one error row. Blank strings mean "nothing recorded". */
+export interface Annotation {
+  category: ErrorCategory | "";
+  note: string;
+}
+
+/** One row of a per-run export or of a master file (results/error-analysis/categories-<date>.csv). */
+export interface AnnotatedRow extends Annotation {
+  /** Master files only; "" in a per-run export. */
+  runId: string;
+  pmid: string;
+  errorType: string;
+}
+
+export type Annotations = ReadonlyMap<string, Annotation>;
+
+export const annotationKey = (pmid: string, errorType: string) => `${pmid} ${errorType}`;
+
+/** Read the category and note columns of an export or master file. Throws on a category that is not in the list. */
+export function parseAnnotations(text: string, file: string): AnnotatedRow[] {
+  const body = text.replace(/^(?:#.*(?:\r?\n|$))+/, "");
+  return parseCsv(body).map((r) => {
+    const category = r.category ?? "";
+    if (!r.pmid || !r.error_type) throw new Error(`${file}: a row has no pmid or error_type.`);
+    if (category !== "" && !(ERROR_CATEGORIES as readonly string[]).includes(category)) {
+      throw new Error(`${file}: unknown category "${category}" for PMID ${r.pmid}. Use one of: ${ERROR_CATEGORIES.join("; ")}.`);
+    }
+    return { runId: r.run_id ?? "", pmid: r.pmid, errorType: r.error_type, category: category as ErrorCategory | "", note: r.note ?? "" };
+  });
+}
+
+export interface MergedAnnotations {
+  annotations: Map<string, Annotation>;
+  /** Annotated rows that are not among the new rows, so the export can no longer hold them. */
+  dropped: { pmid: string; errorType: string; inMaster: boolean }[];
+  /** Rows where the master replaced a different, non-blank value in the per-run file. */
+  overridden: { pmid: string; errorType: string }[];
+}
+
+/**
+ * Categories and notes for a new export. Sources are applied in order: the existing per-run file, then
+ * the master rows for this run (oldest first). A later value wins; a blank never erases a value.
+ */
+export function mergeAnnotations(rows: readonly Pick<ErrorRow, "pmid" | "errorType">[], existing: readonly AnnotatedRow[], master: readonly AnnotatedRow[]): MergedAnnotations {
+  const all = new Map<string, Annotation & { pmid: string; errorType: string; inMaster: boolean }>();
+  const apply = (source: readonly AnnotatedRow[], inMaster: boolean) => {
+    for (const r of source) {
+      if (!r.category && !r.note) continue;
+      const key = annotationKey(r.pmid, r.errorType);
+      const old = all.get(key);
+      all.set(key, { pmid: r.pmid, errorType: r.errorType, category: r.category || (old?.category ?? ""), note: r.note || (old?.note ?? ""), inMaster });
+    }
+  };
+  apply(existing, false);
+  const before = new Map(all);
+  apply(master, true);
+
+  const current = new Set(rows.map((r) => annotationKey(r.pmid, r.errorType)));
+  const out: MergedAnnotations = { annotations: new Map(), dropped: [], overridden: [] };
+  for (const [key, { pmid, errorType, category, note, inMaster }] of all) {
+    if (!current.has(key)) {
+      out.dropped.push({ pmid, errorType, inMaster });
+      continue;
+    }
+    out.annotations.set(key, { category, note });
+    const old = before.get(key);
+    if (old && ((old.category && old.category !== category) || (old.note && old.note !== note))) out.overridden.push({ pmid, errorType });
+  }
+  return out;
+}
+
+export interface CategoryCounts {
+  id: string;
+  /** Per error type: rows per category, rows still uncategorised, and the no-abstract part of "abstract lacks detail". */
+  byType: Record<"FN" | "FP", { rows: number; categories: Record<ErrorCategory, number>; uncategorised: number; noAbstract: number }>;
+}
+
+/** Count categories in one run's export. Null when no row has a category yet. */
+export function countCategories(id: string, rows: readonly AnnotatedRow[]): CategoryCounts | null {
+  if (!rows.some((r) => r.category)) return null;
+  const count = (errorType: "FN" | "FP") => {
+    const own = rows.filter((r) => r.errorType === errorType);
+    return {
+      rows: own.length,
+      categories: Object.fromEntries(ERROR_CATEGORIES.map((c) => [c, own.filter((r) => r.category === c).length])) as Record<ErrorCategory, number>,
+      uncategorised: own.filter((r) => !r.category).length,
+      noAbstract: own.filter((r) => r.category === "abstract lacks detail" && r.note.startsWith(NO_ABSTRACT_NOTE)).length,
+    };
+  };
+  return { id, byType: { FN: count("FN"), FP: count("FP") } };
+}
+
+// ---------- CSV exports ----------
+
+const HEADER = ["pmid", "year", "publication_types", "decision", "score", "rule_ids", "gold", "error_type", "category", "note"];
+
+/** Owner input for an export: categories and notes by row, and the date of the master file they came from. */
+export interface OwnerInput {
+  annotations: Annotations;
+  decidedOn: string | null;
+}
+const NO_INPUT: OwnerInput = { annotations: new Map(), decidedOn: null };
+
+function commentLines(id: string, decidedOn: string | null): string[] {
+  const who = decidedOn ? `owner decided ${decidedOn}; proposed by Claude chat, see docs/decisions.md` : "owner fills in";
   return [
     `# Error analysis for ${id}. All false negatives (FN); false positives (FP) as a random sample of up to ${FP_SAMPLE_SIZE} (seed ${FP_SAMPLE_SEED}).`,
-    `# category (owner fills in): ${ERROR_CATEGORIES.join("; ")}`,
+    `# category (${who}): ${ERROR_CATEGORIES.join("; ")}`,
   ];
 }
 
-/** Committed CSV: identifiers, metadata and decisions only (no titles, abstracts or reasons). */
-export function errorCsv(id: string, rows: readonly ErrorRow[]): string {
-  const lines = rows.map((r) =>
-    csvLine([r.pmid, r.year, r.publicationTypes.join("; "), r.decision, r.score === null ? "" : Math.round(r.score * 10) / 10, r.ruleIds.join(" "), r.gold ? "yes" : "no", r.errorType, ""]),
-  );
-  return [...commentLines(id), csvLine(HEADER), ...lines].join("\n") + "\n";
+function rowFields(r: ErrorRow, annotations: Annotations) {
+  const a = annotations.get(annotationKey(r.pmid, r.errorType));
+  return [r.pmid, r.year, r.publicationTypes.join("; "), r.decision, r.score === null ? "" : Math.round(r.score * 10) / 10, r.ruleIds.join(" "), r.gold ? "yes" : "no", r.errorType, a?.category, a?.note];
+}
+
+/** Committed CSV: identifiers, metadata, decisions and the owner's categories (no titles, abstracts or reasons). */
+export function errorCsv(id: string, rows: readonly ErrorRow[], owner: OwnerInput = NO_INPUT): string {
+  return [...commentLines(id, owner.decidedOn), csvLine(HEADER), ...rows.map((r) => csvLine(rowFields(r, owner.annotations)))].join("\n") + "\n";
 }
 
 /** Local CSV (git-ignored): the same rows plus Claude's reason and the record title. */
-export function errorCsvLocal(id: string, rows: readonly ErrorRow[], extra: (pmid: string) => { reason: string; title: string }): string {
+export function errorCsvLocal(id: string, rows: readonly ErrorRow[], extra: (pmid: string) => { reason: string; title: string }, owner: OwnerInput = NO_INPUT): string {
   const lines = rows.map((r) => {
     const e = extra(r.pmid);
-    return csvLine([r.pmid, r.year, r.publicationTypes.join("; "), r.decision, r.score === null ? "" : Math.round(r.score * 10) / 10, r.ruleIds.join(" "), r.gold ? "yes" : "no", r.errorType, "", e.reason, e.title]);
+    return csvLine([...rowFields(r, owner.annotations), e.reason, e.title]);
   });
-  return [...commentLines(id), "# LOCAL ONLY: contains titles and model reasons. Never commit.", csvLine([...HEADER, "reason", "title"]), ...lines].join("\n") + "\n";
+  return [...commentLines(id, owner.decidedOn), "# LOCAL ONLY: contains titles and model reasons. Never commit.", csvLine([...HEADER, "reason", "title"]), ...lines].join("\n") + "\n";
 }

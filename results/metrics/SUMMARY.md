@@ -157,6 +157,30 @@ two full-text lists. Claude's list is the records it screened in. Mean of runs: 
 | jaha-2021 | opus-5-5 (1 run) | all records | 787 | n/a | n/a | 0.147 | 0.201 |
 | jaha-2021 | opus-5-5 (1 run) | shared scope | 719 | n/a | n/a | 0.133 | 0.185 |
 
+## Error categories
+
+Each row of an error export is one record in one run, so the same study can be counted under several runs.
+
+- FN (missed gold records) are all listed; FP (kept records not in the gold list) are a random sample of up to 40 per run.
+- Categories were proposed by Claude chat and decided by the owner (see `docs/decisions.md`).
+- "abstract lacks detail" includes the no-abstract records kept automatically; the last column gives that part separately (notes starting "no abstract; kept automatically by design").
+
+| Id | Type | Rows | abstract lacks detail | criteria ambiguous | study design mislabelled | mixed population | not in English | model error | reviewer judgement | would pass a human first screen | other | of "abstract lacks detail": no abstract, kept automatically |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `erj-2022-haiku-5-5-abs-vote5-2d7f8fef` | FP | 40 | 24 | 1 | 1 | 10 | 1 | 3 | 0 | 0 | 0 | 22 |
+| `erj-2022-opus-5-5-abs-20261213-212852Z` | FP | 40 | 31 | 1 | 0 | 6 | 0 | 0 | 0 | 2 | 0 | 26 |
+| `erj-2022-sonnet-5-5-abs-vote5-abeb2a63` | FP | 40 | 30 | 0 | 0 | 3 | 0 | 4 | 0 | 3 | 0 | 26 |
+| `erj-2022-sonnet-5-5-title-20261213-090558Z` | FN | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `erj-2022-sonnet-5-5-title-20261213-090558Z` | FP | 7 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `jaha-2021-haiku-5-5-abs-vote5-e4dd1e68` | FP | 40 | 20 | 0 | 0 | 5 | 2 | 7 | 1 | 5 | 0 | 17 |
+| `jaha-2021-on-jaha-2021-hard-cases-haiku-5-5-abs-vote5-635863e1` | FN | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-vote5-32aafb58` | FN | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `jaha-2021-opus-5-5-abs-20261213-212902Z` | FP | 40 | 28 | 0 | 0 | 4 | 0 | 3 | 0 | 5 | 0 | 28 |
+| `jaha-2021-sonnet-5-5-abs-vote5-54a3f13a` | FP | 40 | 27 | 1 | 0 | 4 | 2 | 4 | 0 | 2 | 0 | 23 |
+| **Total** | FN | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Total** | FP | 247 | 166 | 4 | 1 | 32 | 5 | 21 | 1 | 17 | 0 | 142 |
+| **Total** | FN + FP | 250 | 168 | 5 | 1 | 32 | 5 | 21 | 1 | 17 | 0 | 142 |
+
 ## Single runs
 
 <details>

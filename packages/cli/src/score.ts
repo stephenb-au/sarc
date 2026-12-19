@@ -2,21 +2,26 @@
 // (results/raw/<run-id>/decisions.jsonl) and the local PubMed cache. No Claude API calls.
 // Writes results/metrics/<id>.json (numbers and ids only), results/error-analysis/<id>.csv
 // (no titles or reasons), a local copy with titles and reasons under results/raw/error-analysis/,
-// and regenerates results/metrics/SUMMARY.md.
+// and regenerates results/metrics/SUMMARY.md. Categories and notes the owner added to an export are kept:
+// they are carried over from the existing file and from results/error-analysis/categories-*.csv (the master).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { sha256, type DecisionRecord } from "@sarc/core";
 import {
   buildSetMetrics,
   consistency,
+  countCategories,
   errorCsv,
   errorCsvLocal,
   humanAgreement,
   inSharedScope,
   majorityVote,
+  mergeAnnotations,
+  parseAnnotations,
   renderSummary,
   spread,
   teamAgreement,
+  type AnnotatedRow,
   type ErrorRow,
   type HumanMetricsFile,
   type MetricsFile,
@@ -147,15 +152,45 @@ function setMetrics(ctx: Ctx, id: string, review: string, poolName: string, mode
     },
     errorFile,
   });
-  writeErrorFiles(root, id, errorRows, (p) => ({ reason: reasons.get(p) ?? "", title: meta.get(p)!.title }));
+  writeErrorFiles(ctx, id, errorRows, (p) => ({ reason: reasons.get(p) ?? "", title: meta.get(p)!.title }));
   return metrics;
 }
 
-function writeErrorFiles(root: string, id: string, rows: ErrorRow[], extra: (pmid: string) => { reason: string; title: string }) {
-  mkdirSync(join(root, "results", "error-analysis"), { recursive: true });
+const errorDir = (root: string) => join(root, "results", "error-analysis");
+
+/** Master category rows for one run, oldest file first, and the date of the newest file that has any. */
+function masterAnnotations(root: string, id: string): { rows: AnnotatedRow[]; decidedOn: string | null } {
+  const rows: AnnotatedRow[] = [];
+  let decidedOn: string | null = null;
+  for (const f of readdirSync(errorDir(root)).filter((f) => /^categories-.*\.csv$/.test(f)).sort()) {
+    const own = parseAnnotations(readFileSync(join(errorDir(root), f), "utf8"), f).filter((r) => r.runId === id);
+    rows.push(...own);
+    if (own.some((r) => r.category)) decidedOn = /\d{4}-\d{2}-\d{2}/.exec(f)?.[0] ?? decidedOn;
+  }
+  return { rows, decidedOn };
+}
+
+function exportAnnotations(root: string, id: string): AnnotatedRow[] {
+  const file = join(errorDir(root), `${id}.csv`);
+  return existsSync(file) ? parseAnnotations(readFileSync(file, "utf8"), `${id}.csv`) : [];
+}
+
+function writeErrorFiles({ root, log }: Ctx, id: string, rows: ErrorRow[], extra: (pmid: string) => { reason: string; title: string }) {
+  mkdirSync(errorDir(root), { recursive: true });
   mkdirSync(join(root, "results", "raw", "error-analysis"), { recursive: true });
-  writeFileSync(join(root, "results", "error-analysis", `${id}.csv`), errorCsv(id, rows));
-  writeFileSync(join(root, "results", "raw", "error-analysis", `${id}.csv`), errorCsvLocal(id, rows, extra));
+  const master = masterAnnotations(root, id);
+  const merged = mergeAnnotations(rows, exportAnnotations(root, id), master.rows);
+  const list = (xs: { pmid: string; errorType: string }[]) => xs.map((x) => `${x.pmid} (${x.errorType})`).join(", ");
+  const warnDropped = (inMaster: boolean, where: string) => {
+    const gone = merged.dropped.filter((d) => d.inMaster === inMaster);
+    if (gone.length) log(`WARNING: ${id}: ${gone.length} categorised row(s) are no longer in the error export: ${list(gone)}. ${where}`);
+  };
+  warnDropped(true, "Their categories are still in the master file (results/error-analysis/categories-*.csv).");
+  warnDropped(false, "Their categories were only in the previous version of this export; recover them from git if it was committed.");
+  if (merged.overridden.length) log(`WARNING: ${id}: the master file replaced a different category or note on ${merged.overridden.length} row(s): ${list(merged.overridden)}.`);
+  const owner = { annotations: merged.annotations, decidedOn: master.decidedOn };
+  writeFileSync(join(errorDir(root), `${id}.csv`), errorCsv(id, rows, owner));
+  writeFileSync(join(root, "results", "raw", "error-analysis", `${id}.csv`), errorCsvLocal(id, rows, extra, owner));
 }
 
 function printSet(id: string, s: SetMetrics) {
@@ -318,5 +353,9 @@ export function writeSummary(root: string) {
   const files = readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
     .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as MetricsFile);
-  writeFileSync(join(dir, "SUMMARY.md"), renderSummary(files));
+  const categories = files.flatMap((f) => {
+    const counts = f.kind === "run" || f.kind === "vote" ? countCategories(f.id, exportAnnotations(root, f.id)) : null;
+    return counts ? [counts] : [];
+  });
+  writeFileSync(join(dir, "SUMMARY.md"), renderSummary(files, categories));
 }

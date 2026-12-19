@@ -1,4 +1,4 @@
 # Error analysis for jaha-2021-on-jaha-2021-hard-cases-sonnet-5-5-abs-20261213-090538Z. All false negatives (FN); false positives (FP) as a random sample of up to 40 (seed 20261213).
-# category (owner fills in): abstract lacks detail; criteria ambiguous; study design mislabelled; mixed population; not in English; model error; reviewer judgement; other
-pmid,year,publication_types,decision,score,rule_ids,gold,error_type,category
-32184028,2020,"Clinical Trial; Journal Article; Research Support, Non-U.S. Gov't",exclude,8,I3 I5,yes,FN,
+# category (owner fills in): abstract lacks detail; criteria ambiguous; study design mislabelled; mixed population; not in English; model error; reviewer judgement; would pass a human first screen; other
+pmid,year,publication_types,decision,score,rule_ids,gold,error_type,category,note
+32184028,2020,"Clinical Trial; Journal Article; Research Support, Non-U.S. Gov't",exclude,8,I3 I5,yes,FN,,

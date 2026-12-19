@@ -1,15 +1,15 @@
 # Error analysis for jaha-2021-sonnet-5-5-title-20261213-090617Z. All false negatives (FN); false positives (FP) as a random sample of up to 40 (seed 20261213).
-# category (owner fills in): abstract lacks detail; criteria ambiguous; study design mislabelled; mixed population; not in English; model error; reviewer judgement; other
-pmid,year,publication_types,decision,score,rule_ids,gold,error_type,category
-609164,1977,Case Reports; English Abstract; Journal Article,unsure,50,I1 I2 I3 I5 E1,no,FP,
-1067032,1976,Journal Article,unsure,55,I4 I5 E1,no,FP,
-3542169,1986,Case Reports; Journal Article; Review,unsure,15,E1 I4,no,FP,
-4728123,1973,Journal Article,unsure,40,I2 I3 I5 E1,no,FP,
-4818140,1974,Journal Article,unsure,55,I2 I3 I4 I5 E1,no,FP,
-5151906,1971,Journal Article,unsure,12,I2 I5 E1,no,FP,
-5652477,1968,Journal Article,unsure,50,I4 I5 E1,no,FP,
-11817132,2001,Journal Article,unsure,25,I1 E1 I5,no,FP,
-13954645,1963,Journal Article,unsure,15,E1 I4 I5,no,FP,
-14090397,1964,Journal Article,unsure,45,I2 I3 I4 I5 E1,no,FP,
-25865230,2015,Case Reports; Journal Article,unsure,40,I2 I3 I5 E1,no,FP,
-31954655,2020,Comparative Study; Letter,unsure,40,I4 I5 E1,no,FP,
+# category (owner fills in): abstract lacks detail; criteria ambiguous; study design mislabelled; mixed population; not in English; model error; reviewer judgement; would pass a human first screen; other
+pmid,year,publication_types,decision,score,rule_ids,gold,error_type,category,note
+609164,1977,Case Reports; English Abstract; Journal Article,unsure,50,I1 I2 I3 I5 E1,no,FP,,
+1067032,1976,Journal Article,unsure,55,I4 I5 E1,no,FP,,
+3542169,1986,Case Reports; Journal Article; Review,unsure,15,E1 I4,no,FP,,
+4728123,1973,Journal Article,unsure,40,I2 I3 I5 E1,no,FP,,
+4818140,1974,Journal Article,unsure,55,I2 I3 I4 I5 E1,no,FP,,
+5151906,1971,Journal Article,unsure,12,I2 I5 E1,no,FP,,
+5652477,1968,Journal Article,unsure,50,I4 I5 E1,no,FP,,
+11817132,2001,Journal Article,unsure,25,I1 E1 I5,no,FP,,
+13954645,1963,Journal Article,unsure,15,E1 I4 I5,no,FP,,
+14090397,1964,Journal Article,unsure,45,I2 I3 I4 I5 E1,no,FP,,
+25865230,2015,Case Reports; Journal Article,unsure,40,I2 I3 I5 E1,no,FP,,
+31954655,2020,Comparative Study; Letter,unsure,40,I4 I5 E1,no,FP,,

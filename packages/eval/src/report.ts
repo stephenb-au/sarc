@@ -1,7 +1,7 @@
 // Metric files (results/metrics/*.json, numbers and ids only) and the generated SUMMARY.md.
 import { teamAgreement, humanAgreement } from "./agreement.ts";
 import type { Consistency } from "./consistency.ts";
-import { errorRows, type RecordMeta } from "./error-analysis.ts";
+import { ERROR_CATEGORIES, errorRows, FP_SAMPLE_SIZE, NO_ABSTRACT_NOTE, type CategoryCounts, type RecordMeta } from "./error-analysis.ts";
 import { evaluate, evaluateExcludingPassThrough, type Evaluation, type ScoredRecord } from "./metrics.ts";
 import type { Spread } from "./stats.ts";
 import type { ThinkingComparison } from "./thinking.ts";
@@ -151,7 +151,30 @@ const head = (cells: string[]) => [row(cells), row(cells.map(() => "---"))];
 const short = (model: string) => model.replace(/^claude-/, "");
 const setLabel = (review: string, pool: string) => (pool === review ? review : `${review} rules on ${pool}`);
 
-export function renderSummary(files: readonly MetricsFile[]): string {
+function errorCategorySection(counts: readonly CategoryCounts[]): string[] {
+  const out = ["## Error categories", ""];
+  if (!counts.length) return [...out, "No errors categorised yet.", ""];
+  const types = ["FN", "FP"] as const;
+  type Counts = CategoryCounts["byType"]["FN"];
+  const anyUncategorised = counts.some((c) => types.some((t) => c.byType[t].uncategorised > 0));
+  const cells = (c: Counts) => [c.rows, ...ERROR_CATEGORIES.map((k) => c.categories[k]), ...(anyUncategorised ? [c.uncategorised] : []), c.noAbstract];
+  const sum = (parts: Counts[]) => parts.map(cells).reduce((a, b) => a.map((x, i) => x + b[i]!));
+  out.push(
+    "Each row of an error export is one record in one run, so the same study can be counted under several runs.",
+    "",
+    "- FN (missed gold records) are all listed; FP (kept records not in the gold list) are a random sample of up to " + FP_SAMPLE_SIZE + " per run.",
+    "- Categories were proposed by Claude chat and decided by the owner (see `docs/decisions.md`).",
+    `- "abstract lacks detail" includes the no-abstract records kept automatically; the last column gives that part separately (notes starting "${NO_ABSTRACT_NOTE}").`,
+    "",
+    ...head(["Id", "Type", "Rows", ...ERROR_CATEGORIES, ...(anyUncategorised ? ["not categorised yet"] : []), "of \"abstract lacks detail\": no abstract, kept automatically"]),
+  );
+  for (const c of counts) for (const t of types) if (c.byType[t].rows) out.push(row([`\`${c.id}\``, t, ...cells(c.byType[t])]));
+  for (const t of types) out.push(row(["**Total**", t, ...sum(counts.map((c) => c.byType[t]))]));
+  out.push(row(["**Total**", "FN + FP", ...sum(counts.flatMap((c) => types.map((t) => c.byType[t])))]), "");
+  return out;
+}
+
+export function renderSummary(files: readonly MetricsFile[], categories: readonly CategoryCounts[] = []): string {
   const byId = (a: { id: string }, b: { id: string }) => a.id.localeCompare(b.id);
   const runs = files.filter((f): f is RunMetricsFile => f.kind === "run").sort(byId);
   const votes = files.filter((f): f is VoteMetricsFile => f.kind === "vote").sort(byId);
@@ -340,6 +363,8 @@ export function renderSummary(files: readonly MetricsFile[]): string {
     }
     out.push("");
   }
+
+  out.push(...errorCategorySection([...categories].sort(byId)));
 
   out.push("## Single runs", "");
   if (!runs.length) out.push("No runs scored yet.", "");

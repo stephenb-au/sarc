@@ -384,3 +384,19 @@ Template:
   004 runs), so this goes in after 007, bundled with any other wording fixes from the error
   categorisation, as a new criteria version re-run on both reviews.
 - **Decided by:** owner (proposed by agent)
+
+## 2026-12-19 — Brief 008: `score` keeps the owner's error categories
+- **Decision:** `sarc score` carries `category` and `note` over when it rewrites an error export, from the
+  existing per-run file and then from `results/error-analysis/categories-*.csv` (the master; later files
+  win). `SUMMARY.md` gains an "Error categories" table. This removes the caution in the "Error
+  categorisation method" entry above: re-scoring no longer blanks categories.
+  - *Why:* the owner's 250 decisions must survive re-scoring, and be rebuildable from one file.
+  - *Implementation choices (agent):* a blank never erases a value; an unknown category stops the
+    command; categorised rows that leave an export, and values the master replaces, are logged with the
+    run and PMIDs; the summary counts from the per-run exports.
+  - *Alternatives:* counting straight from the master (the table could then disagree with the exports);
+    keeping rows that left the sample in the export (it would no longer be the stated random sample).
+  - *Checked:* the 9 categorised exports are byte-identical after re-scoring; totals match the master;
+    all other exports re-scored for the new `note` column, with no metric changed. No API calls.
+  - Open for the owner: whether to also show counts by distinct study (188 PMIDs).
+- **Decided by:** requirements by the brief (Claude chat, for the owner); implementation by agent

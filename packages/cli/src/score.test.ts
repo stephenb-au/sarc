@@ -90,4 +90,57 @@ describe("sarc score", () => {
   it("--runs refuses runs from different models", () => {
     expect(() => scoreRuns(ctx(), ["run-a", "run-s"])).toThrow(/differs .* in model/);
   });
+
+  describe("owner categories", () => {
+    const file = (name: string) => join(root, "results", "error-analysis", name);
+    const read = (name: string) => readFileSync(file(name), "utf8");
+    const scoreLogged = (id: string) => {
+      const logged: string[] = [];
+      scoreRun({ root, log: (m) => logged.push(m) }, id);
+      return logged;
+    };
+    const HEAD = "run_id,pmid,error_type,category,note\n";
+
+    it("re-scoring keeps categories and notes already in the per-run file", () => {
+      writeRun("run-k", "claude-haiku-5-5", (i) => (i === 0 ? ["include", 90] : i === 2 ? ["unsure", 50] : ["exclude", 10]));
+      scoreRun(ctx(), "run-k");
+      const blank = read("run-k.csv");
+      const filled = blank.replace(new RegExp(`^(${P(2)},.*,FP),,$`, "m"), '$1,mixed population,"synthetic note, with comma"');
+      expect(filled).not.toBe(blank);
+      writeFileSync(file("run-k.csv"), filled);
+      expect(scoreLogged("run-k")).toEqual([]);
+      expect(read("run-k.csv")).toBe(filled);
+    });
+
+    it("the master files fill a blank per-run file; the later file wins; SUMMARY.md counts them", () => {
+      writeRun("run-m", "claude-haiku-5-5", (i) => (i === 0 ? ["include", 90] : i === 2 ? ["unsure", 50] : ["exclude", 10]));
+      scoreRun(ctx(), "run-m");
+      writeFileSync(file("categories-2030-01-02.csv"), `# later\n${HEAD}run-m,${P(2)},FP,model error,later note\n`);
+      writeFileSync(file("categories-2030-01-01.csv"), `# earlier\n${HEAD}run-m,${P(1)},FN,criteria ambiguous,\nrun-m,${P(2)},FP,other,earlier note\nrun-other,${P(19)},FP,other,\n`);
+      expect(scoreLogged("run-m")).toEqual([]);
+      const csv = read("run-m.csv");
+      expect(csv).toContain("# category (owner decided 2030-01-02;");
+      expect(csv).toMatch(new RegExp(`^${P(1)},.*,FN,criteria ambiguous,$`, "m"));
+      expect(csv).toMatch(new RegExp(`^${P(2)},.*,FP,model error,later note$`, "m"));
+      expect(csv).toMatch(new RegExp(`^${P(19)},.*,FP,,$`, "m"));
+      const summary = readFileSync(join(root, "results", "metrics", "SUMMARY.md"), "utf8");
+      expect(summary).toContain("## Error categories");
+      // Rows, the nine categories in order, not categorised yet, no abstract.
+      expect(summary).toContain("| `run-m` | FN | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |");
+      expect(summary).toContain("| `run-m` | FP | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |");
+    });
+
+    it("reports categorised rows that disappear, naming the run and PMIDs", () => {
+      const decide = (extra: number) => (i: number): [DecisionRecord["decision"], number] => (i === 0 ? ["include", 90] : i === extra ? ["unsure", 50] : ["exclude", 10]);
+      writeRun("run-d", "claude-haiku-5-5", decide(5));
+      scoreRun(ctx(), "run-d");
+      writeFileSync(file("run-d.csv"), read("run-d.csv").replace(new RegExp(`^(${P(5)},.*,FP),,$`, "m"), "$1,other,"));
+      writeFileSync(file("categories-2030-01-03.csv"), `${HEAD}run-d,${P(7)},FP,other,\n`);
+      writeRun("run-d", "claude-haiku-5-5", decide(6));
+      const logged = scoreLogged("run-d");
+      expect(logged).toHaveLength(2);
+      expect(logged[0]).toMatch(new RegExp(`WARNING: run-d: 1 categorised row.*${P(7)} \\(FP\\).*still in the master`));
+      expect(logged[1]).toMatch(new RegExp(`WARNING: run-d: 1 categorised row.*${P(5)} \\(FP\\).*recover them from git`));
+    });
+  });
 });
