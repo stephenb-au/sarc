@@ -124,6 +124,27 @@ in prompt, criteria, output schema or effort, or if (a) and (b) differ in any se
 2. Whether to test Sonnet with a setting that forces it to reason (separate decision).
 3. Whether to rerun (b) and (c) side by side to remove the date difference.
 
+### Follow-up: both arms rerun side by side (owner's go-ahead, 2026-12-19)
+
+Decision 3 above: the owner chose to rerun. Plan, committed before any run:
+- Five new thinking-off runs **(d)** and five new thinking-on runs **(e)** per set, on the same pinned
+  records, with the same frozen inputs and the settings of (b) and (c). Within each set the two arms
+  are submitted alternately (off, on, on, off, ...), so both cover the same period.
+- **(d) vs (e) is the comparison that isolates the setting**, whatever it shows. (a), (b) and (c) stay
+  reported as they are. No further reruns under this brief.
+
+Estimates (from `--estimate`; 5 runs per cell; expected / ceiling, US$):
+
+| Set | (d) off | (e) on |
+|---|---|---|
+| Haiku, ERJ subset (28) | 0.011 / 0.021 | 0.018 / 0.027 |
+| Haiku, JAHA subset (12) | 0.005 / 0.008 | 0.008 / 0.011 |
+| Sonnet, ERJ subset (27) | 0.213 / 0.403 | 0.223 / 0.414 |
+| Sonnet, JAHA subset (13) | 0.104 / 0.181 | 0.109 / 0.186 |
+
+Total, 40 runs: US$0.69 expected, US$1.25 ceiling. Month to date before: US$19.43; at the ceiling
+US$20.68, under the US$30 line.
+
 ## Review (Claude chat fills in)
 
 _Pending._
