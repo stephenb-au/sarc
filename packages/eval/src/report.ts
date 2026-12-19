@@ -1,7 +1,7 @@
 // Metric files (results/metrics/*.json, numbers and ids only) and the generated SUMMARY.md.
 import { teamAgreement, humanAgreement } from "./agreement.ts";
 import type { Consistency } from "./consistency.ts";
-import { ERROR_CATEGORIES, errorRows, FP_SAMPLE_SIZE, NO_ABSTRACT_NOTE, type CategoryCounts, type RecordMeta } from "./error-analysis.ts";
+import { countStudies, ERROR_CATEGORIES, errorRows, FP_SAMPLE_SIZE, NO_ABSTRACT_NOTE, type CategoryCounts, type Counts, type RecordMeta } from "./error-analysis.ts";
 import { evaluate, evaluateExcludingPassThrough, type Evaluation, type ScoredRecord } from "./metrics.ts";
 import type { Spread } from "./stats.ts";
 import type { ThinkingComparison } from "./thinking.ts";
@@ -155,12 +155,13 @@ function errorCategorySection(counts: readonly CategoryCounts[]): string[] {
   const out = ["## Error categories", ""];
   if (!counts.length) return [...out, "No errors categorised yet.", ""];
   const types = ["FN", "FP"] as const;
-  type Counts = CategoryCounts["byType"]["FN"];
   const anyUncategorised = counts.some((c) => types.some((t) => c.byType[t].uncategorised > 0));
   const cells = (c: Counts) => [c.rows, ...ERROR_CATEGORIES.map((k) => c.categories[k]), ...(anyUncategorised ? [c.uncategorised] : []), c.noAbstract];
   const sum = (parts: Counts[]) => parts.map(cells).reduce((a, b) => a.map((x, i) => x + b[i]!));
   out.push(
     "Each row of an error export is one record in one run, so the same study can be counted under several runs.",
+    "The \"Distinct studies\" lines count each study (PMID) once across these runs. A study with different",
+    "categories, or with both error types, in different runs counts once under each.",
     "",
     "- FN (missed gold records) are all listed; FP (kept records not in the gold list) are a random sample of up to " + FP_SAMPLE_SIZE + " per run.",
     "- Categories were proposed by Claude chat and decided by the owner (see `docs/decisions.md`).",
@@ -170,7 +171,10 @@ function errorCategorySection(counts: readonly CategoryCounts[]): string[] {
   );
   for (const c of counts) for (const t of types) if (c.byType[t].rows) out.push(row([`\`${c.id}\``, t, ...cells(c.byType[t])]));
   for (const t of types) out.push(row(["**Total**", t, ...sum(counts.map((c) => c.byType[t]))]));
-  out.push(row(["**Total**", "FN + FP", ...sum(counts.flatMap((c) => types.map((t) => c.byType[t])))]), "");
+  out.push(row(["**Total**", "FN + FP", ...sum(counts.flatMap((c) => types.map((t) => c.byType[t])))]));
+  const annotated = counts.flatMap((c) => c.annotated);
+  for (const t of types) out.push(row(["**Distinct studies**", t, ...cells(countStudies(annotated.filter((r) => r.errorType === t)))]));
+  out.push(row(["**Distinct studies**", "FN or FP", ...cells(countStudies(annotated))]), "");
   return out;
 }
 

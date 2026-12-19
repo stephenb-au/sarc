@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { annotationKey, countCategories, ERROR_CATEGORIES, errorCsv, errorCsvLocal, errorRows, mergeAnnotations, NO_ABSTRACT_NOTE, parseAnnotations } from "./error-analysis.ts";
+import { annotationKey, countCategories, countStudies, ERROR_CATEGORIES, errorCsv, errorCsvLocal, errorRows, mergeAnnotations, NO_ABSTRACT_NOTE, parseAnnotations } from "./error-analysis.ts";
 import type { ScoredRecord } from "./metrics.ts";
 
 const rec = (pmid: string, decision: ScoredRecord["decision"]): ScoredRecord => ({ pmid, source: "model", decision, score: 42.5, criteria: ["I2", "E1"] });
@@ -64,5 +64,12 @@ describe("owner categories and notes", () => {
     expect(c.byType.FP).toMatchObject({ rows: 3, uncategorised: 1, noAbstract: 1 });
     expect(c.byType.FP.categories["abstract lacks detail"]).toBe(2);
     expect(countCategories("y", [ann("1", "FP", "")])).toBeNull();
+  });
+
+  it("distinct studies: a study in several runs counts once, and once under each category it was given", () => {
+    const c = countStudies([ann("1", "FP", "other"), ann("1", "FP", "other"), ann("2", "FP", "other"), ann("2", "FP", "model error"), ann("1", "FN", "other")]);
+    expect(c.rows).toBe(2);
+    expect(c.categories.other).toBe(2);
+    expect(c.categories["model error"]).toBe(1);
   });
 });

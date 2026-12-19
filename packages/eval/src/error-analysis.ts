@@ -142,26 +142,38 @@ export function mergeAnnotations(rows: readonly Pick<ErrorRow, "pmid" | "errorTy
   return out;
 }
 
+/** Rows (or distinct studies) per category, still uncategorised, and the no-abstract part of "abstract lacks detail". */
+export interface Counts {
+  rows: number;
+  categories: Record<ErrorCategory, number>;
+  uncategorised: number;
+  noAbstract: number;
+}
+
 export interface CategoryCounts {
   id: string;
-  /** Per error type: rows per category, rows still uncategorised, and the no-abstract part of "abstract lacks detail". */
-  byType: Record<"FN" | "FP", { rows: number; categories: Record<ErrorCategory, number>; uncategorised: number; noAbstract: number }>;
+  annotated: readonly AnnotatedRow[];
+  byType: Record<"FN" | "FP", Counts>;
+}
+
+function countBy(rows: readonly AnnotatedRow[], size: (rows: readonly AnnotatedRow[]) => number): Counts {
+  return {
+    rows: size(rows),
+    categories: Object.fromEntries(ERROR_CATEGORIES.map((c) => [c, size(rows.filter((r) => r.category === c))])) as Record<ErrorCategory, number>,
+    uncategorised: size(rows.filter((r) => !r.category)),
+    noAbstract: size(rows.filter((r) => r.category === "abstract lacks detail" && r.note.startsWith(NO_ABSTRACT_NOTE))),
+  };
 }
 
 /** Count categories in one run's export. Null when no row has a category yet. */
 export function countCategories(id: string, rows: readonly AnnotatedRow[]): CategoryCounts | null {
   if (!rows.some((r) => r.category)) return null;
-  const count = (errorType: "FN" | "FP") => {
-    const own = rows.filter((r) => r.errorType === errorType);
-    return {
-      rows: own.length,
-      categories: Object.fromEntries(ERROR_CATEGORIES.map((c) => [c, own.filter((r) => r.category === c).length])) as Record<ErrorCategory, number>,
-      uncategorised: own.filter((r) => !r.category).length,
-      noAbstract: own.filter((r) => r.category === "abstract lacks detail" && r.note.startsWith(NO_ABSTRACT_NOTE)).length,
-    };
-  };
-  return { id, byType: { FN: count("FN"), FP: count("FP") } };
+  const count = (errorType: "FN" | "FP") => countBy(rows.filter((r) => r.errorType === errorType), (x) => x.length);
+  return { id, annotated: rows, byType: { FN: count("FN"), FP: count("FP") } };
 }
+
+/** The same counts over distinct PMIDs: a study counts once per cell, however many runs it appears in. */
+export const countStudies = (rows: readonly AnnotatedRow[]): Counts => countBy(rows, (x) => new Set(x.map((r) => r.pmid)).size);
 
 // ---------- CSV exports ----------
 

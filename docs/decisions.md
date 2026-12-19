@@ -400,3 +400,12 @@ Template:
     all other exports re-scored for the new `note` column, with no metric changed. No API calls.
   - Open for the owner: whether to also show counts by distinct study (188 PMIDs).
 - **Decided by:** requirements by the brief (Claude chat, for the owner); implementation by agent
+
+## 2026-12-19 — Error categories also counted by distinct study
+- **Decision:** the "Error categories" table in `SUMMARY.md` shows distinct studies as well as rows
+  (250 rows, 188 studies: 2 FN, 186 FP). Closes the open question in the brief 008 entry above.
+  - *Why:* the same study can appear in several runs' exports, so row counts alone count it repeatedly.
+  - *Implementation (agent):* a study given different categories in different runs would count once under
+    each; none is at present.
+  - *Alternatives:* rows only.
+- **Decided by:** owner (option proposed by the brief)

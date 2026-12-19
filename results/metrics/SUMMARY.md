@@ -160,6 +160,8 @@ two full-text lists. Claude's list is the records it screened in. Mean of runs: 
 ## Error categories
 
 Each row of an error export is one record in one run, so the same study can be counted under several runs.
+The "Distinct studies" lines count each study (PMID) once across these runs. A study with different
+categories, or with both error types, in different runs counts once under each.
 
 - FN (missed gold records) are all listed; FP (kept records not in the gold list) are a random sample of up to 40 per run.
 - Categories were proposed by Claude chat and decided by the owner (see `docs/decisions.md`).
@@ -180,6 +182,9 @@ Each row of an error export is one record in one run, so the same study can be c
 | **Total** | FN | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | **Total** | FP | 247 | 166 | 4 | 1 | 32 | 5 | 21 | 1 | 17 | 0 | 142 |
 | **Total** | FN + FP | 250 | 168 | 5 | 1 | 32 | 5 | 21 | 1 | 17 | 0 | 142 |
+| **Distinct studies** | FN | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **Distinct studies** | FP | 186 | 119 | 3 | 1 | 27 | 5 | 16 | 1 | 14 | 0 | 104 |
+| **Distinct studies** | FN or FP | 188 | 120 | 4 | 1 | 27 | 5 | 16 | 1 | 14 | 0 | 104 |
 
 ## Single runs
 

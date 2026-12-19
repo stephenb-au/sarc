@@ -104,8 +104,9 @@ The owner has categorised all 250 error rows from the 9 brief-005 exports (decid
   it covers to update the table.
 
 **Owner decisions**
-- Should `SUMMARY.md` also show counts by distinct study? The 250 rows cover 188 distinct PMIDs
-  (confirmed). Not added. The table says the same study can be counted under several runs. Every
-  study has the same category wherever it appears, so a per-study table would need no tie-break rule.
+- Should `SUMMARY.md` also show counts by distinct study? **Answered 2026-12-19: yes, added.** Three
+  "Distinct studies" lines (FN, FP, either) sit under the row totals: 188 studies, 2 FN and 186 FP. They
+  match a separate count from the master file. No study has more than one category. 111 tests pass
+  (1 more than above).
 
 ## Review (Claude chat fills in)
