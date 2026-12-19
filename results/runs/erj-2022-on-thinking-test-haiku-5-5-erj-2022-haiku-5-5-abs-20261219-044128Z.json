@@ -1,0 +1,143 @@
+{
+  "runId": "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044128Z",
+  "createdAt": "2026-12-19T04:41:28.098Z",
+  "finishedAt": "2026-12-19T04:47:04.878Z",
+  "wallTimeSeconds": 337,
+  "review": "erj-2022",
+  "mode": "abstract",
+  "model": "claude-haiku-5-5",
+  "settings": {
+    "model": "claude-haiku-5-5",
+    "thinking": "off",
+    "effort": "medium",
+    "maxTokens": 1024,
+    "cacheTtl": "1h",
+    "thinkingParam": {
+      "type": "disabled"
+    },
+    "api": "message-batches",
+    "structuredOutput": "output_config.format json_schema"
+  },
+  "selection": {
+    "poolFile": "gold/pools/thinking-test-haiku-5-5-erj-2022.pmids.txt",
+    "poolSha256": "841bdc28621b20efce46401a1cc231d952e2d5071c90f9447ca2ea4fa565adfc",
+    "poolSize": 28,
+    "excludeGold": false,
+    "goldExcluded": 0,
+    "sample": null,
+    "seed": null,
+    "extraPmidsFile": null,
+    "extraPmidsSha256": null,
+    "extraPmids": 0,
+    "selected": 28,
+    "selectedSha256": "c656f5466d4e9fbdd3994510df1f5c3b74aa5191dc8a56e02292792849d0f44c",
+    "selectedPmids": [
+      "2298084",
+      "3044050",
+      "6721321",
+      "7670335",
+      "10426842",
+      "10958238",
+      "12868351",
+      "15881279",
+      "16696528",
+      "16813054",
+      "18020492",
+      "18652410",
+      "19548047",
+      "20665393",
+      "22926904",
+      "26311504",
+      "26359191",
+      "26554778",
+      "26666961",
+      "26874704",
+      "27516457",
+      "27613395",
+      "27862596",
+      "28330653",
+      "29335272",
+      "29358190",
+      "30327697",
+      "31124970"
+    ]
+  },
+  "prompt": {
+    "templateFile": "packages/core/prompts/screen-v1.md",
+    "templateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "775c0be854f8fa439459bfa624f84a4d7bf4b6004a5afc23fd3926d23ad84e79",
+    "stages": [
+      "abstract"
+    ],
+    "ruleIds": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "E1",
+      "E2",
+      "E3"
+    ]
+  },
+  "criteria": {
+    "file": "criteria/erj-2022.yaml",
+    "sha256": "ef1dcf402e92e6facd98786421770add476fac6e8fa00faa92d8fea30fa11c0f"
+  },
+  "outputSchemaSha256": "0e5ff29c28f58d1b5e3cf3c35f8c15f8160a723fb1c2ef633e9deaf593d7bdd2",
+  "parserVersion": 3,
+  "batches": [
+    {
+      "round": 1,
+      "batchId": "msgbatch_01BnfddVqy4WhD5JEho7G7Ax",
+      "requests": 28,
+      "submittedAt": "2026-12-19T04:41:28.859Z",
+      "endedAt": "2026-12-19T04:47:04.864Z",
+      "requestCounts": {
+        "processing": 0,
+        "succeeded": 28,
+        "errored": 0,
+        "canceled": 0,
+        "expired": 0
+      }
+    }
+  ],
+  "records": {
+    "selected": 28,
+    "sent": 28,
+    "passedThrough": 0,
+    "validFirstTry": 28,
+    "retried": 0,
+    "failedAfterRetry": 0,
+    "sentAttempts": 28
+  },
+  "failures": [],
+  "decisions": {
+    "include": 1,
+    "exclude": 18,
+    "unsure": 9,
+    "passThroughInclude": 0,
+    "failedAsUnsure": 0,
+    "screenedIn": 10,
+    "screenedOut": 18
+  },
+  "tokens": {
+    "input": 21899,
+    "cacheWrite5m": 0,
+    "cacheWrite1h": 0,
+    "cacheRead": 44772,
+    "output": 3595
+  },
+  "cost": {
+    "actualUsd": 0.002218,
+    "pricesChecked": "2026-12-12",
+    "batchDiscount": 0.5,
+    "estimate": {
+      "noCacheUsd": 0.004070577359485395,
+      "fullCacheUsd": 0.002199587359485395,
+      "meanInputTokens": 2330.5,
+      "prefixTokens": 1606,
+      "outputTokensPerRecord": 115.41105135505641,
+      "outputSource": "measured from earlier runs"
+    }
+  }
+}

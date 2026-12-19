@@ -1,0 +1,127 @@
+{
+  "runId": "jaha-2021-on-thinking-test-sonnet-5-5-jaha-2021-sonnet-5-5-abs-20261219-044130Z",
+  "createdAt": "2026-12-19T04:41:30.024Z",
+  "finishedAt": "2026-12-19T04:43:03.054Z",
+  "wallTimeSeconds": 93,
+  "review": "jaha-2021",
+  "mode": "abstract",
+  "model": "claude-sonnet-5-5",
+  "settings": {
+    "model": "claude-sonnet-5-5",
+    "thinking": "adaptive",
+    "effort": "high",
+    "maxTokens": 8192,
+    "cacheTtl": "1h",
+    "thinkingParam": {
+      "type": "adaptive"
+    },
+    "api": "message-batches",
+    "structuredOutput": "output_config.format json_schema"
+  },
+  "selection": {
+    "poolFile": "gold/pools/thinking-test-sonnet-5-5-jaha-2021.pmids.txt",
+    "poolSha256": "7459a8d20892b461e9a596b32dc52793477de268c658fa2b548cd4b658f344fd",
+    "poolSize": 13,
+    "excludeGold": false,
+    "goldExcluded": 0,
+    "sample": null,
+    "seed": null,
+    "extraPmidsFile": null,
+    "extraPmidsSha256": null,
+    "extraPmids": 0,
+    "selected": 13,
+    "selectedSha256": "222dbedc53a8d810db47243d2bb8b28f7023ff6407f002ad24f91422f54ae914",
+    "selectedPmids": [
+      "2741717",
+      "2850392",
+      "3222737",
+      "6326637",
+      "7143469",
+      "10424207",
+      "17823671",
+      "17875065",
+      "18031180",
+      "18037750",
+      "24102263",
+      "26359191",
+      "29335272"
+    ]
+  },
+  "prompt": {
+    "templateFile": "packages/core/prompts/screen-v1.md",
+    "templateSha256": "565b0a83f98043392b738a778fb6f43fbf0aa1ecd0365cb1b95599b8a0fa593b",
+    "systemPromptSha256": "58c9dd47700fbb8b718dc5e52d5f2a51338982de5396cb98282a4e7ea9b350f1",
+    "stages": [
+      "abstract"
+    ],
+    "ruleIds": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "E1"
+    ]
+  },
+  "criteria": {
+    "file": "criteria/jaha-2021.yaml",
+    "sha256": "0bf105ee3baa53bae9c9a6e267cbaef29b8923c185a6baea8b9a9ada77e8c226"
+  },
+  "outputSchemaSha256": "2b0faa34d7ae7ed983db8c33d79a8e520e68afa7999b8eab1495caff632c6d12",
+  "parserVersion": 3,
+  "batches": [
+    {
+      "round": 1,
+      "batchId": "msgbatch_01XV39d8qceZJ4cmG3wZybFe",
+      "requests": 13,
+      "submittedAt": "2026-12-19T04:41:30.642Z",
+      "endedAt": "2026-12-19T04:43:03.041Z",
+      "requestCounts": {
+        "processing": 0,
+        "succeeded": 13,
+        "errored": 0,
+        "canceled": 0,
+        "expired": 0
+      }
+    }
+  ],
+  "records": {
+    "selected": 13,
+    "sent": 13,
+    "passedThrough": 0,
+    "validFirstTry": 13,
+    "retried": 0,
+    "failedAfterRetry": 0,
+    "sentAttempts": 13
+  },
+  "failures": [],
+  "decisions": {
+    "include": 0,
+    "exclude": 10,
+    "unsure": 3,
+    "passThroughInclude": 0,
+    "failedAsUnsure": 0,
+    "screenedIn": 3,
+    "screenedOut": 10
+  },
+  "tokens": {
+    "input": 9750,
+    "cacheWrite5m": 0,
+    "cacheWrite1h": 0,
+    "cacheRead": 19253,
+    "output": 1684
+  },
+  "cost": {
+    "actualUsd": 0.019133,
+    "pricesChecked": "2026-12-12",
+    "batchDiscount": 0.5,
+    "estimate": {
+      "noCacheUsd": 0.037133849999999996,
+      "fullCacheUsd": 0.02165865,
+      "meanInputTokens": 2231,
+      "prefixTokens": 1488,
+      "outputTokensPerRecord": 125.09,
+      "outputSource": "measured from earlier runs"
+    }
+  }
+}

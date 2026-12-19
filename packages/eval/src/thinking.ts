@@ -1,5 +1,6 @@
-// Thinking-on side test: choose the records, and compare three arms on them: the original thinking-off
-// runs (selected on), fresh thinking-off runs (the control, brief 007) and thinking-on runs.
+// Thinking-on side test: choose the records, and compare five arms on them: (a) the original thinking-off
+// runs (selected on), (b) fresh thinking-off runs (the control, brief 007), (c) thinking-on runs, and
+// (d) thinking off and (e) thinking on, submitted alternately at the same time (brief 007 follow-up).
 import { samplePmids } from "@sarc/core";
 import { consistency, majorityVote, type RunRecords } from "./consistency.ts";
 import { isIncluded } from "./metrics.ts";
@@ -67,6 +68,14 @@ export interface ThinkingArm {
   usage: Map<string, RecordUsage>[];
 }
 
+export interface ThinkingArms {
+  off: ThinkingArm;
+  control: ThinkingArm;
+  on: ThinkingArm;
+  pairedOff: ThinkingArm;
+  pairedOn: ThinkingArm;
+}
+
 export interface ArmSummary {
   runs: number;
   records: number;
@@ -98,12 +107,18 @@ export interface ThinkingComparison {
   control: ArmSummary;
   /** (c) Thinking-on runs. */
   on: ArmSummary;
+  /** (d) Thinking-off runs submitted alternately with (e). */
+  pairedOff: ArmSummary;
+  /** (e) Thinking-on runs submitted alternately with (d). */
+  pairedOn: ArmSummary;
   /** (a) vs (c): mixes the setting with the way the records were chosen. */
   voteChanged: VoteChange;
-  /** (b) vs (c): the comparison that isolates the setting. */
+  /** (b) vs (c): free of the selection, but the arms ran on different dates. */
   voteChangedFromControl: VoteChange;
+  /** (d) vs (e): the comparison that isolates the setting. */
+  voteChangedPaired: VoteChange;
   /** Gold records among the selected ones: runs (of 5) that included them, per arm. */
-  gold: { pmid: string; offIncluded: number; controlIncluded: number; onIncluded: number; runs: number }[];
+  gold: { pmid: string; offIncluded: number; controlIncluded: number; onIncluded: number; pairedOffIncluded: number; pairedOnIncluded: number; runs: number }[];
 }
 
 function arm({ runs, usage }: ThinkingArm, gold: ReadonlySet<string>): ArmSummary {
@@ -138,12 +153,15 @@ function voteChange(off: Map<string, boolean>, on: Map<string, boolean>): VoteCh
   return { count: offInOnOut + offOutOnIn, offInOnOut, offOutOnIn };
 }
 
-/** Compare the three arms on the same records (each arm: runs with identical record sets). */
-export function compareThinking(arms: { off: ThinkingArm; control: ThinkingArm; on: ThinkingArm }, gold: ReadonlySet<string>): ThinkingComparison {
-  const { off, control, on } = arms;
+/** Compare the five arms on the same records (each arm: runs with identical record sets). */
+export function compareThinking(arms: ThinkingArms, gold: ReadonlySet<string>): ThinkingComparison {
+  const { off, control, on, pairedOff, pairedOn } = arms;
   const onVote = voteSides(on);
   const voteChanged = voteChange(voteSides(off), onVote);
   const voteChangedFromControl = voteChange(voteSides(control), onVote);
+  const pairedOffVote = voteSides(pairedOff);
+  const voteChangedPaired = voteChange(pairedOffVote, voteSides(pairedOn));
+  voteChange(pairedOffVote, onVote); // throws if the paired arms hold other records than (a)-(c)
   const count = (a: ThinkingArm, p: string) => a.runs.filter((r) => isIncluded(r.records.find((x) => x.pmid === p)!)).length;
   const goldHere = [...onVote.keys()].filter((p) => gold.has(p)).sort();
   return {
@@ -151,8 +169,11 @@ export function compareThinking(arms: { off: ThinkingArm; control: ThinkingArm; 
     off: arm(off, gold),
     control: arm(control, gold),
     on: arm(on, gold),
+    pairedOff: arm(pairedOff, gold),
+    pairedOn: arm(pairedOn, gold),
     voteChanged,
     voteChangedFromControl,
-    gold: goldHere.map((p) => ({ pmid: p, offIncluded: count(off, p), controlIncluded: count(control, p), onIncluded: count(on, p), runs: on.runs.length })),
+    voteChangedPaired,
+    gold: goldHere.map((p) => ({ pmid: p, offIncluded: count(off, p), controlIncluded: count(control, p), onIncluded: count(on, p), pairedOffIncluded: count(pairedOff, p), pairedOnIncluded: count(pairedOn, p), runs: on.runs.length })),
   };
 }

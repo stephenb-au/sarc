@@ -1,9 +1,10 @@
 // Thinking-on side test (brief 005, control added by brief 007): pin the records to test, and compare
-// the original thinking-off runs, fresh thinking-off runs (control) and thinking-on runs on them. Reads committed manifests, local raw outputs and pinned pools only.
+// the original thinking-off runs, fresh thinking-off runs (control), thinking-on runs, and a side-by-side
+// pair of both settings on them. Reads committed manifests, local raw outputs and pinned pools only.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { costUsd, isModelId, tokensFromUsage } from "@sarc/core";
-import { compareThinking, consistency, selectThinkingSample, type RecordUsage, type ThinkingArm, type ThinkingMetricsFile } from "@sarc/eval";
+import { compareThinking, consistency, selectThinkingSample, type RecordUsage, type ThinkingArm, type ThinkingArms, type ThinkingMetricsFile } from "@sarc/eval";
 import { readPool } from "./fetch.ts";
 import { loadGoldStudies } from "./review.ts";
 import { loadDecisions, loadManifest, save, toScored, type Manifest } from "./score.ts";
@@ -43,15 +44,18 @@ function offRuns(root: string, model: string, review: string): string[] {
   return ids;
 }
 
-/** The five runs of a model on its thinking-test records: thinking on (brief 005) or off (the control, brief 007). */
-function testRuns(root: string, model: string, review: string, thinking: "adaptive" | "off"): string[] {
+/**
+ * A model's ten runs at one setting on its thinking-test records, oldest first (run ids end in the start time):
+ * the first five are thinking on (brief 005) or the control (brief 007), the last five the side-by-side rerun.
+ */
+function testRuns(root: string, model: string, review: string, thinking: "adaptive" | "off"): { first: string[]; paired: string[] } {
   const pool = thinkingPoolName(model, review);
   const ids = manifests(root)
     .filter((m) => m.model === model && m.review === review && poolOf(m) === pool && m.settings.thinking === thinking)
     .map((m) => m.runId)
     .sort();
-  if (ids.length !== 5) throw new Error(`Expected 5 ${thinking === "off" ? "thinking-off control" : "thinking-on"} runs on ${pool}, found ${ids.length}.`);
-  return ids;
+  if (ids.length !== 10) throw new Error(`Expected 10 runs with thinking ${thinking} on ${pool} (5, then 5 side by side), found ${ids.length}.`);
+  return { first: ids.slice(0, 5), paired: ids.slice(5) };
 }
 
 /**
@@ -122,9 +126,7 @@ function recordUsage(root: string, runId: string, model: string): Map<string, Re
 export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
   const perReview: ThinkingMetricsFile["perReview"] = {};
   const selection: ThinkingMetricsFile["selection"] = {};
-  const offAll: ThinkingArm[] = [];
-  const controlAll: ThinkingArm[] = [];
-  const onAll: ThinkingArm[] = [];
+  const all: ThinkingArms[] = [];
   const goldAll = new Set<string>();
   const reviews: string[] = [];
   let settings: ThinkingMetricsFile["onSettings"] | null = null;
@@ -133,30 +135,28 @@ export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
     if (!existsSync(join(ctx.root, "gold", "pools", `${name}.pmids.txt`))) continue;
     const pmids = new Set(readPool(ctx.root, name));
     const offIds = offRuns(ctx.root, model, review);
-    const controlIds = testRuns(ctx.root, model, review, "off");
-    const onIds = testRuns(ctx.root, model, review, "adaptive");
-    checkSameInputs(ctx.root, offIds, controlIds, onIds);
+    const { first: controlIds, paired: pairedOffIds } = testRuns(ctx.root, model, review, "off");
+    const { first: onIds, paired: pairedOnIds } = testRuns(ctx.root, model, review, "adaptive");
+    checkSameInputs(ctx.root, offIds, [...controlIds, ...pairedOffIds], [...onIds, ...pairedOnIds]);
     const m0 = loadManifest(ctx.root, onIds[0]!) as Manifest & { settings: { maxTokens: number } };
     settings = { thinking: m0.settings.thinking, effort: m0.settings.effort, maxTokens: m0.settings.maxTokens };
     const arm = (ids: string[]): ThinkingArm => ({
       runs: ids.map((id) => ({ runId: id, records: loadDecisions(ctx.root, id).filter((d) => pmids.has(d.pmid)).map(toScored) })),
       usage: ids.map((id) => recordUsage(ctx.root, id, model)),
     });
-    const arms = { off: arm(offIds), control: arm(controlIds), on: arm(onIds) };
+    const arms: ThinkingArms = { off: arm(offIds), control: arm(controlIds), on: arm(onIds), pairedOff: arm(pairedOffIds), pairedOn: arm(pairedOnIds) };
     const gold = new Set(loadGoldStudies(ctx.root, review).map((s) => s.pmid));
     for (const p of pmids) if (gold.has(p)) goldAll.add(`${review}:${p}`);
     reviews.push(review);
     perReview[review] = compareThinking(arms, gold);
-    selection[review] = { pool: name, records: pmids.size, offRuns: offIds, controlRuns: controlIds, onRuns: onIds };
-    offAll.push(arms.off);
-    controlAll.push(arms.control);
-    onAll.push(arms.on);
+    selection[review] = { pool: name, records: pmids.size, offRuns: offIds, controlRuns: controlIds, onRuns: onIds, pairedOffRuns: pairedOffIds, pairedOnRuns: pairedOnIds };
+    all.push(arms);
   }
-  if (!offAll.length || !settings) throw new Error(`No thinking-test pools for ${model}. Run: pnpm sarc thinking-test --model ${model} --seed <seed>`);
+  if (!all.length || !settings) throw new Error(`No thinking-test pools for ${model}. Run: pnpm sarc thinking-test --model ${model} --seed <seed>`);
   // Both reviews together: run i of each review joined into one run (per-record figures do not depend on the pairing).
   // A PMID can be selected for both reviews (the pools overlap); it is screened under each review's rules,
   // so in the combined figures each (review, PMID) pair counts as its own record.
-  const join5 = (arms: ThinkingArm[]): ThinkingArm => ({
+  const joinArm = (arms: ThinkingArm[]): ThinkingArm => ({
     runs: arms[0]!.runs.map((_, i) => ({
       runId: `combined-${i + 1}`,
       records: arms.flatMap((a, k) => a.runs[i]!.records.map((r) => ({ ...r, pmid: `${reviews[k]}:${r.pmid}` }))),
@@ -170,7 +170,16 @@ export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
     onSettings: settings,
     selection,
     perReview,
-    combined: compareThinking({ off: join5(offAll), control: join5(controlAll), on: join5(onAll) }, goldAll),
+    combined: compareThinking(
+      {
+        off: joinArm(all.map((a) => a.off)),
+        control: joinArm(all.map((a) => a.control)),
+        on: joinArm(all.map((a) => a.on)),
+        pairedOff: joinArm(all.map((a) => a.pairedOff)),
+        pairedOn: joinArm(all.map((a) => a.pairedOn)),
+      },
+      goldAll,
+    ),
   };
   save(ctx.root, file);
   const c = file.combined;
@@ -182,11 +191,13 @@ export function scoreThinking(ctx: Ctx, model: string): ThinkingMetricsFile {
   console.log(
     [
       `== ${file.id}: ${c.records} records, 5 runs per arm`,
-      armLine("(a) original off", c.off),
-      armLine("(b) fresh off   ", c.control),
-      armLine("(c) on          ", c.on),
-      `vote changed side, (b) vs (c): ${c.voteChangedFromControl.count}; (a) vs (c): ${c.voteChanged.count}`,
-      `gold among them: ${c.gold.map((g) => `${g.pmid} (a) ${g.offIncluded}/${g.runs} (b) ${g.controlIncluded}/${g.runs} (c) ${g.onIncluded}/${g.runs}`).join("; ") || "none"}`,
+      armLine("(a) original off    ", c.off),
+      armLine("(b) fresh off       ", c.control),
+      armLine("(c) on              ", c.on),
+      armLine("(d) off, side by side", c.pairedOff),
+      armLine("(e) on, side by side ", c.pairedOn),
+      `vote changed side, (d) vs (e): ${c.voteChangedPaired.count}; (b) vs (c): ${c.voteChangedFromControl.count}; (a) vs (c): ${c.voteChanged.count}`,
+      `gold among them: ${c.gold.map((g) => `${g.pmid} (a) ${g.offIncluded}/${g.runs} (b) ${g.controlIncluded}/${g.runs} (c) ${g.onIncluded}/${g.runs} (d) ${g.pairedOffIncluded}/${g.runs} (e) ${g.pairedOnIncluded}/${g.runs}`).join("; ") || "none"}`,
     ].join("\n"),
   );
   return file;

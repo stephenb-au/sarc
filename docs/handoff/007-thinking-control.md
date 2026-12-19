@@ -145,6 +145,60 @@ Estimates (from `--estimate`; 5 runs per cell; expected / ceiling, US$):
 Total, 40 runs: US$0.69 expected, US$1.25 ceiling. Month to date before: US$19.43; at the ceiling
 US$20.68, under the US$30 line.
 
+**Runs and spend** (40 runs, 2026-12-19; 0 failures, 0 retries; submitted within about 80 seconds,
+alternating within each set; budget guard at US$30 passed for every run)
+
+| Set | (d) off: actual US$ | (e) on: actual US$ |
+|---|---|---|
+| Haiku, ERJ / JAHA subsets | 0.011 / 0.005 | 0.016 / 0.007 |
+| Sonnet, ERJ / JAHA subsets | 0.209 / 0.095 | 0.210 / 0.098 |
+
+Total US$0.652 (estimate 0.69, ceiling 1.25). Month to date: **US$20.08**. This brief in all: 60
+runs, US$0.976.
+
+**Results: same 40 records per model, both reviews together, 5 runs per arm** (per review, and beside
+(a) to (c), in `SUMMARY.md`)
+
+| Model | Arm | Same decision in every run | Records that flip | Fleiss' kappa | Majority vote screened in | Single decisions screened in | Responses with a thinking block |
+|---|---|---|---|---|---|---|---|
+| Haiku | (d) off | 27.5% | 29 | 0.240 | 20 | 101/200 | 0/200 |
+| Haiku | (e) on | 72.5% | 11 | 0.679 | 11 | 53/200 | 149/200 (74.5%) |
+| Sonnet | (d) off | 62.5% | 15 | 0.619 | 20 | 105/200 | 0/200 |
+| Sonnet | (e) on | 57.5% | 17 | 0.517 | 13 | 64/200 | 0/200 |
+
+Records whose majority vote changed side, including repeats of the **same** setting for scale:
+
+| Model | (d) off vs (e) on | (b) off vs (c) on | (b) off vs (d) off | (c) on vs (e) on |
+|---|---|---|---|---|
+| Haiku | 15 (3 out-to-in, 12 in-to-out) | 12 (6, 6) | 12 (10, 2) | 3 (1, 2) |
+| Sonnet | 11 (2, 9) | 14 (0, 14) | 6 (2, 4) | 7 (6, 1) |
+
+**Checks**
+- [x] Plan and estimate committed before any run (ad2bb0c); month to date US$20.08, under US$30.
+- [x] 40 runs with manifests; nothing from `results/raw/` or `data/` tracked.
+- [x] `SUMMARY.md` has all five arms and names (d) vs (e) as the comparison that isolates the setting.
+  The (a), (b) and (c) figures, the frozen inputs, earlier manifests and error exports are unchanged.
+- The separate check script matches the scorer on every arm, per review and combined. Input tokens per
+  record are identical across all 15 thinking-off runs.
+- Typecheck and 115 tests pass.
+
+**Anything unexpected**
+1. For Sonnet, the sign of the consistency difference is not the same in the two comparisons: on minus
+   off is +20.0 points in (b) vs (c) and -5.0 points in (d) vs (e) ("same decision in every run"). For
+   Haiku it is +40.0 and +45.0 points.
+2. For Sonnet, fewer records are screened in with thinking on in both comparisons (8 against 22; 13
+   against 20), with no thinking block in any of its 400 thinking-on responses.
+3. Point 1 of the first Report (Sonnet's original runs screened in fewer than its fresh ones) also
+   holds against (d): 78, 110 and 105 of 200 single decisions in (a), (b) and (d). Cause still not
+   known. (a) differs from the others in date, in batch size (full pool against 12 to 28 records)
+   and in having been used to choose the records.
+4. Haiku's two fresh thinking-off arms, about 10 minutes apart, differ by 8 records in majority vote
+   (12 and 20 of 40).
+
+**Decisions needed (owner)** (replaces the list above; its item 3 is done)
+1. Whether the (d) vs (e) result goes in the write-up, and how.
+2. Whether to test Sonnet with a setting that forces it to reason (separate decision).
+
 ## Review (Claude chat fills in)
 
 _Pending._

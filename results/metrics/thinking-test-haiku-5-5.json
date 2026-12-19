@@ -31,6 +31,20 @@
         "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261213-212932Z",
         "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261213-212943Z",
         "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261213-212952Z"
+      ],
+      "pairedOffRuns": [
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044055Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044119Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044128Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044152Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044200Z"
+      ],
+      "pairedOnRuns": [
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044103Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044111Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044136Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044144Z",
+        "erj-2022-on-thinking-test-haiku-5-5-erj-2022-haiku-5-5-abs-20261219-044209Z"
       ]
     },
     "jaha-2021": {
@@ -56,6 +70,20 @@
         "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261213-213016Z",
         "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261213-213025Z",
         "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261213-213033Z"
+      ],
+      "pairedOffRuns": [
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044053Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044110Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044115Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044132Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044138Z"
+      ],
+      "pairedOnRuns": [
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044059Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044104Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044121Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044127Z",
+        "jaha-2021-on-thinking-test-haiku-5-5-jaha-2021-haiku-5-5-abs-20261219-044143Z"
       ]
     }
   },
@@ -119,6 +147,44 @@
           "of": 140
         }
       },
+      "pairedOff": {
+        "runs": 5,
+        "records": 28,
+        "sameDecisionAllRuns": 0.32142857142857145,
+        "sameScreeningAllRuns": 0.32142857142857145,
+        "flips": 19,
+        "fleissKappa": {
+          "po": 0.6428571428571429,
+          "pe": 0.503673469387755,
+          "kappa": 0.28042763157894757
+        },
+        "voteScreenedIn": 13,
+        "meanOutputTokensPerRecord": 126.86428571428571,
+        "meanCostUsdPerRecord": 0.0000788164285714286,
+        "responsesWithThinking": {
+          "count": 0,
+          "of": 140
+        }
+      },
+      "pairedOn": {
+        "runs": 5,
+        "records": 28,
+        "sameDecisionAllRuns": 0.75,
+        "sameScreeningAllRuns": 0.75,
+        "flips": 7,
+        "fleissKappa": {
+          "po": 0.8857142857142856,
+          "pe": 0.6111224489795919,
+          "kappa": 0.706113880871162
+        },
+        "voteScreenedIn": 8,
+        "meanOutputTokensPerRecord": 263.9428571428571,
+        "meanCostUsdPerRecord": 0.00011417678571428579,
+        "responsesWithThinking": {
+          "count": 105,
+          "of": 140
+        }
+      },
       "voteChanged": {
         "count": 6,
         "offInOnOut": 2,
@@ -128,6 +194,11 @@
         "count": 6,
         "offInOnOut": 4,
         "offOutOnIn": 2
+      },
+      "voteChangedPaired": {
+        "count": 11,
+        "offInOnOut": 8,
+        "offOutOnIn": 3
       },
       "gold": []
     },
@@ -190,6 +261,44 @@
           "of": 60
         }
       },
+      "pairedOff": {
+        "runs": 5,
+        "records": 12,
+        "sameDecisionAllRuns": 0.16666666666666666,
+        "sameScreeningAllRuns": 0.16666666666666666,
+        "flips": 10,
+        "fleissKappa": {
+          "po": 0.5666666666666668,
+          "pe": 0.5272222222222223,
+          "kappa": 0.08343125734430096
+        },
+        "voteScreenedIn": 7,
+        "meanOutputTokensPerRecord": 140.15,
+        "meanCostUsdPerRecord": 0.00007568749999999996,
+        "responsesWithThinking": {
+          "count": 0,
+          "of": 60
+        }
+      },
+      "pairedOn": {
+        "runs": 5,
+        "records": 12,
+        "sameDecisionAllRuns": 0.6666666666666666,
+        "sameScreeningAllRuns": 0.6666666666666666,
+        "flips": 4,
+        "fleissKappa": {
+          "po": 0.85,
+          "pe": 0.6088888888888888,
+          "kappa": 0.6164772727272727
+        },
+        "voteScreenedIn": 3,
+        "meanOutputTokensPerRecord": 323.56666666666666,
+        "meanCostUsdPerRecord": 0.0001238915833333333,
+        "responsesWithThinking": {
+          "count": 44,
+          "of": 60
+        }
+      },
       "voteChanged": {
         "count": 4,
         "offInOnOut": 2,
@@ -199,6 +308,11 @@
         "count": 6,
         "offInOnOut": 2,
         "offOutOnIn": 4
+      },
+      "voteChangedPaired": {
+        "count": 4,
+        "offInOnOut": 4,
+        "offOutOnIn": 0
       },
       "gold": []
     }
@@ -262,6 +376,44 @@
         "of": 200
       }
     },
+    "pairedOff": {
+      "runs": 5,
+      "records": 40,
+      "sameDecisionAllRuns": 0.275,
+      "sameScreeningAllRuns": 0.275,
+      "flips": 29,
+      "fleissKappa": {
+        "po": 0.6199999999999999,
+        "pe": 0.50005,
+        "kappa": 0.2399239923992397
+      },
+      "voteScreenedIn": 20,
+      "meanOutputTokensPerRecord": 130.85,
+      "meanCostUsdPerRecord": 0.00007787774999999997,
+      "responsesWithThinking": {
+        "count": 0,
+        "of": 200
+      }
+    },
+    "pairedOn": {
+      "runs": 5,
+      "records": 40,
+      "sameDecisionAllRuns": 0.725,
+      "sameScreeningAllRuns": 0.725,
+      "flips": 11,
+      "fleissKappa": {
+        "po": 0.875,
+        "pe": 0.6104499999999999,
+        "kappa": 0.6791169297907843
+      },
+      "voteScreenedIn": 11,
+      "meanOutputTokensPerRecord": 281.83,
+      "meanCostUsdPerRecord": 0.00011709122499999996,
+      "responsesWithThinking": {
+        "count": 149,
+        "of": 200
+      }
+    },
     "voteChanged": {
       "count": 10,
       "offInOnOut": 4,
@@ -271,6 +423,11 @@
       "count": 12,
       "offInOnOut": 6,
       "offOutOnIn": 6
+    },
+    "voteChangedPaired": {
+      "count": 15,
+      "offInOnOut": 12,
+      "offOutOnIn": 3
     },
     "gold": []
   }

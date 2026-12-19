@@ -427,3 +427,18 @@ Template:
   - Open for the owner (brief 007 Report): whether and how (b) vs (c) goes in the write-up; a setting
     that forces Sonnet to reason; rerunning (b) and (c) side by side (about US$0.65).
 - **Decided by:** owner (runs and scope); agent (implementation details above)
+
+## 2026-12-19 — Brief 007 follow-up: both thinking arms rerun side by side
+- **Decision:** reran thinking off (d) and thinking on (e), five runs each per set, submitted alternately
+  on the same 80 records (40 runs, 0 failures, US$0.652; December to date US$20.08). (d) vs (e) is now
+  the comparison that isolates the setting; (a), (b) and (c) stay in `SUMMARY.md`.
+  - *Why:* the first control (b) ran six days after the thinking-on runs (c), and Sonnet's fresh runs
+    differed from its original ones with identical inputs.
+  - *Fixed before the runs (ad2bb0c):* which comparison counts, and no further reruns under this brief.
+  - *Alternatives:* reporting (b) vs (c) with a date caveat; pooling (b) with (d) and (c) with (e).
+  - *Implementation (agent):* scoring takes the ten runs per setting in time order, the first five as
+    (b) or (c) and the last five as the pair; any other number of runs stops it.
+  - Frozen inputs unchanged; nothing in brief 007 now blocks the pending language-rule change.
+  - Open for the owner: whether and how (d) vs (e) goes in the write-up; a setting that forces Sonnet to
+    reason.
+- **Decided by:** owner (the rerun); proposed by agent (design)

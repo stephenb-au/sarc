@@ -44,12 +44,15 @@ describe("compareThinking", () => {
     off: { runs: runs(off), usage: usage(100) },
     control: { runs: runs(control), usage: usage(200) },
     on: { runs: runs(on), usage: usage(300, true) },
+    // Paired arms: off = A in, B out (as the control); on = A out, B in (as the original runs).
+    pairedOff: { runs: runs(control), usage: usage(400) },
+    pairedOn: { runs: runs(off), usage: usage(500, true) },
   };
   const c = compareThinking(arms, new Set(["A"]));
 
   it("counts vote changes and gold inclusions per arm", () => {
     expect(c.voteChanged).toEqual({ count: 1, offInOnOut: 0, offOutOnIn: 1 });
-    expect(c.gold).toEqual([{ pmid: "A", offIncluded: 1, controlIncluded: 3, onIncluded: 2, runs: 3 }]);
+    expect(c.gold).toEqual([{ pmid: "A", offIncluded: 1, controlIncluded: 3, onIncluded: 2, pairedOffIncluded: 3, pairedOnIncluded: 1, runs: 3 }]);
     expect(c.off.flips).toBe(1);
     expect(c.on.flips).toBe(1);
     expect(c.off.sameDecisionAllRuns).toBe(0); // B: include, include, unsure
@@ -62,6 +65,12 @@ describe("compareThinking", () => {
     expect(c.control.meanOutputTokensPerRecord).toBe(205);
   });
 
+  it("compares the side-by-side arms with each other only", () => {
+    expect(c.voteChangedPaired).toEqual({ count: 2, offInOnOut: 1, offOutOnIn: 1 });
+    expect(c.pairedOff.meanOutputTokensPerRecord).toBe(405);
+    expect(c.pairedOn.responsesWithThinking).toEqual({ count: 3, of: 6 });
+  });
+
   it("counts responses with a thinking block per arm", () => {
     expect(c.off.responsesWithThinking).toEqual({ count: 0, of: 6 });
     expect(c.on.responsesWithThinking).toEqual({ count: 3, of: 6 });
@@ -70,6 +79,7 @@ describe("compareThinking", () => {
   it("refuses arms that hold different records", () => {
     const short = { ...arms.control, runs: arms.control.runs.map((r) => ({ ...r, records: r.records.slice(0, 1) })) };
     expect(() => compareThinking({ ...arms, control: short }, new Set())).toThrow(/different records/);
+    expect(() => compareThinking({ ...arms, pairedOff: short, pairedOn: short }, new Set())).toThrow(/different records/);
   });
 
   it("averages output tokens and cost per record over runs x records", () => {
