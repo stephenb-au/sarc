@@ -1,4 +1,8 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { fetchReview } from "./fetch.ts";
 import { findRepoRoot, goldCoverage, listReviewsWithSearch, loadGoldPmids, loadReviewSearch, parseCsv } from "./review.ts";
 
 describe("goldCoverage", () => {
@@ -20,6 +24,19 @@ describe("parseCsv", () => {
       { a: "1", b: "x, y", c: 'say "hi"' },
       { a: "2", b: "", c: "two\nlines" },
     ]);
+  });
+});
+
+describe("a review whose search file is not in the repo", () => {
+  it("points to the pinned records instead", async () => {
+    const root = mkdtempSync(join(tmpdir(), "sarc-review-"));
+    try {
+      mkdirSync(join(root, "criteria"));
+      writeFileSync(join(root, "criteria", "x.yaml"), "id: x\nsearch:\n  pubmed_query: criteria/search/x.pubmed.txt\n");
+      await expect(fetchReview("x", { root, refresh: false, updatePool: false, log: () => {} })).rejects.toThrow(/not in this repository.*fetch --pool x/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 

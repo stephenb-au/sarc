@@ -57,7 +57,7 @@ ceiling about US$13; month to date US$14.13; the stop line stays at US$30.
 - [ ] Selected thinking-test PMIDs committed with the seed.
 - [ ] `SUMMARY.md` regenerated with Opus rows, the thinking-test section, and Claude-vs-team in its own
       section; numbers and definitions only.
-- [ ] `git diff 9c90512 -- packages/core/prompts criteria gold/*.csv` empty; pinned review pools unchanged.
+- [ ] `git diff add345c -- packages/core/prompts criteria gold/*.csv` empty; pinned review pools unchanged.
 
 ## Owner decisions to surface
 
@@ -70,7 +70,7 @@ ceiling about US$13; month to date US$14.13; the stop line stays at US$30.
 
 Claude Code, 2026-12-14.
 
-**Thinking-test records** (commit fea15d5): `pnpm sarc thinking-test --model <m> --seed 20261214`.
+**Thinking-test records** (commit 1fe8166): `pnpm sarc thinking-test --model <m> --seed 20261214`.
 Candidates are records whose in/out decision differed across the five brief 004 thinking-off runs
 on the review's full pool. They are sampled to 40 per model and split between the reviews in
 proportion to candidate counts (largest remainder). When there are fewer than 40 candidates, all are
@@ -160,12 +160,12 @@ runs as well (no mean of runs for those). Every earlier metrics file was rescore
 in them is a new `run.sample` field (needed to tell full-pool single runs from samples).
 
 **Checks**
-- [x] Estimates committed before any submission (1abb7f8); actual spend per run and month to date above.
+- [x] Estimates committed before any submission (2119ec8); actual spend per run and month to date above.
 - [x] 2 Opus runs and 4 x 5 thinking-on runs, all with manifests; nothing from `results/raw/`,
   `data/` or `.env` tracked.
-- [x] Thinking-test PMIDs committed with the seed in each pool file's header (fea15d5).
+- [x] Thinking-test PMIDs committed with the seed in each pool file's header (1fe8166).
 - [x] `SUMMARY.md` regenerated as above; numbers and definitions only.
-- [x] `git diff 9c90512 -- packages/core/prompts criteria gold/*.csv` empty; the three pinned review
+- [x] `git diff add345c -- packages/core/prompts criteria gold/*.csv` empty; the three pinned review
   pools unchanged.
 - Typecheck and 103 tests pass. Longest string in committed metrics JSON: 92 characters (a path);
   longest field in committed CSVs: 170 (the CSV's own `# category` header line).
@@ -222,7 +222,7 @@ in them is a new `run.sample` field (needed to tell full-pool single runs from s
 
 Claude chat, 2026-12-14. **Accepted.**
 
-Checked: commits fea15d5 to 1e7fe2a; the Report; `git status` (the contamination-check files from
+Checked: commits 1fe8166 to ace3792; the Report; `git status` (the contamination-check files from
 Claude chat are the only uncommitted changes, as the Report says).
 
 - **Opus:** recall 21/21 and 31/31 in single runs; WSS@95 (worst) 75.2% and 73.0%, close to Haiku and

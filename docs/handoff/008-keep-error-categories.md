@@ -113,12 +113,12 @@ The owner has categorised all 250 error rows from the 9 brief-005 exports (decid
 **Reviewed 2026-12-19. Accepted.**
 
 Checked independently:
-- The 9 categorised exports are byte-for-byte the same as in `23f18fe` (the owner commit) after
+- The 9 categorised exports are byte-for-byte the same as in `9039fea` (the owner commit) after
   re-scoring.
 - `SUMMARY.md` totals match the master file and the Sheet (168 / 5 / 1 / 32 / 5 / 21 / 1 / 17 / 0;
   142 no-abstract; FN 3, FP 247). The distinct-study lines add up (186 FP studies = sum of the
   category columns), which confirms no study has more than one category.
-- No changes to `criteria/`, `gold/`, `packages/core/prompts/` or `results/runs/` since `23f18fe`.
+- No changes to `criteria/`, `gold/`, `packages/core/prompts/` or `results/runs/` since `9039fea`.
 - Tests and typecheck: taken from the Report (not re-run from chat).
 
 On the agent's choices: all three accepted. Consequence to remember: from now on the master file

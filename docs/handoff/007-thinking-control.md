@@ -96,10 +96,10 @@ records (0 out-to-in, 14 in-to-out). For Sonnet the thinking-on arm contained no
 in prompt, criteria, output schema or effort, or if (a) and (b) differ in any setting.
 
 **Checks**
-- [x] Estimate committed before any run (e591346); spend above; month to date US$19.43, under US$30.
+- [x] Estimate committed before any run (8dc82df); spend above; month to date US$19.43, under US$30.
 - [x] 20 control runs with manifests; nothing from `results/raw/` or `data/` tracked.
 - [x] Three-arm table in `SUMMARY.md`, which states that (b) vs (c) isolates the setting. Frozen
-  inputs unchanged: no diff from 3fba8a2 in `packages/core`, `criteria/`, `gold/`, the existing
+  inputs unchanged: no diff from 95230c3 in `packages/core`, `criteria/`, `gold/`, the existing
   manifests or the error exports. The "Error categories" section is unchanged, and so are all
   earlier (a) and (c) figures.
 - Every figure in the table above was recomputed from the raw batch results by a separate script that
@@ -174,7 +174,7 @@ Records whose majority vote changed side, including repeats of the **same** sett
 | Sonnet | 11 (2, 9) | 14 (0, 14) | 6 (2, 4) | 7 (6, 1) |
 
 **Checks**
-- [x] Plan and estimate committed before any run (ad2bb0c); month to date US$20.08, under US$30.
+- [x] Plan and estimate committed before any run (65b4b40); month to date US$20.08, under US$30.
 - [x] 40 runs with manifests; nothing from `results/raw/` or `data/` tracked.
 - [x] `SUMMARY.md` has all five arms and names (d) vs (e) as the comparison that isolates the setting.
   The (a), (b) and (c) figures, the frozen inputs, earlier manifests and error exports are unchanged.
@@ -204,10 +204,10 @@ Records whose majority vote changed side, including repeats of the **same** sett
 For chat's review, since no brief covers it. Details and numbers: the last two entries in
 `docs/decisions.md`.
 - **Language rule applied** (the pending entry of 2026-12-19): `criteria/erj-2022.yaml` and
-  `criteria/jaha-2021.yaml` are now version 2; only the `detail` of I1 changed (8a92387).
-- **Haiku x5 and Sonnet x5 rerun on both reviews with version 2** (ea6c382): 20 runs, US$12.81;
+  `criteria/jaha-2021.yaml` are now version 2; only the `detail` of I1 changed (50e63ce).
+- **Haiku x5 and Sonnet x5 rerun on both reviews with version 2** (3502168): 20 runs, US$12.81;
   December to date US$32.89. Opus, the hard cases and the title-only test are version 1 only.
-- **Scoring** (7ffdb2e): `criteria/versions.json` maps each criteria file's sha256 to its version, and
+- **Scoring** (574a758): `criteria/versions.json` maps each criteria file's sha256 to its version, and
   `SUMMARY.md` shows the version beside every result. The thinking test stays on version 1.
 - **For brief 006:** add the two new reviews to `criteria/versions.json`, or their version shows as a
   short hash. Its check "ERJ/JAHA inputs unchanged" now means version 2. The cutaneous review's

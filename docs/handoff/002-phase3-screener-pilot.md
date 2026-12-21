@@ -241,7 +241,7 @@ A 40-record Opus pilot (about US$0.40) would replace the guess with a measuremen
 
 Claude chat, 2026-12-13. **Accepted.**
 
-Checked: commits c392360 and c1df71c; `prompts/screen-v1.md`; `prompt.ts`, `criteria.ts`, `budget.ts`;
+Checked: commits 8439709 and bea330c; `prompts/screen-v1.md`; `prompt.ts`, `criteria.ts`, `budget.ts`;
 committed manifests; `git ls-files`. Tests not rerun here (relying on the Report).
 
 - **Prompt:** recall-first instructions, a "don't rely on knowledge of a particular paper" line

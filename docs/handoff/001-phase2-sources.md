@@ -167,7 +167,7 @@ Both pools together: 1,578 distinct records (630 shared), matching Phase 1.
 
 Claude chat, 2026-12-12. **Accepted.**
 
-Checked: git history (commits 39c880c, ee8d1ce); `pubmed.ts`, `http.ts`, `pubmed-xml.ts`, `cache.ts`,
+Checked: git history (commits 0801d55, 5b2b075); `pubmed.ts`, `http.ts`, `pubmed-xml.ts`, `cache.ts`,
 `cli/src/fetch.ts`; committed outputs; `git ls-files`. Tests were not rerun here (the chat's shell
 can't run the Mac's toolchain); relying on the Report for `pnpm test` / `typecheck`.
 

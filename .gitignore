@@ -23,6 +23,10 @@ results/raw/
 *.sqlite
 *.sqlite-*
 
+# JAHA 2021 search translation: local only, the paper's licence does not allow adapted versions
+criteria/search/jaha-2021.pubmed.txt
+scripts/translate_jaha.py
+
 # OS / editor
 .DS_Store
 .vscode/*

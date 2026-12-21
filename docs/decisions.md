@@ -434,7 +434,7 @@ Template:
   the comparison that isolates the setting; (a), (b) and (c) stay in `SUMMARY.md`.
   - *Why:* the first control (b) ran six days after the thinking-on runs (c), and Sonnet's fresh runs
     differed from its original ones with identical inputs.
-  - *Fixed before the runs (ad2bb0c):* which comparison counts, and no further reruns under this brief.
+  - *Fixed before the runs (65b4b40):* which comparison counts, and no further reruns under this brief.
   - *Alternatives:* reporting (b) vs (c) with a date caveat; pooling (b) with (d) and (c) with (e).
   - *Implementation (agent):* scoring takes the ten runs per setting in time order, the first five as
     (b) or (c) and the last five as the pair; any other number of runs stops it.
@@ -534,5 +534,17 @@ Template:
 - **Found:** `EVALUATION.md` rounds two costs up twice: Sonnet on JAHA is US$1.08 per 1,000 records (not
   1.09) and Opus on ERJ US$2.11 (not 2.12). Left for the owner to change.
 - **Licences (read on PMC, 2026-12-21):** JAHA 2021 is CC BY-NC-ND 4.0; ERJ 2022 is CC BY-NC 4.0.
-- **Open for the owner:** whether the search strings stay; a licence for this repo (it has none).
+- **Open for the owner:** a licence for this repo (it has none).
 - **Decided by:** scope set by Claude chat for the owner; implementation by agent
+
+## 2026-12-21 — Repository prepared for publishing
+- **Decision:** the ERJ 2022 search string stays (CC BY-NC 4.0, credited). The JAHA 2021 string and its
+  translation script are left out, because the paper's licence (CC BY-NC-ND 4.0) does not allow adapted
+  versions to be shared. The record list stays, so results can be reproduced.
+  `criteria/search/README.md` explains this.
+  - *Why:* whether a search strategy is protected at all is unsettled, so the cautious choice was taken.
+  - *Alternatives:* keeping both with licence notes. Replaces "both committed with credit" (2026-12-12).
+- **Decision:** the history was rebuilt without those two files and without some notes not meant for
+  publication, and pushed to a new repository. Commit ids changed; those quoted in the docs were updated.
+  No result, prompt, criteria or gold file changed.
+- **Decided by:** owner (options proposed by agent)

@@ -111,7 +111,7 @@ pools: every record came from the cache at parser v3, with 0 efetch calls and no
 before the runs: US$0.0563. **Please confirm the Anthropic Console spend limit is set** (a check
 only the owner can do).
 
-**Code changes made for this brief** (commit 6f353f0, before any run):
+**Code changes made for this brief** (commit 27196db, before any run):
 - `sarc screen --pool <name>` selects from another pinned pool. It was needed for run 5, JAHA's
   rules on the hard cases; the run id reads `jaha-2021-on-jaha-2021-hard-cases-...`.
 - The budget guard also counts started-but-unfinished runs (a raw run folder with no manifest) at
@@ -209,7 +209,7 @@ ALL MATCH
 ```
 
 **Acceptance checks**
-- [x] Estimates (US$14.06 expected, US$29.03 ceiling) were committed in 05df8fc before any run.
+- [x] Estimates (US$14.06 expected, US$29.03 ceiling) were committed in a3b2f27 before any run.
   Actual spend is reported per set above (US$14.07) and per run in the manifests.
 - [x] 20 full runs, 10 hard-case runs, 4 title-only runs and 1 Opus pilot completed. The brief's run
   table gives 10 hard-case runs (Haiku and Sonnet, 5 each); its acceptance list says 30, which looks
@@ -219,7 +219,7 @@ ALL MATCH
 - [x] `SUMMARY.md` regenerated with recall (Wilson interval on single runs and votes; mean and
   min-max for repeats), precision lower bound, work saved, WSS@95 worst with best alongside, cost
   per 1,000, consistency and agreement. Numbers, definitions and the `gold/overlap.md` caveat only.
-- [x] Prompt, criteria and pools unchanged: `git diff 9c90512 -- packages/core/prompts criteria
+- [x] Prompt, criteria and pools unchanged: `git diff add345c -- packages/core/prompts criteria
   gold/pools gold/*.csv` is empty. Nothing was adjusted after the results.
 - Committed outputs hold no text. The longest string in the metric and manifest JSON is 92 characters
   (a file path). The longest committed CSV field is 101 characters (a list of publication types).
@@ -271,12 +271,12 @@ spend limit is set.
 
 Claude chat, 2026-12-14. **Accepted.**
 
-Checked: commits 6f353f0 to 0197d94; the Report; vote metrics JSON (`excludingPassThrough` blocks);
+Checked: commits 27196db to 787f7b5; the Report; vote metrics JSON (`excludingPassThrough` blocks);
 the Phase 1 flow counts in `criteria/*.yaml`. Tests and hand-count script not rerun here.
 
-- **Process was sound:** estimates committed before spending (05df8fc); actual spend US$14.07 against
+- **Process was sound:** estimates committed before spending (a3b2f27); actual spend US$14.07 against
   US$14.06 expected; the guard now counts runs in flight; 0 schema failures in 19,319 requests;
-  frozen paths unchanged since 9c90512; an independent Python recount matches on all six sets.
+  frozen paths unchanged since add345c; an independent Python recount matches on all six sets.
 - **The "30 hard-case runs" in the acceptance list was the chat's error** (the run table says 5 per
   model = 10). Running the 10 was correct.
 

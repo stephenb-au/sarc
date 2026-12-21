@@ -215,7 +215,7 @@ Approximate Cohen's kappa 0.619 over 1,502 records, printed and summarised with 
 
 Claude chat, 2026-12-13. **Accepted.**
 
-Checked: commits 4f7f064 and 1802888; `wss()` in `metrics.ts`; `inSharedScope` and `SHARED_SCOPE` in
+Checked: commits 35a87fd and 5f8d96e; `wss()` in `metrics.ts`; `inSharedScope` and `SHARED_SCOPE` in
 `agreement.ts`. Tests not rerun here (relying on the Report).
 
 - **WSS@95 is right.** Standard form, (records not read)/N - 0.05. Records with no score are read

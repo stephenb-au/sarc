@@ -91,6 +91,9 @@ function writeOutputs(
 export async function fetchReview(reviewId: string, opts: FetchOptions) {
   const { root, log } = opts;
   const review: ReviewSearch = loadReviewSearch(root, reviewId);
+  if (!existsSync(join(root, review.queryFile))) {
+    throw new Error(`${review.queryFile} is not in this repository (see criteria/search/README.md). To fetch the pinned records instead: pnpm sarc fetch --pool ${reviewId}`);
+  }
   const queryText = readFileSync(join(root, review.queryFile), "utf8");
   const query = parseQueryFile(queryText);
   const client = makeClient(log);

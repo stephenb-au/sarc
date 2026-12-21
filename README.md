@@ -241,7 +241,8 @@ abstracts.
 
 Abstracts and full text are fetched when the tool runs and cached locally; they are never stored in
 this repository. The repository holds paper ID numbers (PMIDs), the review rules, prompts, run
-details and summary results only.
+details and summary results only. The search used for the JAHA review is not included, because of the
+paper's licence; [criteria/search/README.md](criteria/search/README.md) says where to find the original.
 
 ## How it was built
 
