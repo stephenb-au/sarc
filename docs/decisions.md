@@ -520,3 +520,19 @@ Template:
     the contamination check tests the wording independently. Hypophysitis has no language restriction.
   - *Alternatives:* leave the thinking test out; version 2 as headline; Opus rerun (US$4.77-10.52).
 - **Decided by:** owner (options and recommendations proposed by agent)
+
+## 2026-12-21 — README results and pre-publication checks
+- **Done:** `README.md` has the criteria version 1 results in place of "Status", moved up to follow "What
+  is measured", with short sections on the hard cases, expert agreement, error categories and version 2,
+  steps to reproduce the results, and marked gaps for the owner's conclusions. No Claude API calls.
+- **Implementation choices (agent):** `scripts/check_readme.py` recomputes every number from
+  `results/metrics/*.json`, the error exports and the run manifests, and checks `SUMMARY.md` agrees. The
+  steps to reproduce find the version 1 criteria by commit message, not commit id.
+- **Checks:** no tracked file holds an abstract, a model reason or raw output (every committed version was
+  compared with the local cache and raw decisions; only criteria wording and paper titles overlap). No
+  secrets found.
+- **Found:** `EVALUATION.md` rounds two costs up twice: Sonnet on JAHA is US$1.08 per 1,000 records (not
+  1.09) and Opus on ERJ US$2.11 (not 2.12). Left for the owner to change.
+- **Licences (read on PMC, 2026-12-21):** JAHA 2021 is CC BY-NC-ND 4.0; ERJ 2022 is CC BY-NC 4.0.
+- **Open for the owner:** whether the search strings stay; a licence for this repo (it has none).
+- **Decided by:** scope set by Claude chat for the owner; implementation by agent

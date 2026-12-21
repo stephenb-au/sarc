@@ -82,6 +82,82 @@ list is compared with the studies the experts actually kept.
 | How does it compare with people? | Agreement between Claude and each expert team, and between the two expert teams themselves. Experts disagree too. |
 | Where does it go wrong? | Every missed study is read and the reason recorded. |
 
+## Results (criteria version 1)
+
+**Criteria version 1** means the review rules as they were written before any results were seen.
+The full method, the error analysis and the limits are in [EVALUATION.md](EVALUATION.md). Every
+number here comes from [the metrics summary](results/metrics/SUMMARY.md), and
+`scripts/check_readme.py` checks them.
+
+In both tables, precision is a lower bound (see "What is measured"), and "work saved" is the share of
+records a person would not read if they read only what the tool kept. WSS@95 takes the worst case when
+records have the same score.
+
+**JAHA 2021 review:** 787 search results, 31 of them studies the experts included.
+
+| Model | Recall, every run | Precision (lower bound) | Work saved | WSS@95 | Same decision in all 5 runs | US$ per 1,000 records |
+|---|---|---|---|---|---|---|
+| Haiku 5.5 (mean of 5) | 31/31 | 12.2% | 67.6% | 71.3% | 89.6% | 0.06 |
+| Sonnet 5.5 (mean of 5) | 31/31 | 13.5% | 70.8% | 73.0% | 98.1% | 1.08 |
+| Opus 5.5 (one run) | 31/31 | 14.7% | 73.2% | 73.0% | one run only | 2.09 |
+
+**ERJ 2022 review:** 1,421 search results, 21 of them studies the experts included.
+
+| Model | Recall, every run | Precision (lower bound) | Work saved | WSS@95 | Same decision in all 5 runs | US$ per 1,000 records |
+|---|---|---|---|---|---|---|
+| Haiku 5.5 (mean of 5) | 21/21 | 4.8% | 69.4% | 74.9% | 88.7% | 0.06 |
+| Sonnet 5.5 (mean of 5) | 21/21 | 5.6% | 73.6% | 75.5% | 97.5% | 1.23 |
+| Opus 5.5 (one run) | 21/21 | 5.7% | 73.9% | 75.2% | one run only | 2.11 |
+
+**Hard cases.** The JAHA team included 3 more studies that this project's PubMed search does not find.
+They were screened separately. Haiku and Sonnet each kept 2 of the 3 in all five runs and left out the
+third (PMID 32184028) in all five.
+
+**How much the two expert teams agree.** Within the dates and treatments both teams covered, 33
+studies were included by at least one team and 15 by both (an overlap of 0.45). The two teams' rules
+were not identical.
+
+**Where it goes wrong.** The project owner sorted the errors from 9 sets of results into categories:
+3 missed records (2 different studies) and 247 wrongly kept records (186 different studies). The
+wrongly kept records are a random sample of up to 40 per set. Claude proposed each category and the
+owner decided. Examples are in [EVALUATION.md](EVALUATION.md#where-it-goes-wrong).
+
+| Why a record was wrongly kept | Records |
+|---|---|
+| Abstract lacks detail | 166 |
+| Mixed population | 32 |
+| Model error | 21 |
+| Would pass a human first screen | 17 |
+| Not in English | 5 |
+| Criteria ambiguous | 4 |
+| Study design mislabelled | 1 |
+| Reviewer judgement | 1 |
+
+142 of the 166 in the first row have no abstract at all; the tool keeps those automatically.
+
+**Criteria version 2: after error analysis, not an independent test.** The rule that papers must be in
+English was spelled out after reading errors on these same two reviews, and Haiku and Sonnet were run
+again. The table shows version 1 to version 2, as means of 5 runs.
+
+| Review | Model | Recall, both versions | Work saved | WSS@95 |
+|---|---|---|---|---|
+| JAHA | Haiku 5.5 | 31/31 | 67.6% to 69.8% | 71.3% to 71.3% |
+| JAHA | Sonnet 5.5 | 31/31 | 70.8% to 72.1% | 73.0% to 73.0% |
+| ERJ | Haiku 5.5 | 21/21 | 69.4% to 71.0% | 74.9% to 75.1% |
+| ERJ | Sonnet 5.5 | 21/21 | 73.6% to 73.8% | 75.5% to 75.4% |
+
+### What the results mean
+
+<!-- OWNER: what the results mean -->
+
+### When not to rely on it
+
+<!-- OWNER: when not to rely on it -->
+
+### What's next
+
+<!-- OWNER: what's next -->
+
 ## Why it matters
 
 If the tool reliably catches nearly every relevant study, researchers can spend their time on the
@@ -102,6 +178,11 @@ as new research is published.
 | Inclusion criteria | The rules that decide which studies a review counts. |
 | Recall / sensitivity | The share of relevant studies the tool catches. |
 | Precision | The share of studies the tool includes that turn out to be relevant. |
+| Work saved | The share of records a person would not read if they read only what the tool kept. |
+| WSS@95 | Work saved over sampling: the reading saved if you stop once 95% of the relevant studies are found, compared with reading in random order. |
+| Record | One search result: a paper's title, abstract and basic details. |
+| Mixed population | A study whose patients don't all have the condition the review is about. |
+| Haiku, Sonnet, Opus | Three Claude models, from the smallest and cheapest to the largest. |
 | PMID | The ID number PubMed gives each paper. |
 | Granuloma | A small cluster of immune cells that forms where the body is fighting inflammation. |
 | Mimic | A condition that looks like another one in symptoms, scans or biopsy results. |
@@ -114,10 +195,6 @@ as new research is published.
 - Differential diagnosis of pulmonary sarcoidosis: a review. *Front Med* 2023. https://doi.org/10.3389/fmed.2023.1150751
 - Cardiac sarcoidosis: a comprehensive clinical review. *Rev Cardiovasc Med* 2024. https://doi.org/10.31083/j.rcm2502037
 
-## Status
-
-In development. Results, limitations and conclusions will be added here.
-
 ## Setup
 
 Requires Node 26+ and pnpm (via Corepack: `npm install -g corepack && corepack enable pnpm`).
@@ -127,6 +204,38 @@ pnpm install
 cp .env.example .env   # then fill in keys
 pnpm typecheck
 ```
+
+## Reproducing the results
+
+You need an Anthropic API key (`ANTHROPIC_API_KEY`), which is charged for each run. An NCBI key
+(`NCBI_API_KEY`) is free and optional; it makes the PubMed downloads faster. Put both in `.env`.
+
+```bash
+# 1. Download the abstracts for the fixed lists of search results (free)
+pnpm sarc fetch --pool jaha-2021
+pnpm sarc fetch --pool erj-2022
+
+# 2. Use the version 1 review rules (skip this step to use version 2)
+git checkout 'HEAD^{/^Criteria version 2: spell out}~1' -- criteria/jaha-2021.yaml criteria/erj-2022.yaml
+
+# 3. See what a run would cost, then run it. Each run prints its run id.
+pnpm sarc screen --review jaha-2021 --model claude-haiku-5-5 --estimate
+pnpm sarc screen --review jaha-2021 --model claude-haiku-5-5
+
+# 4. Score one run, or several repeats of the same run together (no charge)
+pnpm sarc score --run <run-id>
+pnpm sarc score --runs <run-id>,<run-id>,<run-id>,<run-id>,<run-id>
+```
+
+Repeat step 3 for `erj-2022` and for `claude-sonnet-5-5` and `claude-opus-5-5`. The version 1 runs on
+both reviews cost, in total: Haiku 5.5 US$0.66 for 5 runs, Sonnet 5.5 US$12.99 for 5 runs, and
+Opus 5.5 US$4.65 for 1 run. Everything run for this project so far, including side tests, cost
+US$32.89. The tool refuses a run that would take the month past `SARC_MONTHLY_BUDGET_USD`. That limit
+counts the runs recorded in `results/runs/`, which include this project's own.
+
+Claude's answers vary a little from run to run, so expect close but not identical numbers. The raw
+answers behind the published numbers are not in this repository, because they can repeat text from
+abstracts.
 
 ## Copyright and data
 
