@@ -501,3 +501,22 @@ Template:
 - **Open for the owner:** which version is the headline; whether to rerun Opus (and the hard cases and
   title-only test) with version 2; whether to categorise the version 2 error exports (`category` empty).
 - **Decided by:** owner (the rerun and its models); scoring changes by agent
+
+## 2026-12-21 — Owner answers to brief 007 and the version 2 questions
+- **Decision:**
+  - Thinking test in the write-up: a short, clearly labelled side test. Haiku: thinking on makes repeat
+    runs agree much more often, replicated in (b) vs (c) and (d) vs (e); no replicated effect on records
+    kept. Sonnet: stated plainly that it produced no thinking in 400 thinking-on requests, so it is not
+    a test of Sonnet thinking. Limits: 40 contested records per model, no included studies among them
+    (nothing about recall or work saved); arm (a) left out of comparisons.
+  - No forced-reasoning test for Sonnet now. If done later, use criteria version 1 so it compares with
+    arms (d) and (e).
+  - Headline: criteria **version 1** (fixed before any results). Version 2 reported in one paragraph as
+    "after error analysis, not an independent test".
+  - No version 2 reruns of Opus, the hard cases or the title-only test; their tables stay labelled v1.
+  - No owner categorisation of the version 2 error exports (new random FP sample); a scripted check of
+    the "not in English" rows can be done later.
+  - Cutaneous review (brief 006): its language rule gets the same spelled-out detail before any run, so
+    the contamination check tests the wording independently. Hypophysitis has no language restriction.
+  - *Alternatives:* leave the thinking test out; version 2 as headline; Opus rerun (US$4.77-10.52).
+- **Decided by:** owner (options and recommendations proposed by agent)

@@ -218,4 +218,36 @@ For chat's review, since no brief covers it. Details and numbers: the last two e
 
 ## Review (Claude chat fills in)
 
-_Pending._
+**Reviewed 2026-12-19. Accepted.** Plan and estimates were committed before every set of runs, the
+main comparison ((d) vs (e)) was fixed before its runs, and every figure was rechecked by a separate
+script. Spend for the brief: US$0.976.
+
+What the five arms support (owner to decide what goes in the write-up):
+- **Haiku:** thinking on makes repeat runs agree much more often on these contested records, and the
+  effect replicates: same decision in every run 32.5% -> 72.5% ((b) vs (c)) and 27.5% -> 72.5%
+  ((d) vs (e)). The effect on how many records are kept does not replicate (majority vote 12 -> 12,
+  then 20 -> 11).
+- **Sonnet:** not a test of thinking. No response in 400 thinking-on requests had a thinking block,
+  and the consistency difference changes sign between the two comparisons (+20 then -5 points).
+  Fewer records are kept with the setting on in both comparisons (22 -> 8, 20 -> 13); cause unknown.
+- **Scale of noise:** repeats of the same setting move 3 to 12 majority-vote decisions out of 40
+  (Haiku (b) vs (d): 12), so record-level changes of that size are not evidence of an effect.
+- **Limits:** 40 records per model, chosen because the original runs disagreed on them; no included
+  study among them, so the test says nothing about recall or work saved. (a) is biased by the
+  selection and should not be compared with the others.
+- Sonnet's (a)-to-(b)/(d) gap in records kept (78 against 110 and 105 of 200) stays unexplained;
+  (a) differs in date, batch size and in having been used to choose the records.
+
+**Work done outside this brief** (criteria version 2, Haiku and Sonnet rerun; reviewed here because no
+brief covers it):
+- The I1 wording matches the decided text word for word, in both files; version labels, the change
+  list and `criteria/versions.json` are right; version 1 results and the owner's error categories are
+  unchanged; each manifest's criteria sha256 identifies its version.
+- Results: no included study lost; non-English records kept per run fell to 0-2 (ERJ) and 0-7
+  (JAHA); WSS@95 essentially unchanged. English records also moved in both directions, so not all of
+  the change comes from the rule.
+- Process: the reruns took December spend to US$32.89, above this brief's US$30 line but under the
+  US$50 cap, on the owner's instruction. Fine; next time a short brief keeps the estimate and review
+  trail in one place.
+- The agent's caveat is right and important: version 2 came from errors on ERJ and JAHA, so its
+  scores there are not an independent test.

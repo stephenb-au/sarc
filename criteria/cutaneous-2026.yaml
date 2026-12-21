@@ -66,6 +66,10 @@ criteria:
     - id: I4
       stage: abstract
       rule: Written in English or German.
+      detail: >
+        The paper itself must be in English or German. An English abstract on a paper in another
+        language does not count. PubMed marks such records 'English Abstract' and gives the paper's
+        language; exclude when the record shows the paper is in neither English nor German.
     - id: I5
       stage: full_text
       rule: Reports skin-specific outcomes.
