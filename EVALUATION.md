@@ -53,9 +53,9 @@ saved at 95% recall, here taking the worst case when scores are tied.
 |---|---|---|---|---|---|---|---|
 | ERJ | Haiku | 21/21 in every run | 4.8% | 69.4% | 74.9% | 88.7% | 0.06 |
 | ERJ | Sonnet | 21/21 in every run | 5.6% | 73.6% | 75.5% | 97.5% | 1.23 |
-| ERJ | Opus | 21/21 | 5.7% | 73.9% | 75.2% | (1 run) | 2.12 |
+| ERJ | Opus | 21/21 | 5.7% | 73.9% | 75.2% | (1 run) | 2.11 |
 | JAHA | Haiku | 31/31 in every run | 12.2% | 67.6% | 71.3% | 89.6% | 0.06 |
-| JAHA | Sonnet | 31/31 in every run | 13.5% | 70.8% | 73.0% | 98.1% | 1.09 |
+| JAHA | Sonnet | 31/31 in every run | 13.5% | 70.8% | 73.0% | 98.1% | 1.08 |
 | JAHA | Opus | 31/31 | 14.7% | 73.2% | 73.0% | (1 run) | 2.09 |
 
 - **No included study was missed** by any model in any full run.
