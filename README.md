@@ -62,7 +62,7 @@ with a confirmed diagnosis, only studies that report how they were treated, only
 
 **The slow part: screening.** A literature search for one question can return thousands of studies.
 Someone has to read each study's short summary (its **abstract**) and decide whether it meets the
-rules. It takes hundreds of hours, and tired people make mistakes.
+rules. It can take hundreds of hours, and tired people make mistakes.
 
 **The tool.** Claude reads each abstract, applies the review's rules, and answers *include*,
 *exclude* or *unsure*, with a one-line reason. When in doubt it includes the study, because
@@ -80,7 +80,8 @@ list is compared with the studies the experts actually kept.
 |---|---|
 | Does it catch almost every study the experts kept? This matters most. | **Recall** (also called sensitivity). The target is about 95%. |
 | How many extra studies does it let through? | **Precision**. This is a lower bound: the experts read whole papers before their final decision, so some studies the tool includes would also have passed a human's first read of the abstract. |
-| How much reading does it save? | **Work saved** (WSS@95): the share of abstracts nobody needs to read while still catching 95% of relevant studies. |
+| How much reading does it save? | **Work saved**: the share of abstracts a person would not need to read if they read only what the tool kept. |
+| How much reading does it save, by the standard measure? | **WSS@95** (work saved over sampling): the reading saved while still catching 95% of relevant studies, compared with reading in random order. |
 | What does it cost? | Dollars per 1,000 abstracts, for each Claude model. |
 | Does it give the same answer twice? | Agreement between repeated runs. |
 | How does it compare with people? | Agreement between Claude and each expert team, and between the two expert teams themselves. Experts disagree too. |
@@ -173,7 +174,7 @@ More in [EVALUATION.md](EVALUATION.md#when-not-to-rely-on-it).
 ### What's next
 
 - Testing on two reviews published after the models' knowledge cutoff (January 2027).
-- A results website, including past search results
+- A results website, including past search results.
 - Searching on conditions that look like sarcoidosis.
 
 Details in [EVALUATION.md](EVALUATION.md#whats-next).
@@ -276,4 +277,5 @@ commercial use), and the hypophysitis 2026 search terms are
 
 ## How it was built
 
-Built with Claude Code.
+Planned and reviewed in Claude chat, built and run with Claude Code. Details in
+[EVALUATION.md](EVALUATION.md#how-this-was-built).

@@ -253,11 +253,11 @@ Cardiac sarcoidosis: a comprehensive clinical review, Rev Cardiovasc Med 2024 (d
 
 ## Before the repo goes public
 
-- [ ] Review the full git history for anything personal or sensitive (owner).
-- [ ] Check the licence of each source paper on the journal site (JAHA 2021, ERJ 2022) and confirm
+- [x] Review the full git history for anything personal or sensitive (owner).
+- [x] Check the licence of each source paper on the journal site (JAHA 2021, ERJ 2022) and confirm
       the committed search strings in `criteria/search/` can stay; remove them before publishing if not.
-- [ ] Confirm no abstracts, full text or raw model outputs are tracked (`git ls-files`).
-- [ ] README conclusions written by the owner.
+- [x] Confirm no abstracts, full text or raw model outputs are tracked (`git ls-files`).
+- [x] README conclusions written by the owner.
 
 ## README must cover
 
