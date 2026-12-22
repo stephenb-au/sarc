@@ -268,8 +268,11 @@ paper's licence; [criteria/search/README.md](criteria/search/README.md) says whe
 
 The code and everything else written for this project are under the [MIT License](LICENSE): anyone
 may use, copy, change and share them, including commercially, as long as the copyright notice is
-kept. Material from the source papers keeps its own licence; the ERJ 2022 search strategy is
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit the source, no commercial use).
+kept. Material from the source papers keeps its own licence. The ERJ 2022 and cutaneous 2026 search
+strategies are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit the source, no
+commercial use), and the hypophysitis 2026 search terms are
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (credit the source). Details are in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## How it was built
 
