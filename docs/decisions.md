@@ -548,3 +548,11 @@ Template:
   publication, and pushed to a new repository. Commit ids changed; those quoted in the docs were updated.
   No result, prompt, criteria or gold file changed.
 - **Decided by:** owner (options proposed by agent)
+
+## 2026-12-23 — Conclusions, licence and going public
+- **Decision:** the owner added the conclusions, limits and next steps to `README.md` and `EVALUATION.md`,
+  chose the MIT License for the project's own work (source-paper material keeps its own licence), and
+  asked for the repository to be made public.
+  - *Checked first (agent):* files and full history rescanned for private details, secrets, abstracts and
+    model reasons, with none found; README numbers match the metrics files; tests pass.
+- **Decided by:** owner

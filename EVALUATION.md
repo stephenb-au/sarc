@@ -1,9 +1,5 @@
 # Evaluation: can Claude screen studies for a systematic review?
 
-> **DRAFT for the owner.** Method and results sections were drafted by Claude chat from
-> `results/metrics/SUMMARY.md` and `docs/decisions.md`. Sections marked **OWNER** are for the owner
-> to write. Check every number against `SUMMARY.md` before publishing.
-
 ## The question
 
 A systematic review tries to find every study ever published on one question. The slowest step is
@@ -133,19 +129,51 @@ show four patterns:
 - **Error categories** come from a sample, were proposed by Claude and were decided by one person
   who is not a trained systematic reviewer.
 
+## When not to rely on it
+
+- Not as the only screener. It caught all 52 included studies, but 52 is a small number. The honest range for recall is "probably above 85–89%" (the 95% confidence intervals). Use it to cut down reading, with a person still checking what it rejects, or as a second screener alongside one human.
+
+- Not to make up for a weak search. It can only screen what the search finds. The rebuilt PubMed searches missed 3 of JAHA's 34 included studies, and no screener can recover those.
+
+- Not when the deciding fact is only in the full paper. One included study was rejected in every run because its abstract never mentions treatment. Records with no abstract aren't judged at all; they're passed through for a person to read.
+
+- Not yet for telling sarcoidosis apart from look-alike conditions. About one in eight of the wrongly kept records mixed sarcoidosis with other conditions, often look-alikes such as giant cell myocarditis or tuberculosis. Those need a person's judgement, and this is the area the project most wants to improve.
+
+- Not for medical decisions about anyone. It sorts research papers. It doesn't say what any study means for a patient, and it isn't medical advice.
+
 ## What's next
 
 - **Contamination check (January 2027):** two reviews published after the models' cutoff, on
   cutaneous sarcoidosis and on sarcoidosis of the pituitary gland, using the same method. The
   cutaneous review also tests the spelled-out language rule independently.
-- **OWNER:** other next steps (look-alike conditions, other reviews, a results dashboard).
+- **Website:** a results website, including past search results.
+- **Look-alike conditions:** Many conditions mimic sarcoidosis, so I want to explore more ways to search abstracts on those conditions that the standard search may miss.
 
 ## Conclusions
 
-**OWNER:** what the results mean, when to rely on the screener and when not to.
+I am not a medical researcher, so I welcome feedback on how useful this tool is and how to improve it:
+[sarc@fastmail.com](mailto:sarc@fastmail.com).
+
+If the tool reliably catches nearly every relevant study, frees up more of a researcher's time to dig
+deeper, connect and analyse cases that they otherwise would not have had the time to do, and
+ultimately helps further research into cures or treatments, then it is a success.
+
+In these tests it kept all 52 studies the experts included. On the ERJ search, Sonnet 5.5's majority
+vote would have spared a reviewer about 1,050 of 1,421 abstracts, at under US$1.25 per 1,000 records
+screened. I believe this could be a cost-effective way to free up valuable time for researchers.
+
+The cheapest model, Haiku 5.5, costs about a twentieth as much as Sonnet 5.5, for 3 to 4 percentage
+points less work saved and the same recall in every run. Haiku gave the same answer in all 5 runs
+about 89% of the time, against about 98% for Sonnet, but even five Haiku runs (about US$0.30 per
+1,000 records) cost roughly a quarter of one Sonnet run. Using Haiku with repeated runs and a majority
+vote, with a person looking at records where runs disagree, may therefore be sufficient.
+
+The tool has only been tested on two reviews of one question, treatment of cardiac sarcoidosis. Diagnosis reviews, other conditions and other kinds of study are untested. The models may also have seen these two reviews in training; the January check will help to address that, but further testing is required.
 
 ## How this was built
 
-**OWNER** to confirm wording. Planned and reviewed in Claude chat; built and run with Claude Code
-through written hand-over briefs (`docs/handoff/`). The owner made the design decisions and wrote
-the conclusions; every decision is logged in `docs/decisions.md`.
+This tool was planned, built, reviewed and run with a combination of Claude chat and Claude Code.
+Claude Code sessions were kept short and coordinated from a longer-running Claude chat through written
+hand-over briefs (`docs/handoff/`). Claude wrote the code and drafted the method and results sections
+of this document; I checked them, made the design decisions and wrote the conclusions. Every decision
+is logged in `docs/decisions.md`.

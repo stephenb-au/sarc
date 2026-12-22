@@ -12,6 +12,10 @@ for sarcoidosis.
 
 **This is a research tool, not medical advice.**
 
+I am not a medical researcher, so I welcome feedback on how useful this tool is and any suggestions on how to improve it. The subject matter that I have chosen as the example search criteria holds personal interest to me and I would like to do whatever I can to help improve research in this area.
+
+Please direct any feedback to [sarc@fastmail.com](mailto:sarc@fastmail.com).
+
 ## Sarcoidosis: the great mimic
 
 Sarcoidosis is hard to diagnose because it looks like so many other conditions, and so many
@@ -148,15 +152,31 @@ again. The table shows version 1 to version 2, as means of 5 runs.
 
 ### What the results mean
 
-<!-- OWNER: what the results mean -->
+- Claude kept every study the experts included, in every run, on both reviews (52 of 52). That is a
+  small number, so the true recall could be somewhat lower.
+- Sonnet 5.5 screened 1,000 records for under US$1.25 and cut the abstracts to read by more than 70%.
+- Haiku 5.5 cost about a twentieth as much as Sonnet, for 3 to 4 percentage points less work saved
+  and the same recall.
+
+See [EVALUATION.md](EVALUATION.md#conclusions).
 
 ### When not to rely on it
 
-<!-- OWNER: when not to rely on it -->
+- As the only screener: use it to cut reading, with a human reviewer checking what it rejects.
+- When the search itself may miss studies: it only screens what the search returns.
+- When the deciding detail is only in the full paper, or there is no abstract.
+- For separating sarcoidosis from look-alike conditions: those records need a person's judgement.
+- For any decision about a patient: it sorts research, it is not medical advice.
+
+More in [EVALUATION.md](EVALUATION.md#when-not-to-rely-on-it).
 
 ### What's next
 
-<!-- OWNER: what's next -->
+- Testing on two reviews published after the models' knowledge cutoff (January 2027).
+- A results website, including past search results
+- Searching on conditions that look like sarcoidosis.
+
+Details in [EVALUATION.md](EVALUATION.md#whats-next).
 
 ## Why it matters
 
@@ -243,6 +263,13 @@ Abstracts and full text are fetched when the tool runs and cached locally; they 
 this repository. The repository holds paper ID numbers (PMIDs), the review rules, prompts, run
 details and summary results only. The search used for the JAHA review is not included, because of the
 paper's licence; [criteria/search/README.md](criteria/search/README.md) says where to find the original.
+
+## Licence
+
+The code and everything else written for this project are under the [MIT License](LICENSE): anyone
+may use, copy, change and share them, including commercially, as long as the copyright notice is
+kept. Material from the source papers keeps its own licence; the ERJ 2022 search strategy is
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) (credit the source, no commercial use).
 
 ## How it was built
 
